@@ -1,5 +1,8 @@
 # Legal Math Modeling
 
+> **LEGAL·MATH 统一法律数学体系——证明层。** 体系另含理论层 [legal-math-theory-foundations](https://github.com/laubeing-droid/legal-math-theory-foundations)（法律数学总谱 · ULM 大纲 · 中/美/港三部实务错法地图）与内核层 [juris-calculus](https://github.com/laubeing-droid/juris-calculus)（jc 5.0.2：pip 可装、CLI/Python/MCP 三入口、审计包逐字节回放）。
+> 规模口径（2026-12-09）：JurisLean 源码 663 个 Lean 文件、7300+ 条 `theorem` 声明（`grep -rE "^\s*theorem " proofs/lean/juris_lean/JurisLean --include="*.lean"` 可复现）；发布证书 axiom 审计 476 条定理（run 34669383636）。2026-06-15 公开建仓，全程 CI 留痕。
+
 `legal-math-modeling` 是一个证据范围受限的法律推理形式化规范仓库。Lean 证明的是仓库中明确写出的数学命题，不等于证明整个法律系统、生产运行时或具体法律结论正确。
 
 ## 统一法律数学理论入口

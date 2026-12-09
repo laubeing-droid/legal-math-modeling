@@ -1,5 +1,8 @@
 # Legal Math Modeling
 
+> **LEGAL·MATH Unified Legal Mathematics system — proof layer.** The system also contains the theory layer [legal-math-theory-foundations](https://github.com/laubeing-droid/legal-math-theory-foundations) (master spectrum, ULM outline, CN/US/HK practical-error maps) and the kernel layer [juris-calculus](https://github.com/laubeing-droid/juris-calculus) (`jc` 5.0.2: pip-installable, CLI/Python/MCP, byte-replayable audit bundles).
+> Scale note (2026-12-09): JurisLean sources hold 663 Lean files and 7300+ `theorem` declarations (reproducible via `grep -rE "^\s*theorem " proofs/lean/juris_lean/JurisLean --include="*.lean"`); the release certificate axiom-audits 476 theorems (run 34669383636). Public since 2026-06-15; every step CI-recorded.
+
 `legal-math-modeling` is a source-bounded formal specification repository for selected legal-reasoning structures. Lean proves statements about the models written here; it does not prove that an entire legal system, production runtime, or legal conclusion is correct.
 
 ## Unified theory: start here

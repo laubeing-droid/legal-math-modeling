@@ -33740,8 +33740,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Languages/EFG/Syntax.lean",
    "print_axioms_targets": [],
-   "sha256": "cb1865cc5af39ea1be291628c41d77781b416f801e7bc27401dd2ce7d677c547",
-   "size_bytes": 24395,
+   "sha256": "db7683f6e3b41f010297ac40bca9a9afc8c49dba1cce0281dea66b6805c76f5e",
+   "size_bytes": 24955,
    "theorem_count": 26,
    "theorem_count_bol_convention": 21
   },
@@ -35998,8 +35998,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/NashExistenceMixed.lean",
    "print_axioms_targets": [],
-   "sha256": "8c36e247eb037f433c343c99025449f45340aa605c0fb92116d7e00a9b560f9a",
-   "size_bytes": 30896,
+   "sha256": "c6457ab81e1ff3395c52b41fe9798b97016c21c664e3d933b22773e3421f8988",
+   "size_bytes": 30645,
    "theorem_count": 35,
    "theorem_count_bol_convention": 34
   },
@@ -37102,8 +37102,8 @@
     "LegalMath20261109.FiniteGameFeedback.privateParameter_observe",
     "LegalMath20261109.FiniteGameFeedback.replay_advance"
    ],
-   "sha256": "e110807be3a988b0d32188090b66e4640821aa7fddba2efa0f05971dab7e130e",
-   "size_bytes": 22565,
+   "sha256": "56cee8d77f7a058ad7fb6cd414e5d9e2497d38e5d1cd6d3229b5386b0d6f0db2",
+   "size_bytes": 23231,
    "theorem_count": 24,
    "theorem_count_bol_convention": 22
   },
@@ -53900,8 +53900,8 @@
     "private_parameters_advance",
     "simultaneous_best_replies_can_cycle"
    ],
-   "sha256": "5e83ea3756ff0ae05efb1307f2fc352d4acb6119a1f9f5f25d6aba8aab30bbec",
-   "size_bytes": 32003,
+   "sha256": "4ff75edb21af65700339fb71ffcfd82cfca910730f8660a6c9978733bb670790",
+   "size_bytes": 32012,
    "theorem_count": 17,
    "theorem_count_bol_convention": 17
   },
@@ -80015,12 +80015,12 @@
    "proofs/lean/juris_lean/JurisLean/ULMCoreCompAxiomAudit.lean"
   ]
  },
- "source_inventory_digest": "fc6c06978cd272942345dc31cab34a5fd397ac57d142d93d63003e4549ce677e",
+ "source_inventory_digest": "970c76d87ee4826258cf5dd72bd475ef04d359219dab8e80d2c8a52137f1b26d",
  "status": "static_source_inventory_not_release_certificate",
  "subject": {
   "branch": "feat/lean-4.36-unified-l1-l2",
-  "commit": "fea0e5c9e97e8cf1d3da429e2d1875e01c52c561",
-  "tree": "886ef6876c6203b6f1b36e6b9213c77ac3095f5f"
+  "commit": "7c2272b1f7b19115dad99b264bf60485ad1a14ca",
+  "tree": "a40c3b39dff516eb4bdbb9ea5ac0342a3845d4e1"
  },
  "subject_binding": {
   "binding": "BOUND_TO_SUBJECT",

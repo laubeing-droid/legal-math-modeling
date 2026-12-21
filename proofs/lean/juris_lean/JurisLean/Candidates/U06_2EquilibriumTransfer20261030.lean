@@ -451,7 +451,8 @@ theorem bargainProfileEquiv_update
       Function.update (bargainProfileEquiv s) i τ := by
   funext j
   cases i <;> cases j <;>
-    simp [bargainProfileEquiv, bargainSourceUpdate, Function.update]
+    simp [bargainProfileEquiv, bargainSourceUpdate, Function.update] <;>
+    rfl
 
 def bargainSourceDeviation
     (i : Bool) (s t : BargainSourceProfile) : Prop :=

@@ -528,13 +528,14 @@ theorem dedupAux_scale_commute (c : ℚ) : ∀ (l : List UnifiedQuantLedger.Loss
       intro seen
       simp only [List.map_cons]
       rw [UnifiedQuantLedger.dedupAux, UnifiedQuantLedger.dedupAux]
-      simp only [scaleLoss]
+      have hkey : (scaleLoss c e).key = e.key := rfl
       by_cases hk : e.key ∈ seen
-      · rw [if_pos hk, if_pos hk]
+      · have hk' : (scaleLoss c e).key ∈ seen := hkey ▸ hk
+        rw [if_pos hk', if_pos hk]
         exact ih seen
-      · rw [if_neg hk, if_neg hk, List.map_cons]
-        exact congrArg (fun t => { e with amount := c * e.amount } :: t)
-          (ih (e.key :: seen))
+      · have hk' : (scaleLoss c e).key ∉ seen := fun h => hk (hkey ▸ h)
+        rw [if_neg hk', if_neg hk, List.map_cons]
+        exact congrArg (fun t => scaleLoss c e :: t) (ih (e.key :: seen))
 
 theorem dedup_scale_commute (c : ℚ) (l : List UnifiedQuantLedger.LossEntry) :
     UnifiedQuantLedger.dedupFirst (l.map (scaleLoss c))

@@ -319,7 +319,7 @@ theorem entrySPE_isSPE : entryGame.IsSubgamePerfectEq entrySPE := by
         KernelGame.toGameForm, pureToBehavioral, evalDist_decision]
       rcases entryS_act_eq (s' ()) with h | h <;>
         (simp [Function.update, h, pureToBehavioral, GameTree.evalDist,
-               evalDist_terminal, PMF.pure_bind, expect_pure, entrySPE] <;> linarith))
+               PMF.pure_bind, expect_pure, entrySPE] <;> linarith))
   | @cons a _ _ _ _ hstep hRest =>
     cases a with
     | chance k b =>
@@ -333,7 +333,11 @@ theorem entrySPE_isSPE : entryGame.IsSubgamePerfectEq entrySPE := by
           cases hRest with
           | nil =>
             -- t = P1's decision subtree
-            refine (((entryGame.withTree _).toStrategicKernelGame.toGameForm.isNashFor_iff
+            refine (((entryGame.withTree
+              (.decision (p := (1 : Fin 2)) () fun
+                | 0 => .terminal (fun i => if i == (0 : Fin 2) then 2 else 2)
+                | 1 => .terminal (fun i => if i == (0 : Fin 2) then 0 else 0))
+              ).toStrategicKernelGame.toGameForm.isNashFor_iff
               (KernelGame.euPref entryGame.toStrategicKernelGame) entrySPE).2 ?_)
             intro who s'
             fin_cases who <;> (

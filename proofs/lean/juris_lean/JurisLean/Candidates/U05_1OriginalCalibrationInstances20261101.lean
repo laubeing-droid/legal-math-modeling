@@ -38,7 +38,6 @@ theorem conditional_correct_score_is_calibrated
     observedScore.comap_le hX.comap_le (fun w => if Y w then (1 : ℝ) else 0)
     (score ∘ X) (comap_measurable (score ∘ X)).aestronglyMeasurable correct
 
-set_option diagnostics true in
 /-- L91: discharge the original binary/bounded L2 premises, then reuse the
 conditional decomposition and minimum; integral_condExp gives the population objective. -/
 theorem bounded_binary_brier_contract
@@ -49,11 +48,11 @@ theorem bounded_binary_brier_contract
     (scoreMeasurable : StronglyMeasurable[m] p)
     (binary : ∀ᵐ w ∂μ, Y w = 0 ∨ Y w = 1)
     (scoreRange : ∀ᵐ w ∂μ, 0 ≤ p w ∧ p w ≤ 1) :
-    (μ[(Y - p) ^ 2 | m] =ᵐ[μ] Var[Y; μ | m] + (μ[Y | m] - p) ^ 2) ∧
-    ((∫ w, (Y w - p w) ^ 2 ∂μ) =
-      ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ 2 ∂μ) ∧
-    (∀ᵐ w ∂μ, (Var[Y; μ | m]) w ≤ (μ[(Y - p) ^ 2 | m]) w ∧
-      ((Var[Y; μ | m]) w = (μ[(Y - p) ^ 2 | m]) w ↔ p w = (μ[Y | m]) w)) := by
+    (μ[(Y - p) ^ (2 : ℕ) | m] =ᵐ[μ] Var[Y; μ | m] + (μ[Y | m] - p) ^ (2 : ℕ)) ∧
+    ((∫ w, (Y w - p w) ^ (2 : ℕ) ∂μ) =
+      ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ (2 : ℕ) ∂μ) ∧
+    (∀ᵐ w ∂μ, (Var[Y; μ | m]) w ≤ (μ[(Y - p) ^ (2 : ℕ) | m]) w ∧
+      ((Var[Y; μ | m]) w = (μ[(Y - p) ^ (2 : ℕ) | m]) w ↔ p w = (μ[Y | m]) w)) := by
   have hY : MemLp Y 2 μ := MemLp.of_bound labelMeasurable 1 <| by
     filter_upwards [binary] with w hw
     rcases hw with hw | hw <;> simp [hw]
@@ -61,47 +60,19 @@ theorem bounded_binary_brier_contract
     filter_upwards [scoreRange] with w hw
     rw [Real.norm_eq_abs, abs_of_nonneg hw.1]
     exact hw.2
-  have expanded : μ[(Y - p) ^ 2 | m] =ᵐ[μ]
-      μ[Y ^ 2 | m] - 2 * μ[Y | m] * p + p ^ 2 := by
-    rw [sub_sq]
-    have squareY : Integrable (Y ^ 2) μ := hY.integrable_sq
-    have product : Integrable (2 * Y * p) μ := by
-      rw [mul_assoc]
-      exact (memLp_one_iff_integrable.1 <| hY.mul hp).const_mul _
-    have squareP : Integrable (p ^ 2) μ := hp.integrable_sq
-    filter_upwards [condExp_add (m := m) (squareY.sub product) squareP,
-      condExp_sub (m := m) squareY product,
-      condExp_mul_of_stronglyMeasurable_right scoreMeasurable product
-        ((hY.integrable one_le_two).const_mul _), condExp_ofNat (m := m) 2 Y]
-      with w h₀ h₁ h₂ h₃
-    simp [h₀, h₁, h₂, h₃, condExp_of_stronglyMeasurable hm (scoreMeasurable.pow _) squareP]
-  have decomposition : μ[(Y - p) ^ 2 | m] =ᵐ[μ] Var[Y; μ | m] + (μ[Y | m] - p) ^ 2 := by
-    filter_upwards [expanded, condVar_ae_eq_condExp_sq_sub_sq_condExp hm hY] with w hRisk hVariance
-    dsimp at hRisk hVariance ⊢
-    rw [hRisk, hVariance]
-    ring
-  have unique_optimum : ∀ᵐ w ∂μ, (Var[Y; μ | m]) w ≤ (μ[(Y - p) ^ 2 | m]) w ∧
-      ((Var[Y; μ | m]) w = (μ[(Y - p) ^ 2 | m]) w ↔ p w = (μ[Y | m]) w) := by
-    filter_upwards [decomposition] with w hRisk
-    dsimp at hRisk
-    constructor
-    · nlinarith [sq_nonneg ((μ[Y | m]) w - p w)]
-    · constructor
-      · intro same
-        nlinarith
-      · intro same
-        rw [same] at hRisk
-        simpa using hRisk.symm
-  refine ⟨decomposition, ?_, unique_optimum⟩
+  have decomposition :=
+    q05_1_conditional_brier_decomposition (m₀ := mΩ) μ m hm Y p hY hp scoreMeasurable
+  refine ⟨decomposition, ?_,
+    q05_1_conditional_brier_unique_optimum (m₀ := mΩ) μ m hm Y p hY hp scoreMeasurable⟩
   calc
-    (∫ w, (Y w - p w) ^ 2 ∂μ) = ∫ w, ((Y - p) ^ 2) w ∂μ := by
+    (∫ w, (Y w - p w) ^ (2 : ℕ) ∂μ) = ∫ w, ((Y - p) ^ (2 : ℕ)) w ∂μ := by
       refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
       simp only [Pi.pow_apply, Pi.sub_apply]
-    _ = ∫ w, (μ[(Y - p) ^ 2 | m]) w ∂μ :=
+    _ = ∫ w, (μ[(Y - p) ^ (2 : ℕ) | m]) w ∂μ :=
       (integral_condExp hm).symm
-    _ = ∫ w, (Var[Y; μ | m] + (μ[Y | m] - p) ^ 2) w ∂μ :=
+    _ = ∫ w, (Var[Y; μ | m] + (μ[Y | m] - p) ^ (2 : ℕ)) w ∂μ :=
       integral_congr_ae decomposition
-    _ = ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ 2 ∂μ := by
+    _ = ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ (2 : ℕ) ∂μ := by
       refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
       simp only [Pi.add_apply, Pi.pow_apply, Pi.sub_apply]
 

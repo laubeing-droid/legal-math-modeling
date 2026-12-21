@@ -83,16 +83,42 @@ def test_every_external_lean_file_is_listed_and_vice_versa() -> None:
     )
 
 
+PLACEHOLDER_LOG = ("", "n/a", "todo", "tbd")
+
+
+def _header_lines(text: str) -> list[str]:
+    import re
+
+    return sorted(
+        " ".join(line.split())
+        for line in text.split("\n")
+        if re.match(r"^\s*(private\s+|protected\s+)*(theorem|lemma)\s", line)
+    )
+
+
 def test_each_port_reproduces_its_upstream_bytes() -> None:
     doc = _doc()
     bad = []
+    unlogged = []
+    header_drift = []
     for rec in doc["files"]:
         text = (ROOT / rec["repo_path"]).read_text(encoding="utf-8")
         upstream = _reverse_imports(_strip_header(text, doc["header_marker"]))
         digest = hashlib.sha256(upstream.encode("utf-8")).hexdigest()
-        if digest != rec["upstream_sha256"]:
-            bad.append(rec["repo_path"])
-    assert not bad, f"ports that no longer match their upstream sha256: {bad}"
+        drifted = digest != rec["upstream_sha256"]
+        adapted = bool(rec.get("adapted", False))
+        if drifted != adapted:
+            bad.append(f"{rec['repo_path']}: adapted={adapted}, drifted={drifted}")
+        if drifted:
+            log = [str(e).strip().lower() for e in rec.get("adaptations", [])]
+            if not log or any(e in PLACEHOLDER_LOG for e in log):
+                unlogged.append(rec["repo_path"])
+        if "upstream_header_lines" in rec:
+            if _header_lines(upstream) != sorted(rec["upstream_header_lines"]):
+                header_drift.append(rec["repo_path"])
+    assert not bad, f"ports out of sync with upstream sha256 / adapted flag: {bad}"
+    assert not unlogged, f"adapted ports missing adaptation log: {unlogged}"
+    assert not header_drift, f"adapted ports changed theorem/lemma headers: {header_drift}"
 
 
 def test_no_upstream_import_roots_survive_in_the_ports() -> None:

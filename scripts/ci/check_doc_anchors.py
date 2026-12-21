@@ -936,11 +936,11 @@ def classify(ref: Ref, index: Index) -> Resolved:
 #: excuse `Semantics.lean:1` as readily as the line the doc means. `0` is the one entry that
 #: carries no line, because a declaration name is cited without one.
 PIN_RECORD: dict[str, int] = {
-    "ModelTheory/Semantics.lean": 1067,   # theorem nonempty_iff
-    "Satisfiability.lean": 65,            # def IsSatisfiable
-    "Mathlib/ModelTheory/Satisfiability.lean": 65,
-    "Mathlib/Order/GaloisConnection/Defs.lean": 41,   # def GaloisConnection
-    "Finset.filter_congr": 0,             # Mathlib/Data/Finset/Filter.lean:176 theorem filter_congr
+    "ModelTheory/Semantics.lean": 1142,   # theorem nonempty_iff (mathlib v4.36.0)
+    "Satisfiability.lean": 66,            # def IsSatisfiable (mathlib v4.36.0)
+    "Mathlib/ModelTheory/Satisfiability.lean": 66,
+    "Mathlib/Order/GaloisConnection/Defs.lean": 40,   # def GaloisConnection (mathlib v4.36.0)
+    "Finset.filter_congr": 0,             # Mathlib/Data/Finset/Filter.lean:175 theorem filter_congr
 }
 
 #: The rev `proofs/lean/juris_lean/lake-manifest.json` pins mathlib to, which every entry above
@@ -948,7 +948,7 @@ PIN_RECORD: dict[str, int] = {
 #: consulted only while this string still matches the manifest: after a pin bump the citations
 #: go back to red until someone re-reads them where the sources are on disk. That re-binding is
 #: what makes the comment above a mechanism rather than a hope.
-PIN_RECORD_REV = "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+PIN_RECORD_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 LAKE_MANIFEST = ROOT / "proofs" / "lean" / "juris_lean" / "lake-manifest.json"
 
 

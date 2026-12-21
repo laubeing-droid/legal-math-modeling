@@ -7,4 +7,4 @@ package «juris_lean»
 lean_lib «JurisLean»
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "v4.30.0"
+  "https://github.com/leanprover-community/mathlib4" @ "v4.36.0"

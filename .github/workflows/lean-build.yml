@@ -29,7 +29,7 @@ jobs:
       run: 'set -euo pipefail
 
         curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain
-        leanprover/lean4:v4.30.0
+        leanprover/lean4:v4.36.0
 
         echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
@@ -38,11 +38,11 @@ jobs:
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
         path: proofs/lean/juris_lean/.lake
-        key: ${{ runner.os }}-lake-full-v4.30.0-${{ hashFiles('proofs/lean/juris_lean/lean-toolchain', 'proofs/lean/juris_lean/lake-manifest.json')
+        key: ${{ runner.os }}-lake-full-v4.36.0-${{ hashFiles('proofs/lean/juris_lean/lean-toolchain', 'proofs/lean/juris_lean/lake-manifest.json')
           }}
-        restore-keys: '${{ runner.os }}-lake-full-v4.30.0-
+        restore-keys: '${{ runner.os }}-lake-full-v4.36.0-
 
-          lean-seeds-${{ runner.os }}-v4.30.0-
+          lean-seeds-${{ runner.os }}-v4.36.0-
 
           '
     - name: Compute recursive target plan
@@ -179,12 +179,12 @@ jobs:
       run: |-
         set -euo pipefail
         python tools/ulm_repair/scripts/ci_driver.py pins
-        curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
+        curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
         # Same pinned official release; avoid the release redirect gateway's HTTP 504.
-        proof_lean_archive="$RUNNER_TEMP/lean-4.30.0-linux.tar.zst"
-        proof_toolchain_dir="$HOME/.elan/toolchains/leanprover--lean4---v4.30.0"
-        curl --fail --location --retry 5 --retry-delay 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst --output "$proof_lean_archive"
-        echo "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319  $proof_lean_archive" | sha256sum --check -
+        proof_lean_archive="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+        proof_toolchain_dir="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0"
+        curl --fail --location --retry 5 --retry-delay 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst --output "$proof_lean_archive"
+        echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $proof_lean_archive" | sha256sum --check -
         mkdir -p "$proof_toolchain_dir"
         tar --zstd --extract --file "$proof_lean_archive" --strip-components=1 --directory "$proof_toolchain_dir"
         "$HOME/.elan/bin/lean" --version
@@ -193,11 +193,11 @@ jobs:
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
         path: proofs/lean/juris_lean/.lake
-        key: ${{ runner.os }}-lake-full-v4.30.0-${{ hashFiles('proofs/lean/juris_lean/lean-toolchain', 'proofs/lean/juris_lean/lake-manifest.json')
+        key: ${{ runner.os }}-lake-full-v4.36.0-${{ hashFiles('proofs/lean/juris_lean/lean-toolchain', 'proofs/lean/juris_lean/lake-manifest.json')
           }}
-        restore-keys: '${{ runner.os }}-lake-full-v4.30.0-
+        restore-keys: '${{ runner.os }}-lake-full-v4.36.0-
 
-          lean-seeds-${{ runner.os }}-v4.30.0-
+          lean-seeds-${{ runner.os }}-v4.36.0-
 
           '
     - name: Generate and verify all mathematics type assertions

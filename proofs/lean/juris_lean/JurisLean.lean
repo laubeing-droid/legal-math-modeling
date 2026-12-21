@@ -99,6 +99,7 @@ import JurisLean.Genealogy.TSpectrum.Batch4
 
 -- Candidate module CI 39699620705 at d59a487 passed; complete frozen scopes remain open.
 import JurisLean.Candidates.Final20261021.CIAll
+import JurisLean.UnifiedOntology2026.All
 
 -- BEGIN GENERATED reachability block (check_import_reachability.py --write)
 -- Whatever is not an explicit standalone driver must be reachable from this file,

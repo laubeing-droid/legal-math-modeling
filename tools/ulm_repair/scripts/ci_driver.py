@@ -45,10 +45,10 @@ def main():
     elif args.command=='flatten':E.flatten_without_overwrite(args.source,args.target)
     elif args.command=='pins':
         b=R/'proofs/lean/juris_lean'
-        if (b/'lean-toolchain').read_text().strip()!='leanprover/lean4:v4.30.0':raise ValueError('Toolchain drift')
+        if (b/'lean-toolchain').read_text().strip()!='leanprover/lean4:v4.36.0':raise ValueError('Toolchain drift')
         packages=json.loads((b/'lake-manifest.json').read_text())['packages']
         ms=[x for x in packages if x['name']=='mathlib']
-        if len(ms)!=1 or ms[0]['rev']!='c5ea00351c28e24afc9f0f84379aa41082b1188f':raise ValueError('Mathlib drift')
+        if len(ms)!=1 or ms[0]['rev']!='fc4f59e577feb1a4956671bc04ac18aaaf8cd842':raise ValueError('Mathlib drift')
     elif args.command=='build':
         if os.environ.get('GITHUB_ACTIONS')!='true':raise ValueError('Lean execution is GitHub-only')
         spec=importlib.util.spec_from_file_location('planner',R/'scripts/ci/changed_lean_modules.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)

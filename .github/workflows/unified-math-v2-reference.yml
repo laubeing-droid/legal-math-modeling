@@ -149,7 +149,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --proto '=https' --tlsv1.2 -fsSL "https://raw.githubusercontent.com/leanprover/elan/${ELAN_INSTALLER_SHA}/elan-init.sh" -o /tmp/ulm-elan-init.sh
-          sh /tmp/ulm-elan-init.sh -y --no-modify-path --default-toolchain leanprover/lean4:v4.30.0
+          sh /tmp/ulm-elan-init.sh -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Restore Lean build cache
         id: lean-cache

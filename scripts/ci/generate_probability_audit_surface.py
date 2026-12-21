@@ -82,6 +82,7 @@ SURFACES = (
     # stay byte-faithful -- but the audit order is the same.
     (EXTERNAL_MARKER, ("External/FixedPointTheorems", "External/GameTheory",
                        "External/NeuralNetworkProofs"), ()),
+    ("Generated unified-ontology-2026 audit surface", ("UnifiedOntology2026",), ()),
 )
 
 # Package-relative file -> why it is held off the surface. AxiomAudit.lean imports every

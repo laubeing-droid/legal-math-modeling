@@ -117,6 +117,7 @@ import JurisLean.ReceiptAuthority
 import JurisLean.AuthorityLattice
 import JurisLean.TaintNoninterference
 import JurisLean.Seams.ClaimBasis
+import JurisLean.UnifiedOntology2026.All
 
 import JurisLean.Seams.AdjudicationBridge
 import JurisLean.Seams.BoundaryClosure
@@ -279,6 +280,15 @@ import JurisLean.RemainingClosure.W1Sharp
 import JurisLean.RemainingClosure.W1Transport
 
 import JurisLean.Candidates.FormalTail20261024
+
+import JurisLean.UnifiedOntology2026.AxiomsIndependence
+import JurisLean.UnifiedOntology2026.CoreCounterexamples
+import JurisLean.UnifiedOntology2026.InputDerived
+import JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4
+import JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8
+
+import JurisLean.UnifiedOntology2026.V16ProbabilisticAndCost
+import JurisLean.UnifiedOntology2026.V16UnifiedKernel
 
 #print axioms JurisLean.Candidates.U06_6OriginalRiskEvaluation20261102.riskPolicies_mem_iff
 #print axioms JurisLean.Candidates.U06_6OriginalRiskEvaluation20261102.riskPolicies_common_member_is_feasible
@@ -5208,3 +5218,156 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms unit_cube_homeo_unit_ball
 #print axioms weaker_cubical_sperner
 #print axioms zero_ne_last
+
+/-! Generated unified-ontology-2026 audit surface. Regenerate with
+      scripts/ci/generate_probability_audit_surface.py --write
+    These declarations are elaborated by the all-module CI plan but were
+    absent from the release audit surface; the block is generated from the
+    declaration sites, so it cannot name a theorem that does not exist. -/
+#print axioms JurisLean.UnifiedOntology2026.A1_independent
+#print axioms JurisLean.UnifiedOntology2026.A2_independent
+#print axioms JurisLean.UnifiedOntology2026.A3_independent
+#print axioms JurisLean.UnifiedOntology2026.A4_independent
+#print axioms JurisLean.UnifiedOntology2026.A5_independent
+#print axioms JurisLean.UnifiedOntology2026.A6_independent
+#print axioms JurisLean.UnifiedOntology2026.A7_independent
+#print axioms JurisLean.UnifiedOntology2026.A8_independent
+#print axioms JurisLean.UnifiedOntology2026.M0_nonempty_witnesses
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A1
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A2
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A3
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A4
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A5
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A6
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A7
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_A8
+#print axioms JurisLean.UnifiedOntology2026.M0_satisfies_all
+#print axioms JurisLean.UnifiedOntology2026.activeDocs_no_retroactive_leakage
+#print axioms JurisLean.UnifiedOntology2026.admin_art74_separates_preserved_from_not_applicable
+#print axioms JurisLean.UnifiedOntology2026.admin_illegal_not_revoked_orthogonal
+#print axioms JurisLean.UnifiedOntology2026.all_lawful_policy_joint_reachable_iff
+#print axioms JurisLean.UnifiedOntology2026.art31_unread_does_not_rebut_and_trival_cases
+#print axioms JurisLean.UnifiedOntology2026.axes7_to_9_require_official_decision
+#print axioms JurisLean.UnifiedOntology2026.axioms_A1_A8_consistent_and_independent
+#print axioms JurisLean.UnifiedOntology2026.axis10_requires_performance_event
+#print axioms JurisLean.UnifiedOntology2026.backwardLeg_iff_exists_policy
+#print axioms JurisLean.UnifiedOntology2026.backwardRes_iff_exists_policy
+#print axioms JurisLean.UnifiedOntology2026.bankruptcy_art93_sequential_additivity
+#print axioms JurisLean.UnifiedOntology2026.bisim_antitone_refinement
+#print axioms JurisLean.UnifiedOntology2026.bisim_non_recovery
+#print axioms JurisLean.UnifiedOntology2026.causal_conditioning_and_jepa_noninterference
+#print axioms JurisLean.UnifiedOntology2026.cert_three_state_disjoint_exhaustive
+#print axioms JurisLean.UnifiedOntology2026.closed_total_5_55_vs_5_55_1
+#print axioms JurisLean.UnifiedOntology2026.closed_total_iff_complement_zero
+#print axioms JurisLean.UnifiedOntology2026.common_witness_64_combos_12_indep_false_positives
+#print axioms JurisLean.UnifiedOntology2026.common_witness_implies_indep_agg
+#print axioms JurisLean.UnifiedOntology2026.conservative_abstraction_sound
+#print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_extra_field
+#print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_forbidden_payload_key
+#print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_nested_enforceable
+#print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_targetFact_prefill
+#print axioms JurisLean.UnifiedOntology2026.criminal_acquit_independent_of_civil_and_discipline
+#print axioms JurisLean.UnifiedOntology2026.cross_track_offset_rejected
+#print axioms JurisLean.UnifiedOntology2026.definiteConclusion_unique
+#print axioms JurisLean.UnifiedOntology2026.derivTree_allLeaves_of_exogenous
+#print axioms JurisLean.UnifiedOntology2026.derivTree_height_le_rank
+#print axioms JurisLean.UnifiedOntology2026.deriv_rank_acyclic
+#print axioms JurisLean.UnifiedOntology2026.diachronic_day3_vs_day6_no_conflict
+#print axioms JurisLean.UnifiedOntology2026.directedOffset_preserves_direction
+#print axioms JurisLean.UnifiedOntology2026.dual_cap_auditQ13_bound
+#print axioms JurisLean.UnifiedOntology2026.effectiveExcl_triple_guard_sound
+#print axioms JurisLean.UnifiedOntology2026.empty_backward_vacuous_but_assures_false
+#print axioms JurisLean.UnifiedOntology2026.empty_cost_not_vacuous_in_leg
+#print axioms JurisLean.UnifiedOntology2026.epistemic_r_noninterference
+#print axioms JurisLean.UnifiedOntology2026.equiJoin_preserves_fibers
+#print axioms JurisLean.UnifiedOntology2026.escalation_only_has_no_stable_selection
+#print axioms JurisLean.UnifiedOntology2026.exception_defeats_general_trival
+#print axioms JurisLean.UnifiedOntology2026.exclusion_yields_blank_not_negOnly
+#print axioms JurisLean.UnifiedOntology2026.feas1_strong_implies_feas1_weak
+#print axioms JurisLean.UnifiedOntology2026.feas1_strong_not_implies_feas2_two_account
+#print axioms JurisLean.UnifiedOntology2026.feas2_implies_feas1_strong
+#print axioms JurisLean.UnifiedOntology2026.feas2_not_implies_feas3_liquidity_shortfall
+#print axioms JurisLean.UnifiedOntology2026.feas3_implies_feas2
+#print axioms JurisLean.UnifiedOntology2026.feas3_implies_feas2_under_H4_lift
+#print axioms JurisLean.UnifiedOntology2026.feas3_implies_feas2_under_H4_weak
+#print axioms JurisLean.UnifiedOntology2026.feas3_not_implies_feas2_without_H4_cost_leak
+#print axioms JurisLean.UnifiedOntology2026.feeUnit_exempt_and_reduction_balance
+#print axioms JurisLean.UnifiedOntology2026.finMax_le_of_forall
+#print axioms JurisLean.UnifiedOntology2026.fixed_policy_reachable_kernel_iff
+#print axioms JurisLean.UnifiedOntology2026.guarantee_period_separated_from_preclusive
+#print axioms JurisLean.UnifiedOntology2026.hearing1_common_result_divergent_basis
+#print axioms JurisLean.UnifiedOntology2026.hyperedge_irreducible_n_ge_3
+#print axioms JurisLean.UnifiedOntology2026.incomplete_world_blocks_definite
+#print axioms JurisLean.UnifiedOntology2026.info4Join_assoc
+#print axioms JurisLean.UnifiedOntology2026.info4Join_blank_left
+#print axioms JurisLean.UnifiedOntology2026.info4Join_comm
+#print axioms JurisLean.UnifiedOntology2026.info4Join_idem
+#print axioms JurisLean.UnifiedOntology2026.info4Join_pos_neg_contested
+#print axioms JurisLean.UnifiedOntology2026.isolated_in_every_stable_selection
+#print axioms JurisLean.UnifiedOntology2026.kleeneIter_le_any_prefixed
+#print axioms JurisLean.UnifiedOntology2026.kleeneIter_step_le
+#print axioms JurisLean.UnifiedOntology2026.kleene_finite_lfp_exists
+#print axioms JurisLean.UnifiedOntology2026.localPost_eq_fullPost_of_frame_preserved
+#print axioms JurisLean.UnifiedOntology2026.lossless_quotient_iff_unique_factor
+#print axioms JurisLean.UnifiedOntology2026.measure_zero_not_erased_from_law_domain
+#print axioms JurisLean.UnifiedOntology2026.merged_union_masks_empty_outcome
+#print axioms JurisLean.UnifiedOntology2026.new_merits_separated_from_existing_final_merits
+#print axioms JurisLean.UnifiedOntology2026.noSplicing_strict_separation
+#print axioms JurisLean.UnifiedOntology2026.no_dead_end_not_implies_reachable
+#print axioms JurisLean.UnifiedOntology2026.nonempty_finite_wit_iff_exists_minimal_wit
+#print axioms JurisLean.UnifiedOntology2026.o05_duplicate_signature_rejected
+#print axioms JurisLean.UnifiedOntology2026.o05_explicit_alternative_agreement_allows_solo
+#print axioms JurisLean.UnifiedOntology2026.o05_extra_participant_requires_audit
+#print axioms JurisLean.UnifiedOntology2026.o05_receipt_acknowledgement_not_consent
+#print axioms JurisLean.UnifiedOntology2026.o05_unclear_clause_stays_pending
+#print axioms JurisLean.UnifiedOntology2026.operative_deadline_guards_auto_withdraw
+#print axioms JurisLean.UnifiedOntology2026.pairwise_compat_not_global_compat_pool100
+#print axioms JurisLean.UnifiedOntology2026.partialEquiv_optionEquiv_roundtrip
+#print axioms JurisLean.UnifiedOntology2026.per_policy_ae_kernel_iff
+#print axioms JurisLean.UnifiedOntology2026.period_kind_separates_limitation_from_preclusive
+#print axioms JurisLean.UnifiedOntology2026.pluginMerge_assoc
+#print axioms JurisLean.UnifiedOntology2026.pluginMerge_comm
+#print axioms JurisLean.UnifiedOntology2026.pluginMerge_idem
+#print axioms JurisLean.UnifiedOntology2026.prefixLiquidity_implies_terminal_nonneg
+#print axioms JurisLean.UnifiedOntology2026.prefixLiquidity_strictly_stronger_than_terminal
+#print axioms JurisLean.UnifiedOntology2026.private_weak_allowed_requires_complete
+#print axioms JurisLean.UnifiedOntology2026.procedural_admission_preserves_reality
+#print axioms JurisLean.UnifiedOntology2026.protectedBisim_refl
+#print axioms JurisLean.UnifiedOntology2026.protectedBisim_symm
+#print axioms JurisLean.UnifiedOntology2026.protectedBisim_trans
+#print axioms JurisLean.UnifiedOntology2026.public_licensed_requires_explicit_grant
+#print axioms JurisLean.UnifiedOntology2026.public_no_ban_not_licensed
+#print axioms JurisLean.UnifiedOntology2026.robustFunded_iff_sumMax_le
+#print axioms JurisLean.UnifiedOntology2026.runsRes_implies_runsLeg_H4_lift
+#print axioms JurisLean.UnifiedOntology2026.seizure_not_lifted_separated_from_still_effective
+#print axioms JurisLean.UnifiedOntology2026.serialApply_eq_combined_of_noCollision
+#print axioms JurisLean.UnifiedOntology2026.singleRef_quotient_bijection
+#print axioms JurisLean.UnifiedOntology2026.single_basis_removal_preserves_disjunctive_validity
+#print axioms JurisLean.UnifiedOntology2026.slice_juris_mat_comm
+#print axioms JurisLean.UnifiedOntology2026.smallestObstruction
+#print axioms JurisLean.UnifiedOntology2026.stale_redelivery_separated_from_late_learned
+#print axioms JurisLean.UnifiedOntology2026.static_lossless_not_dynamic_lossless_stay_set
+#print axioms JurisLean.UnifiedOntology2026.sumFinInt_add
+#print axioms JurisLean.UnifiedOntology2026.sumFinInt_zero
+#print axioms JurisLean.UnifiedOntology2026.terminalBudget_10_fails_12_succeeds
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_balance50_not_executable
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_cannot_recover_from_day8_balance
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_day8_same_balance_50
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_day9_retro_diverges
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_exclusion_not_negates_repayment
+#print axioms JurisLean.UnifiedOntology2026.terminalLoan_no_leakage_to_day8
+#print axioms JurisLean.UnifiedOntology2026.three_cycle_no_stable_selection_without_escalation
+#print axioms JurisLean.UnifiedOntology2026.triLe_refl
+#print axioms JurisLean.UnifiedOntology2026.triLe_trans
+#print axioms JurisLean.UnifiedOntology2026.two_account_known_code01_feas2_true
+#print axioms JurisLean.UnifiedOntology2026.two_account_unknown_code_feas2_false
+#print axioms JurisLean.UnifiedOntology2026.uniformOK_implies_stepwiseOK
+#print axioms JurisLean.UnifiedOntology2026.updateSpec_iff_noCollision_and_combined
+#print axioms JurisLean.UnifiedOntology2026.vecParity_flipAt
+#print axioms JurisLean.UnifiedOntology2026.viewAudit_extended_recovery
+#print axioms JurisLean.UnifiedOntology2026.viewAudit_noRecovery
+#print axioms JurisLean.UnifiedOntology2026.viewAudit_same32
+#print axioms JurisLean.UnifiedOntology2026.waterfall_conservation
+#print axioms JurisLean.UnifiedOntology2026.waterfall_prefix_full_head
+#print axioms JurisLean.UnifiedOntology2026.whole_relation_necessary_not_sufficient
+#print axioms JurisLean.UnifiedOntology2026.witnessedTrace_preserves_prefix

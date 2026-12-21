@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -50,10 +51,20 @@ def imports_of(text: str) -> list[str]:
     return found
 
 
+def _iter_lean_files(root: Path) -> list[Path]:
+    found: list[Path] = []
+    for dirpath, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d != ".lake")
+        for fn in sorted(files):
+            if fn.endswith(".lean"):
+                found.append(Path(dirpath) / fn)
+    return found
+
+
 def indexed(repo: Path) -> tuple[dict[str, list[dict]], dict[str, list[str]]]:
     mods: dict[str, list[dict]] = {}
     imports: dict[str, list[str]] = {}
-    for path in sorted((repo / LEAN_ROOT).rglob("*.lean")):
+    for path in _iter_lean_files(repo / LEAN_ROOT):
         text = path.read_text(encoding="utf-8")
         rel = str(path.relative_to(repo)).replace("\\", "/")
         name = module_name(path, repo)

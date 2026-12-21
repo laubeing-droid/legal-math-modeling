@@ -91,10 +91,16 @@ def test_every_generated_account_is_reachable_from_the_rehearsal() -> None:
     )
 
 
-def _readme_script_names() -> set[str]:
-    """The steps README.md tells a human to run, as bare file names."""
-    text = README.read_text(encoding="utf-8")
-    opened = text.index("```bash", text.index("are **generated**")) + len("```bash")
+def _readme_script_names(readme: Path = README) -> set[str]:
+    """The steps a README tells a human to run, as bare file names."""
+    text = readme.read_text(encoding="utf-8")
+    for marker in ("由脚本**生成**", "are **generated**"):
+        if marker in text:
+            anchor = text.index(marker)
+            break
+    else:
+        raise ValueError(f"regeneration marker not found in {readme.name}")
+    opened = text.index("```bash", anchor) + len("```bash")
     block = text[opened : text.index("```", opened)]
     return {Path(_script_of(line)).name for line in block.splitlines() if ".py" in line}
 

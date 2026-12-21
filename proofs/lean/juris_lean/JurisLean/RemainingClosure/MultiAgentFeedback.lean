@@ -217,8 +217,9 @@ theorem finite_learning_equilibrium_and_kuhn (G : Game T ι State Obs Action)
     (fun i => (μ i).map (fun candidate => localLearningPlan (L i) (choose i candidate)))
   refine ⟨μ,hNash,β,?_⟩
   intro n hn
-  have law := hβ n
-  rw [pmfPi_map_bind] at law
+  have law := (hβ n).trans (pmfPi_map_bind μ
+    (fun i candidate => localLearningPlan (L i) (choose i candidate))
+    (fun π => G.nativeLawPure π n))
   exact congrArg (fun distribution => distribution.map (unifiedReadout G L payoff)) law
 
 end FinitePlayers

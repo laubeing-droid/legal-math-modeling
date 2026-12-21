@@ -392,10 +392,13 @@ theorem brCorr_values (u : (I → Act) → I → ℝ) :
 theorem brCorr_closedGraph (u : (I → Act) → I → ℝ) : closedGraph (brCorr u) := by
   have hA : IsClosed {p : ↥(simplexSet : Set (I → Act → ℝ)) × (I → Act → ℝ) |
       InSimplexR p.2} := by
-    have h : IsClosed ((Prod.snd : ↥(simplexSet : Set (I → Act → ℝ)) × (I → Act → ℝ) →
-        (I → Act → ℝ)) ⁻¹' (simplexSet : Set (I → Act → ℝ))) :=
-      IsClosed.preimage continuous_snd simplexSet_isClosed
-    simpa only [Set.preimage_setOf_eq] using h
+    have hEq : {p : ↥(simplexSet : Set (I → Act → ℝ)) × (I → Act → ℝ) | InSimplexR p.2} =
+        (Prod.snd : ↥(simplexSet : Set (I → Act → ℝ)) × (I → Act → ℝ) →
+          (I → Act → ℝ)) ⁻¹' (simplexSet : Set (I → Act → ℝ)) := by
+      ext p
+      simp [simplexSet]
+    rw [hEq]
+    exact IsClosed.preimage continuous_snd simplexSet_isClosed
   have hB : IsClosed {p : ↥(simplexSet : Set (I → Act → ℝ)) × (I → Act → ℝ) |
       ∀ (i : I) (ρ : Act → ℝ), RowSimplexR ρ →
         euR u (Function.update (p.1 : I → Act → ℝ) i ρ) i
@@ -581,10 +584,9 @@ theorem upstream_nash_iff (u : (I → Act) → I → ℝ) (σ : ∀ _ : I, PMF A
   · intro h i ρ hρ
     have hdev := h i (pmfOfRow hρ.1 hρ.2)
     have h1 : euR u (Function.update (toRow σ) i ρ) i
-        = (legalGame u).mixedExtension.eu (Function.update σ i (pmfOfRow hρ.1 hρ.2)) i := by
-      rw [legalGame_mixedExtension_eu]
-      congr 1
-      exact (toRow_update_pmf σ i ρ hρ.1 hρ.2).symm
+        = (legalGame u).mixedExtension.eu (Function.update σ i (pmfOfRow hρ.1 hρ.2)) i :=
+      (congrArg (fun r => euR u r i) (toRow_update_pmf σ i ρ hρ.1 hρ.2)).symm.trans
+        (legalGame_mixedExtension_eu u (Function.update σ i (pmfOfRow hρ.1 hρ.2)) i).symm
     have h2 : euR u (toRow σ) i = (legalGame u).mixedExtension.eu σ i :=
       (legalGame_mixedExtension_eu u σ i).symm
     linarith [hdev, h1, h2]
@@ -594,10 +596,9 @@ theorem upstream_nash_iff (u : (I → Act) → I → ℝ) (σ : ∀ _ : I, PMF A
       ⟨fun _ => ENNReal.toReal_nonneg, Math.Probability.pmf_toReal_sum_one p'⟩
     have hdev := h i (fun a => (p' a).toReal) hprow
     have h1 : euR u (Function.update (toRow σ) i (fun a => (p' a).toReal)) i
-        = (legalGame u).mixedExtension.eu (Function.update σ i p') i := by
-      rw [legalGame_mixedExtension_eu]
-      congr 1
-      exact (toRow_update σ i p').symm
+        = (legalGame u).mixedExtension.eu (Function.update σ i p') i :=
+      (congrArg (fun r => euR u r i) (toRow_update σ i p')).symm.trans
+        (legalGame_mixedExtension_eu u (Function.update σ i p') i).symm
     have h2 : euR u (toRow σ) i = (legalGame u).mixedExtension.eu σ i :=
       (legalGame_mixedExtension_eu u σ i).symm
     show (legalGame u).mixedExtension.eu (Function.update σ i p') i

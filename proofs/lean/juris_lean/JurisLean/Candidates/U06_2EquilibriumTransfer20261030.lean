@@ -211,8 +211,8 @@ theorem legalGame_mixedExtension_expect
         (Math.PMFProduct.pmfPi (A := fun _ : I => Act) σ)
         (fun a => u a i) := by
   letI : Nonempty Act := ⟨(σ i).support_nonempty.choose⟩
-  rw [legalGame_mixedExtension_eu,
-    Math.Probability.expect_eq_sum]
+  refine (legalGame_mixedExtension_eu u σ i).trans ?_
+  rw [Math.Probability.expect_eq_sum]
   simp only [Math.PMFProduct.pmfPi_apply, ENNReal.toReal_prod]
   rfl
 
@@ -238,22 +238,58 @@ theorem legalGame_mixed_equilibrium_transfer
       u v chosen ε η disturbance
       (by
         intro i τ
-        simpa only [legalGame_mixedExtension_expect]
-          using approximate i τ)
+        have hsub :
+            (legalGame v).mixedExtension.eu (Function.update chosen i τ) i -
+              (legalGame v).mixedExtension.eu chosen i =
+            Math.Probability.expect
+                (Math.PMFProduct.pmfPi (A := fun _ : I => Act)
+                  (Function.update chosen i τ))
+                (fun a => v a i) -
+              Math.Probability.expect
+                (Math.PMFProduct.pmfPi (A := fun _ : I => Act) chosen)
+                (fun a => v a i) :=
+          (congrArg (fun x : ℝ => x - (legalGame v).mixedExtension.eu chosen i)
+            (legalGame_mixedExtension_expect v (Function.update chosen i τ) i)).trans
+            (congrArg (fun y : ℝ =>
+              Math.Probability.expect
+                (Math.PMFProduct.pmfPi (A := fun _ : I => Act)
+                  (Function.update chosen i τ))
+                (fun a => v a i) - y)
+              (legalGame_mixedExtension_expect v chosen i))
+        exact Eq.mp (congrArg (· ≤ ε i) hsub) (approximate i τ))
   intro i τ
-  simpa only [legalGame_mixedExtension_expect]
-    using transfer i τ
+  have hsub :
+      (legalGame u).mixedExtension.eu (Function.update chosen i τ) i -
+        (legalGame u).mixedExtension.eu chosen i =
+      Math.Probability.expect
+          (Math.PMFProduct.pmfPi (A := fun _ : I => Act)
+            (Function.update chosen i τ))
+          (fun a => u a i) -
+        Math.Probability.expect
+          (Math.PMFProduct.pmfPi (A := fun _ : I => Act) chosen)
+          (fun a => u a i) :=
+    (congrArg (fun x : ℝ => x - (legalGame u).mixedExtension.eu chosen i)
+      (legalGame_mixedExtension_expect u (Function.update chosen i τ) i)).trans
+      (congrArg (fun y : ℝ =>
+        Math.Probability.expect
+          (Math.PMFProduct.pmfPi (A := fun _ : I => Act)
+            (Function.update chosen i τ))
+          (fun a => u a i) - y)
+        (legalGame_mixedExtension_expect u chosen i))
+  exact Eq.mp (congrArg (· ≤ ε i + 2 * η i) hsub.symm) (transfer i τ)
 
 theorem legalGame_mixedExtension_affine
     (u : (I → Act) → I → ℝ)
     (scale shift : I → ℝ)
     (σ : ∀ _ : I, PMF Act) (i : I) :
     (legalGame (fun a j => scale j * u a j + shift j)).mixedExtension.eu σ i =
-      scale i * (legalGame u).mixedExtension.eu σ i + shift i := by
-  simpa only [legalGame_mixedExtension_expect] using
-    finite_expect_affine
+      scale i * (legalGame u).mixedExtension.eu σ i + shift i :=
+  (legalGame_mixedExtension_expect (fun a j => scale j * u a j + shift j) σ i).trans
+    ((finite_expect_affine
       (Math.PMFProduct.pmfPi (A := fun _ : I => Act) σ)
-      (fun a => u a i) (scale i) (shift i)
+      (fun a => u a i) (scale i) (shift i)).trans
+      (congrArg (fun x => scale i * x + shift i)
+        (legalGame_mixedExtension_expect u σ i).symm))
 
 /-- Positive affine transformations preserve every player's mixed best response. -/
 theorem legalGame_positiveAffine_bestResponse
@@ -271,16 +307,27 @@ theorem legalGame_positiveAffine_bestResponse
         (legalGame u).mixedExtension.eu chosen i) := by
   constructor
   · intro h τ
-    have hτ := h τ
-    rw [legalGame_mixedExtension_affine,
-      legalGame_mixedExtension_affine] at hτ
+    have h1 := legalGame_mixedExtension_affine u scale shift (Function.update chosen i τ) i
+    have h2 := legalGame_mixedExtension_affine u scale shift chosen i
+    have hτ : scale i * (legalGame u).mixedExtension.eu (Function.update chosen i τ) i + shift i ≤
+        scale i * (legalGame u).mixedExtension.eu chosen i + shift i :=
+      Eq.mp (congrArg (fun x => x ≤ scale i * (legalGame u).mixedExtension.eu chosen i + shift i) h1)
+        (Eq.mp (congrArg (fun y =>
+          (legalGame (fun a j => scale j * u a j + shift j)).mixedExtension.eu
+            (Function.update chosen i τ) i ≤ y) h2) (h τ))
     exact (mul_le_mul_iff_of_pos_left (positive i)).mp
       ((add_le_add_iff_right (shift i)).mp hτ)
   · intro h τ
-    rw [legalGame_mixedExtension_affine,
-      legalGame_mixedExtension_affine]
-    exact (add_le_add_iff_right (shift i)).mpr
-      ((mul_le_mul_iff_of_pos_left (positive i)).mpr (h τ))
+    have h1 := legalGame_mixedExtension_affine u scale shift (Function.update chosen i τ) i
+    have h2 := legalGame_mixedExtension_affine u scale shift chosen i
+    have hτ : scale i * (legalGame u).mixedExtension.eu (Function.update chosen i τ) i + shift i ≤
+        scale i * (legalGame u).mixedExtension.eu chosen i + shift i :=
+      (add_le_add_iff_right (shift i)).mpr
+        ((mul_le_mul_iff_of_pos_left (positive i)).mpr (h τ))
+    exact Eq.mp (congrArg (fun y =>
+        (legalGame (fun a j => scale j * u a j + shift j)).mixedExtension.eu
+          (Function.update chosen i τ) i ≤ y) h2.symm)
+      (Eq.mp (congrArg (fun x => x ≤ scale i * (legalGame u).mixedExtension.eu chosen i + shift i) h1.symm) hτ)
 
 end ActualLegalGame
 
@@ -803,8 +850,11 @@ theorem bargain_mixed_transfer_instance
         rintro i ρ ⟨τ, rfl⟩
         exact approximate i τ)
   intro i τ
-  simpa only [mul_zero, add_zero] using
-    transfer i (Function.update chosen i τ) ⟨τ, rfl⟩
+  have hzero : ε i + 2 * (0 : ℝ) = ε i := by ring
+  exact Eq.mp (congrArg (fun r : ℝ =>
+    bargain_abstractGame.mixedExtension.eu (Function.update chosen i τ) i -
+      bargain_abstractGame.mixedExtension.eu chosen i ≤ r) hzero)
+    (transfer i (Function.update chosen i τ) ⟨τ, rfl⟩)
 
 end JurisLean.Candidates.U06_2EquilibriumTransfer20261030
 

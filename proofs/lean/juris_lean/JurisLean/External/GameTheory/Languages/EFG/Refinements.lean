@@ -130,8 +130,8 @@ theorem spe_implies_nash (G : EFGGame) (σ : PureProfile G.inf)
   h G.tree (isSubgame_root G.tree)
 
 theorem spe_implies_isNash (G : EFGGame) (σ : PureProfile G.inf)
-    (h : G.IsSubgamePerfectEq σ) : G.toStrategicKernelGame.IsNash σ := by
-  rw [KernelGame.IsNash_iff_IsNashFor_eu]; exact spe_implies_nash G σ h
+    (h : G.IsSubgamePerfectEq σ) : G.toStrategicKernelGame.IsNash σ :=
+  (KernelGame.IsNash_iff_IsNashFor_eu G.toStrategicKernelGame σ).mpr (spe_implies_nash G σ h)
 
 -- ============================================================================
 -- Terminal subgames are trivially Nash
@@ -311,15 +311,15 @@ theorem entrySPE_isSPE : entryGame.IsSubgamePerfectEq entrySPE := by
   cases hReach with
   | nil =>
     -- t = root (P0's decision)
+    refine (((entryGame.withTree entryGame.tree).toStrategicKernelGame.toGameForm.isNashFor_iff
+      (KernelGame.euPref entryGame.toStrategicKernelGame) entrySPE).2 ?_)
     intro who s'
     fin_cases who <;> (
       simp only [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
-        pureToBehavioral, evalDist_decision, GameForm.correlatedOutcome_pure,
-        GameForm.constantDeviationProfileFamily_deviate,
-        GameForm.constDeviateDistributionFn_pure]
+        KernelGame.toGameForm, pureToBehavioral, evalDist_decision]
       rcases entryS_act_eq (s' ()) with h | h <;>
-        simp [Function.update, h, pureToBehavioral, GameTree.evalDist,
-              PMF.pure_bind, expect_pure, entrySPE])
+        (simp [Function.update, h, pureToBehavioral, GameTree.evalDist,
+               evalDist_terminal, PMF.pure_bind, expect_pure, entrySPE] <;> linarith))
   | @cons a _ _ _ _ hstep hRest =>
     cases a with
     | chance k b =>
@@ -333,14 +333,15 @@ theorem entrySPE_isSPE : entryGame.IsSubgamePerfectEq entrySPE := by
           cases hRest with
           | nil =>
             -- t = P1's decision subtree
+            refine (((entryGame.withTree _).toStrategicKernelGame.toGameForm.isNashFor_iff
+              (KernelGame.euPref entryGame.toStrategicKernelGame) entrySPE).2 ?_)
             intro who s'
             fin_cases who <;> (
               simp only [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
-                pureToBehavioral, evalDist_decision, GameForm.correlatedOutcome_pure,
-                GameForm.constantDeviationProfileFamily_deviate,
-                GameForm.constDeviateDistributionFn_pure]
+                KernelGame.toGameForm, pureToBehavioral, evalDist_decision]
               rcases entryS_act_eq (s' ()) with h | h <;>
-                simp [Function.update, h, evalDist_terminal, expect_pure, entrySPE])
+                (simp [Function.update, h, pureToBehavioral, GameTree.evalDist,
+                       evalDist_terminal, PMF.pure_bind, expect_pure, entrySPE] <;> linarith))
           | @cons b _ _ _ _ hstep' hRest' =>
             -- Terminal after P1's action
             cases b with

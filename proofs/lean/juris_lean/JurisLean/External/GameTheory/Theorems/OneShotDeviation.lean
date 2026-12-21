@@ -84,9 +84,7 @@ theorem spe_hasNoOneShotDeviation (G : EFGGame)
       (fun ω => G.utility ω p) := by
     have h' := ((G.withTree (.decision I next)).toStrategicKernelGame.toGameForm.isNashFor_iff
       (KernelGame.euPref G.toStrategicKernelGame) σ).1 (hspe _ hSub)
-    have h := h' p (Function.update (σ p) I a')
-    simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
-      evalDist_decision, pureToBehavioral] using h
+    exact h' p (Function.update (σ p) I a')
   -- Simplify both sides
   have hEvalL : (.decision I next : GameTree G.inf G.Outcome).evalDist (pureToBehavioral σ) =
       (next (σ p I)).evalDist (pureToBehavioral σ) := by
@@ -145,6 +143,8 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
         (.chance b (.here _))
     cases hr with
     | nil =>
+      refine (((G.withTree (.chance k μ hk next)).toStrategicKernelGame.toGameForm.isNashFor_iff
+        (KernelGame.euPref G.toStrategicKernelGame) σ).2 ?_)
       intro who s'
       have hNnext : ∀ b : Fin k,
           (G.withTree (next b)).toStrategicKernelGame.IsNashFor
@@ -159,8 +159,7 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
         intro b
         have hNnext' := ((G.withTree (next b)).toStrategicKernelGame.toGameForm.isNashFor_iff
           (KernelGame.euPref G.toStrategicKernelGame) σ).1 (hNnext b)
-        have hb := hNnext' who s'
-        simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree] using hb
+        exact hNnext' who s'
       have hbind_base :
           expect (μ.bind fun b => (next b).evalDist (pureToBehavioral σ))
               (fun ω => G.utility ω who) =
@@ -195,9 +194,7 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
               (fun ω => G.utility ω who) := by
         rw [hbind_dev, hbind_base]
         exact hmono
-      simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
-        evalDist_chance, GameForm.correlatedOutcome_pure,
-        KernelGame.toGameForm, ge_iff_le] using hroot
+      exact hroot
     | @cons a _ _ _ _ hstep hr' =>
       cases a with
       | chance _k b =>
@@ -214,12 +211,13 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
         (.action a (.here _))
     cases hr with
     | nil =>
+      refine (((G.withTree (.decision I next)).toStrategicKernelGame.toGameForm.isNashFor_iff
+        (KernelGame.euPref G.toStrategicKernelGame) σ).2 ?_)
       intro who s'
       by_cases hwho : who = p
       · -- Deviator is the deciding player
-        let s'p : PureStrategy G.inf p := hwho ▸ s'
-        have hUpd : Function.update σ who s' = Function.update σ p s'p := by
-          cases hwho; rfl
+        subst who
+        let s'p : PureStrategy G.inf p := s'
         let aDev : G.inf.Act I := s'p I
         -- Step 1: OSD gives EU(σ, next(σ p I)) ≥ EU(σ, next(aDev))
         have hOSD : expect ((next (σ p I)).evalDist (pureToBehavioral σ))
@@ -240,8 +238,7 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
               (fun ω => G.utility ω p) := by
           have hNashSub' := ((G.withTree (next aDev)).toStrategicKernelGame.toGameForm.isNashFor_iff
             (KernelGame.euPref G.toStrategicKernelGame) σ).1 hNashSub
-          have hb := hNashSub' p s'p
-          simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree] using hb
+          exact hNashSub' p s'p
         -- Step 3: Evaluation at root and with deviation
         have hRootL :
             expect ((GameTree.decision I next).evalDist (pureToBehavioral σ))
@@ -266,29 +263,35 @@ theorem nash_of_noOSD_of_bounded (G : EFGGame)
               (fun ω => G.utility ω p) := by
           rw [hRootL, hRootR]
           exact le_trans hSubDev hOSD
-        -- Bridge DecidableEq and conclude
-        have hMain' :
-            expect ((pureToBehavioral (Function.update σ who s') p I).bind
-              (fun a => (next a).evalDist (pureToBehavioral (Function.update σ who s'))))
-              (fun ω => G.utility ω p) ≤
-            expect ((pureToBehavioral σ p I).bind
-              (fun a => (next a).evalDist (pureToBehavioral σ)))
-              (fun ω => G.utility ω p) := by
-          simpa [hUpd] using hMain
-        simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree, hwho,
-          GameForm.correlatedOutcome_pure, KernelGame.toGameForm]
-          using hMain'
+        exact hMain
       · -- Deviator is NOT the deciding player
+        let s'p : PureStrategy G.inf who := s'
         have hNashOpt :
             (G.withTree (next (σ p I))).toStrategicKernelGame.IsNashFor
               (KernelGame.euPref G.toStrategicKernelGame) σ :=
           ih (σ p I) (hpi_next (σ p I)) _
             (ReachBy_append hreach_root (.action (σ p I) (.here _))) (.here _)
-        have hOpt := hNashOpt who s'
+        have hNashOpt' := ((G.withTree (next (σ p I))).toStrategicKernelGame.toGameForm.isNashFor_iff
+          (KernelGame.euPref G.toStrategicKernelGame) σ).1 hNashOpt
+        have hOpt :
+            expect ((next (σ p I)).evalDist (pureToBehavioral σ)) (fun ω => G.utility ω who) ≥
+            expect ((next (σ p I)).evalDist (pureToBehavioral (Function.update σ who s'p)))
+              (fun ω => G.utility ω who) := hNashOpt' who s'p
         have hpw : p ≠ who := Ne.symm hwho
-        simpa [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
-          evalDist_decision, pureToBehavioral, Function.update, hpw,
-          GameForm.correlatedOutcome_pure, KernelGame.toGameForm] using hOpt
+        have hL : (GameTree.decision I next).evalDist (pureToBehavioral σ) =
+            (next (σ p I)).evalDist (pureToBehavioral σ) := by
+          simp [evalDist_decision, pureToBehavioral]
+        have hR : (GameTree.decision I next).evalDist
+            (pureToBehavioral (Function.update σ who s'p)) =
+            (next (σ p I)).evalDist (pureToBehavioral (Function.update σ who s'p)) := by
+          simp [evalDist_decision, pureToBehavioral, Function.update, hpw]
+        show expect ((GameTree.decision I next).evalDist (pureToBehavioral σ))
+            (fun ω => G.utility ω who) ≥
+          expect ((GameTree.decision I next).evalDist
+            (pureToBehavioral (Function.update σ who s'p)))
+            (fun ω => G.utility ω who)
+        rw [hL, hR]
+        exact hOpt
     | @cons a _ _ _ _ hstep hr' =>
       cases a with
       | chance k b =>

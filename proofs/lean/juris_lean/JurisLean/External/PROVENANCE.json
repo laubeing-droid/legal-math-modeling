@@ -233,8 +233,10 @@
       "upstream_sha256": "015c47887ebc566984f3380b1424a0dfacec0d3432344671071a2d2d527a19d6"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: use direct mpr in spe_implies_isNash and apply GameForm.isNashFor_iff before unfolding toStrategicKernelGame in entrySPE_isSPE proof bodies (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Languages.EFG.Refinements",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Languages/EFG/Refinements.lean",
       "source": "gametheory",
@@ -540,8 +542,10 @@
       "upstream_sha256": "9d035fc21affe39c4d40d11f2f7af1ca5df70b8addcfbc155591ab7e40e010df"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: discharge Fin 2 index goals with simp after convert in IsZeroSum.nash_interchangeable_of_bounded proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Minimax",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Minimax.lean",
       "source": "gametheory",
@@ -608,8 +612,10 @@
       "upstream_sha256": "5d158688bb54ab38ee7a12bf9563d972e93daa651c937afe171f60356a952951"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: apply GameForm.isNashFor_iff before unfolding toStrategicKernelGame in spe_hasNoOneShotDeviation and nash_of_noOSD_of_bounded proof bodies (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.OneShotDeviation",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/OneShotDeviation.lean",
       "source": "gametheory",

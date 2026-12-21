@@ -66,8 +66,9 @@ theorem learningPolicy_raw
     ((learningPolicy L choose) i r).map (toAction r ht) =
       choose i r (privateParameter (L i) r) := by
   simp only [learningPolicy,dif_pos ht,PMF.map_comp]
-  simpa only [Function.comp_def,toAction_ofAction] using
-    PMF.map_id (choose i r (privateParameter (L i) r))
+  have hcomp : toAction r ht ∘ ofAction r ht = id := funext (toAction_ofAction r ht)
+  rw [hcomp]
+  exact PMF.map_id _
 
 /-- This is the actual next decision, after the same environment result has
 updated each player's own observation and private parameter. -/

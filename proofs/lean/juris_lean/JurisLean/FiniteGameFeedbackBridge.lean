@@ -107,8 +107,9 @@ theorem parameterPolicy_raw {T : Nat} (q₀ : ℝ) (choose : ℝ → PMF Bool)
     ((parameterPolicy T q₀ choose) () r).map (toAction r ht) =
       choose (privateParameter q₀ r) := by
   simp only [parameterPolicy, dif_pos ht, PMF.map_comp]
-  simpa only [Function.comp_def, toAction_ofAction] using
-    (PMF.map_id (choose (privateParameter q₀ r)))
+  have hcomp : toAction r ht ∘ ofAction r ht = id := funext (toAction_ofAction r ht)
+  rw [hcomp]
+  exact PMF.map_id _
 
 /-- The original fair action kernel is preserved at each active personal record. -/
 theorem fairPolicy_raw {T : Nat} (s₀ : NumericState)
@@ -139,17 +140,22 @@ theorem nativeStep_replay {T : Nat} (s₀ : NumericState) (β : BitPlan T)
     (h : BitHistory T) (ht : h.val.length < T) :
     (((game T s₀).nativeStep β h).map (replay s₀)).toMeasure =
       ClosedLoop.step UnifiedFeedbackBridge.model (replay s₀ h) := by
-  have hk (a : (game T s₀).core.JointActionAt h) :
+  have hk (a : (i : Unit) → ActionAt ((game T s₀).observe i h)) :
       (((game T s₀).step h a).map (replay s₀)) =
         (coinPMF (replay s₀ h)).map (UnifiedFeedbackBridge.after (replay s₀ h)) := by
     simp only [Game.step, dif_pos ht, game, PMF.map_comp]
     congr 1
     funext y
     exact replay_advance s₀ h ht _ y
-  unfold Game.nativeStep
-  rw [PMF.map_bind]
-  simp_rw [hk]
-  rw [PMF.bind_const]
+  have hbind : ((game T s₀).nativeStep β h).map (replay s₀) =
+      (coinPMF (replay s₀ h)).map (UnifiedFeedbackBridge.after (replay s₀ h)) := by
+    unfold Game.nativeStep
+    rw [PMF.map_bind]
+    have hfun : (fun a => ((game T s₀).step h a).map (replay s₀)) =
+        fun _ => (coinPMF (replay s₀ h)).map (UnifiedFeedbackBridge.after (replay s₀ h)) :=
+      funext hk
+    rw [hfun, PMF.bind_const]
+  rw [hbind]
   exact coin_update_step _
 
 /-- The direct game law has the same bounded clock as the core machine. -/
@@ -351,7 +357,7 @@ theorem fair_nativeStep_fullReplay {T : Nat} (s₀ : NumericState)
       ClosedLoop.step UnifiedFeedbackBridge.historyModel (fullReplay s₀ h) := by
   let r := (game T s₀).observe () h
   have hr : stage r < T := by simpa [r] using ht
-  have hk (a : (game T s₀).core.JointActionAt h) :
+  have hk (a : (i : Unit) → ActionAt ((game T s₀).observe i h)) :
       (((game T s₀).step h a).map (fullReplay s₀)) =
         (coinPMF (replay s₀ h)).map (fun y =>
           ClosedLoop.update UnifiedFeedbackBridge.historyModel
@@ -366,7 +372,12 @@ theorem fair_nativeStep_fullReplay {T : Nat} (s₀ : NumericState)
           (fun z => ClosedLoop.update UnifiedFeedbackBridge.historyModel (fullReplay s₀ h, z)) := by
     unfold Game.nativeStep
     rw [PMF.map_bind]
-    simp_rw [hk]
+    have hfun : (fun a => ((game T s₀).step h a).map (fullReplay s₀)) =
+        fun a => (coinPMF (replay s₀ h)).map (fun y =>
+          ClosedLoop.update UnifiedFeedbackBridge.historyModel
+            (fullReplay s₀ h, (toAction r hr (a ()), y))) :=
+      funext hk
+    rw [hfun]
     rw [Math.PMFProduct.pmfPi_bind_eval
       (fun i => fairPolicy T s₀ i ((game T s₀).observe i h)) ()
       (fun a => (coinPMF (replay s₀ h)).map (fun y =>

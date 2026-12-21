@@ -561,8 +561,10 @@
       "upstream_sha256": "9733dab6d6c9d6987cfbcaac453c65bf391858c4b37d59a87eae6ae615ace839"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: replace strict simpa calls with direct definitional exact terms in NashExistenceMixed proof bodies (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.NashExistenceMixed",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/NashExistenceMixed.lean",
       "source": "gametheory",

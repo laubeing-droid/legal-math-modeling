@@ -307,16 +307,21 @@ theorem pureToBehavioral_update {S : InfoStructure}
     (σ : PureProfile S) (p : S.Player) (s' : PureStrategy S p) :
     pureToBehavioral (Function.update σ p s') =
     Function.update (pureToBehavioral σ) p (fun I => PMF.pure (s' I)) := by
-  funext p' I
+  funext p'
   by_cases h : p' = p
   · subst h
-    change PMF.pure (Function.update σ p' s' p' I) =
-      Function.update (pureToBehavioral σ) p' (fun I => PMF.pure (s' I)) p' I
-    rw [Function.update_self, Function.update_self]
-  · change PMF.pure (Function.update σ p s' p' I) =
-      Function.update (pureToBehavioral σ) p (fun I => PMF.pure (s' I)) p' I
-    rw [Function.update_of_ne h, Function.update_of_ne h]
-    rfl
+    have h1 : Function.update σ p' s' p' = s' := Function.update_self p' s' σ
+    have h2 : Function.update (pureToBehavioral σ) p' (fun I => PMF.pure (s' I)) p' =
+        (fun I => PMF.pure (s' I)) := Function.update_self p' _ (pureToBehavioral σ)
+    exact (show pureToBehavioral (Function.update σ p' s') p' = (fun I => PMF.pure (s' I)) from
+      congrArg (fun (f : PureStrategy S p') =>
+        (fun I => PMF.pure (f I) : BehavioralStrategy S p')) h1).trans h2.symm
+  · have h1 : Function.update σ p s' p' = σ p' := Function.update_of_ne h s' σ
+    have h2 : Function.update (pureToBehavioral σ) p (fun I => PMF.pure (s' I)) p' =
+        pureToBehavioral σ p' := Function.update_of_ne h _ (pureToBehavioral σ)
+    exact (show pureToBehavioral (Function.update σ p s') p' = pureToBehavioral σ p' from
+      congrArg (fun (f : PureStrategy S p') =>
+        (fun I => PMF.pure (f I) : BehavioralStrategy S p')) h1).trans h2.symm
 
 /-- Reinterpret an EFG game with the same meta-data and a different tree root. -/
 def EFGGame.withTree (G : EFGGame) (t : GameTree G.inf G.Outcome) : EFGGame where

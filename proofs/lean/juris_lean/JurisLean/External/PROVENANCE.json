@@ -29,8 +29,10 @@
       "upstream_sha256": "3108b7ffc7d83f16b15f4c1f6c7c2b0eb5dcb1d8983d42995229ce25b4a99c58"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: discharge Fin 2 index goals with simp after convert in isSaddlePoint_iff_isNash proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Concepts.Minimax",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Concepts/Minimax.lean",
       "source": "gametheory",
@@ -44,8 +46,10 @@
       "upstream_sha256": "1186adc4b34a41009086708cbe7309493edcd306ec4ea677702d186b3a301b12"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: avoid implicit-transparency simp on mixedExtension.Profile in weighted_gain_sum_zero_of_bounded and isNash_iff_gains_nonpos_of_bounded proof bodies (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Concepts.MixedExtension",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Concepts/MixedExtension.lean",
       "source": "gametheory",
@@ -262,8 +266,10 @@
       "upstream_sha256": "883fea274687cbc5833cc397865a2d898e116e3ad6f3916e15112a81a6497782"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: rewrite Function.update explicitly via update_self/update_of_ne in pureToBehavioral_update proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Languages.EFG.Syntax",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Languages/EFG/Syntax.lean",
       "source": "gametheory",

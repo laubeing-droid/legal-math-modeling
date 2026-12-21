@@ -35,7 +35,7 @@ theorem req_step (i : ι) (h t : History T ι State Action)
     have hact : π (G.observe i h) = a i :=
       @Subsingleton.elim (ActionAt (G.observe i h))
         (terminal_action_subsingleton (G.observe i h) (by simpa using ht)) _ _
-    simp [hact]
+    exact ⟨fun hr => ⟨hr, hact⟩, fun hr => hr.1⟩
 
 section Runs
 

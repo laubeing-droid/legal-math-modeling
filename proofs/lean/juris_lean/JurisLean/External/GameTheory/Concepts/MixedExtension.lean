@@ -181,8 +181,8 @@ theorem weighted_gain_sum_zero_of_bounded
         G.mixedExtension.eu (Function.update σ who (PMF.pure a)) who) =
       G.mixedExtension.eu σ who := by
     have h := G.mixedExtension_eu_update_of_bounded σ who (σ who) hbd
-    simp only [Function.update_eq_self] at h
-    exact h.symm
+    exact h.symm.trans (congrArg (fun p : G.mixedExtension.Profile => G.mixedExtension.eu p who)
+      (Function.update_eq_self who (σ : G.mixedExtension.Profile)))
   -- The second piece is `eu σ who` (constant times PMF mass).
   have hconst :
       (∑' a : G.Strategy who, ((σ who) a).toReal * G.mixedExtension.eu σ who) =
@@ -214,8 +214,8 @@ theorem isNash_iff_gains_nonpos_of_bounded
     have hdecomp := G.mixedExtension_eu_update_of_bounded σ who τ (hbd who)
     rw [hdecomp]
     conv_rhs => rw [show G.mixedExtension.eu σ who =
-        expect τ (fun _ => G.mixedExtension.eu σ who) from by
-      simp [expect_const]]
+        expect τ (fun _ => G.mixedExtension.eu σ who) from
+      (expect_const τ (G.mixedExtension.eu σ who)).symm]
     apply Math.ProbabilityMassFunction.expect_mono_of_pointwise_bounded
       (C := |C who| + |G.mixedExtension.eu σ who|)
     · intro a

@@ -309,8 +309,14 @@ theorem pureToBehavioral_update {S : InfoStructure}
     Function.update (pureToBehavioral σ) p (fun I => PMF.pure (s' I)) := by
   funext p' I
   by_cases h : p' = p
-  · subst h; simp [pureToBehavioral]
-  · simp [pureToBehavioral, h]
+  · subst h
+    change PMF.pure (Function.update σ p' s' p' I) =
+      Function.update (pureToBehavioral σ) p' (fun I => PMF.pure (s' I)) p' I
+    rw [Function.update_self, Function.update_self]
+  · change PMF.pure (Function.update σ p s' p' I) =
+      Function.update (pureToBehavioral σ) p (fun I => PMF.pure (s' I)) p' I
+    rw [Function.update_of_ne h, Function.update_of_ne h]
+    rfl
 
 /-- Reinterpret an EFG game with the same meta-data and a different tree root. -/
 def EFGGame.withTree (G : EFGGame) (t : GameTree G.inf G.Outcome) : EFGGame where

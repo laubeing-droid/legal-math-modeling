@@ -600,6 +600,8 @@ private theorem mem_atomAllFinset (x : Atom) : x ∈ atomAllFinset := by
   rw [List.mem_toFinset]
   cases x <;> simp only [atomAllList, List.mem_cons, eq_self_iff_true, true_or, or_true]
 
+attribute [irreducible] atomAllFinset
+
 instance : Fintype Atom :=
   ⟨atomAllFinset, mem_atomAllFinset⟩
 
@@ -648,6 +650,8 @@ private theorem mem_lawSourceAllFinset (x : LawSource) : x ∈ lawSourceAllFinse
   unfold lawSourceAllFinset
   rw [List.mem_toFinset]
   cases x <;> simp only [lawSourceAllList, List.mem_cons, eq_self_iff_true, true_or, or_true]
+
+attribute [irreducible] lawSourceAllFinset
 
 instance : Fintype LawSource :=
   ⟨lawSourceAllFinset, mem_lawSourceAllFinset⟩

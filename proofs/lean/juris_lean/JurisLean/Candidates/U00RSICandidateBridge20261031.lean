@@ -466,6 +466,7 @@ theorem native_pending_binds_actual_parent_and_sample {m : Nat}
   intro candidate candidateKnown
   have properties := known_prepared_candidate_reads_current_journal
     prefixState.service now input.last protocol prefixState.learner.proposals candidate candidateKnown
-  simpa only [post] using properties
+  rw [post]
+  exact properties
 
 end JurisLean.Candidates.U00RSICandidateBridge20261031

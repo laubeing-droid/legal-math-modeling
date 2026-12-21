@@ -299,14 +299,16 @@ theorem serialApply_eq_combined_of_noCollision {α : Type} [DecidableEq α]
                   right
                   refine ⟨hrev, ?_⟩
                   rintro ⟨j, hj, hzj⟩
-                  rcases List.mem_cons.mp hj with rfl | hjr
-                  · have ht := (memList_eq_true_iff z k.rems).mpr hzj
+                  rcases List.mem_cons.mp hj with hjk | hjr
+                  · rw [hjk] at hzj
+                    have ht := (memList_eq_true_iff z k.rems).mpr hzj
                     rw [hkr] at ht; cases ht
                   · exact hnr ⟨j, hjr, hzj⟩
       · intro h
         rcases h with ⟨ka, hka, hza⟩ | ⟨hv, hnr⟩
-        · rcases List.mem_cons.mp hka with rfl | hkar
-          · right
+        · rcases List.mem_cons.mp hka with hkak | hkar
+          · rw [hkak] at hza
+            right
             constructor
             · have hka_b : memList z k.adds = true := (memList_eq_true_iff z k.adds).mpr hza
               simp [reviseState, hka_b]

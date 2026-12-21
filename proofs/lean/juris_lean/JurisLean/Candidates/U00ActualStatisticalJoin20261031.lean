@@ -45,7 +45,8 @@ theorem sample_packet_reads_actual_column {m n : Nat}
           (Fin.cast size.symm i) = data i := by
   refine ⟨by simp [samplePacket], ?_⟩
   intro i
-  simp [calibrationData, samplePacket, List.get_ofFn]
+  simp [calibrationData, samplePacket]
+  exact congrArg data (Fin.ext (by simp))
 
 private theorem packet_empirical_score {m n : Nat} {H : Type}
     (template : CalibrationPacket m) (models : List (List ℚ))

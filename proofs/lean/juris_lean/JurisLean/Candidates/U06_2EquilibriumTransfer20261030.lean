@@ -430,7 +430,17 @@ inductive BargainTerminal where
   | accept0 (first : Bool)
   | accept1 (first second : Bool)
   | failure (first second : Bool)
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype BargainTerminal :=
+  ⟨[ .accept0 false, .accept0 true,
+     .accept1 false false, .accept1 false true, .accept1 true false, .accept1 true true,
+     .failure false false, .failure false true, .failure true false, .failure true true ].toFinset,
+   fun x => by
+     cases x with
+     | accept0 a => cases a <;> simp
+     | accept1 a b => cases a <;> cases b <;> simp
+     | failure a b => cases a <;> cases b <;> simp⟩
 
 inductive BargainHistory where
   | root
@@ -438,7 +448,29 @@ inductive BargainHistory where
   | rejected0 (first : Bool)
   | offered1 (first second : Bool)
   | terminal (z : BargainTerminal)
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype BargainHistory :=
+  ⟨[ .root,
+     .offered0 false, .offered0 true,
+     .rejected0 false, .rejected0 true,
+     .offered1 false false, .offered1 false true, .offered1 true false, .offered1 true true,
+     .terminal (.accept0 false), .terminal (.accept0 true),
+     .terminal (.accept1 false false), .terminal (.accept1 false true),
+     .terminal (.accept1 true false), .terminal (.accept1 true true),
+     .terminal (.failure false false), .terminal (.failure false true),
+     .terminal (.failure true false), .terminal (.failure true true) ].toFinset,
+   fun x => by
+     cases x with
+     | root => simp
+     | offered0 a => cases a <;> simp
+     | rejected0 a => cases a <;> simp
+     | offered1 a b => cases a <;> cases b <;> simp
+     | terminal z =>
+       cases z with
+       | accept0 a => cases a <;> simp
+       | accept1 a b => cases a <;> cases b <;> simp
+       | failure a b => cases a <;> cases b <;> simp⟩
 
 def bargainActor : BargainHistory → Option Bool
   | .root => some false

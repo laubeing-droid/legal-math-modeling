@@ -545,11 +545,12 @@ theorem bankruptcy_art93_sequential_additivity {n : Nat}
       rw [ha1 i, add_posPart_eq_intMax]
       simp only [posPart, intMax]
       by_cases hp : p i ≤ lam1 * (c i : Int)
-      · by_cases hz : 0 ≤ lam2 * (c i : Int) - lam1 * (c i : Int)
-        · simp [hp, hz]; omega
-        · simp [hp, hz]
-      · have hle0 : ¬ (0 ≤ lam2 * (c i : Int) - p i) := by omega
-        simp [hp, hle0]
+      · simp [hp]
+        intro h
+        omega
+      · simp [hp]
+        intro h
+        omega
     have hQ0 : Q = 0 := by
       rw [← hSum2]
       exact sumFinInt_zero a2 hZero2

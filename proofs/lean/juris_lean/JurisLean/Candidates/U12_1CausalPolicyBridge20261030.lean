@@ -86,9 +86,9 @@ private theorem loggingMass_nonnegative
 private theorem loggingMass_measurable
     (K : Kernel XSpace (JointOutcome Act)) (a : Act) :
     Measurable (fun x => loggingMass K x a) := by
-  simpa only [loggingMass, measureReal_def] using
-    (Kernel.measurable_coe K
-      ((measurableSet_singleton a).preimage measurable_snd)).ennreal_toReal
+  change Measurable (fun x => ((K x) (Prod.snd ⁻¹' {a})).toReal)
+  exact (Kernel.measurable_coe K
+    ((measurableSet_singleton a).preimage measurable_snd)).ennreal_toReal
 
 private theorem probability_row_le_one
     (p : Act → ℝ) (nonnegative : ∀ a, 0 ≤ p a)
@@ -315,7 +315,7 @@ theorem finite_action_causal_ipw
     have hm : Measurable (fun q : XSpace × JointOutcome Act => q.2.1 a) :=
       (measurable_pi_apply a).comp (measurable_fst.comp measurable_snd)
     apply (integrable_map_measure hm.aestronglyMeasurable measurableXT.aemeasurable).2
-    simpa only [T, jointObservation] using potentialIntegrable a
+    exact potentialIntegrable a
   have coordinatesAE : ∀ᵐ x ∂P.map X, ∀ a,
       Integrable (fun z : JointOutcome Act => z.1 a) (K x) := by
     apply ae_all_iff.mpr
@@ -323,13 +323,13 @@ theorem finite_action_causal_ipw
     simpa only [K, actualConditional, T] using
       (MeasureTheory.Integrable.condDistrib_ae_map
         (μ := P) (X := X) (Y := T)
-        measurableT.aemeasurable (coordinateJoint a))
+        measurableX.aemeasurable measurableT.aemeasurable (coordinateJoint a))
   have coordinateNormIntegral (a : Act) : Integrable
       (fun x => ∫ z : JointOutcome Act, ‖z.1 a‖ ∂K x) (P.map X) := by
     simpa only [K, actualConditional, T] using
       (MeasureTheory.Integrable.integral_norm_condDistrib_map
         (μ := P) (X := X) (Y := T)
-        measurableT.aemeasurable (coordinateJoint a))
+        measurableX.aemeasurable measurableT.aemeasurable (coordinateJoint a))
   have dominatingIntegral : Integrable
       (fun x => ∑ a, ∫ z : JointOutcome Act, ‖z.1 a‖ ∂K x) (P.map X) :=
     integrable_finsetSum Finset.univ (fun a _ => coordinateNormIntegral a)
@@ -341,7 +341,7 @@ theorem finite_action_causal_ipw
     simpa only [K, actualConditional, T] using
       (MeasureTheory.AEStronglyMeasurable.integral_condDistrib_map
         (μ := P) (X := X) (Y := T) (f := fun q => ‖F q‖)
-        measurableT.aemeasurable measurableF.aestronglyMeasurable.norm)
+        measurableX.aemeasurable measurableT.aemeasurable measurableF.aestronglyMeasurable.norm)
   have normIntegralIntegrable : Integrable
       (fun x => ∫ z, ‖F (x, z)‖ ∂K x) (P.map X) := by
     apply dominatingIntegral.mono' normIntegralMeasurable
@@ -353,7 +353,7 @@ theorem finite_action_causal_ipw
   have integrableF : Integrable F L := by
     apply (MeasureTheory.AEStronglyMeasurable.ae_integrable_condDistrib_map_iff
       (μ := P) (X := X) (Y := T) (f := F)
-      measurableT.aemeasurable measurableF.aestronglyMeasurable).mp
+      measurableX.aemeasurable measurableT.aemeasurable measurableF.aestronglyMeasurable).mp
     constructor
     · simpa only [K, actualConditional, T] using fiberIntegrable
     · simpa only [K, actualConditional, T] using normIntegralIntegrable
@@ -365,11 +365,11 @@ theorem finite_action_causal_ipw
   have integrableG : Integrable G L := by
     apply (integrable_map_measure measurableG.aestronglyMeasurable
       measurableXT.aemeasurable).2
-    simpa only [G, jointPolicyReturn, T, jointObservation] using policyIntegrable
+    exact policyIntegrable
   have disintegration : (P.map X) ⊗ₘ K = L := by
     simpa only [K, L, actualConditional, T] using
       (compProd_map_condDistrib (μ := P) (X := X) (Y := T)
-        measurableT.aemeasurable)
+        measurableX.aemeasurable measurableT.aemeasurable)
   have integrableFComp : Integrable F ((P.map X) ⊗ₘ K) := by
     rw [disintegration]
     exact integrableF

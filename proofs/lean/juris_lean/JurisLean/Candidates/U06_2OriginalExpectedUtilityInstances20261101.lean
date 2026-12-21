@@ -30,12 +30,12 @@ open JurisLean.Candidates.Final20261021
 /-- Integrate an arbitrary real-valued outcome over the actual Bernoulli law. -/
 theorem bernoulli_expected_value (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (f : Bool → ℝ) :
-    (∫ o, f o ∂bernoulliMeasure q hq0 hq1) = q * f true + (1 - q) * f false := by
+    (∫ o, f o ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) = q * f true + (1 - q) * f false := by
   have hnn : q.toNNReal ≤ 1 := by
     change (q.toNNReal : ℝ) ≤ (1 : ℝ)
     rw [Real.coe_toNNReal q hq0]
     exact hq1
-  unfold bernoulliMeasure
+  unfold BernoulliMeanInstance20261031.bernoulliMeasure
   rw [PMF.integral_eq_sum]
   simp [Fintype.sum_bool, PMF.bernoulli_apply,
     NNReal.coe_sub hnn, NNReal.coe_one,
@@ -48,7 +48,7 @@ def cashOutcome (outcome : Bool) (success failure commonCost : ℝ) : ℝ :=
 theorem bernoulli_expected_cash (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (success failure commonCost : ℝ) :
     (∫ outcome, cashOutcome outcome success failure commonCost
-      ∂bernoulliMeasure q hq0 hq1) = Decision.net q success failure commonCost := by
+      ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) = Decision.net q success failure commonCost := by
   rw [bernoulli_expected_value q hq0 hq1 (cashOutcome · success failure commonCost)]
   simp [cashOutcome, Decision.net] <;> ring
 
@@ -57,7 +57,7 @@ cost is subtracted once from either outcome. -/
 theorem branch_costs_paid_once (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (grossSuccess successCost grossFailure failureCost commonCost : ℝ) :
     (∫ outcome, cashOutcome outcome (grossSuccess - successCost)
-      (grossFailure - failureCost) commonCost ∂bernoulliMeasure q hq0 hq1) =
+      (grossFailure - failureCost) commonCost ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) =
       Decision.net q (grossSuccess - successCost) (grossFailure - failureCost)
         commonCost :=
   bernoulli_expected_cash q hq0 hq1 (grossSuccess - successCost)
@@ -78,7 +78,7 @@ theorem expected_cash_from_event_sets (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
       (failure.image RealCashEvent.id) (common.image RealCashEvent.id))
     (unitTag : AmountTag) (sameUnit : ∀ e ∈ entries, e.tag = unitTag) :
     (∫ outcome, netCash ((if outcome then success else failure) ∪ common) party
-      ∂bernoulliMeasure q hq0 hq1) =
+      ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) =
       Decision.net q (netCash success party) (netCash failure party)
         (-netCash common party) := by
   have branchCash : ∀ outcome,
@@ -94,7 +94,7 @@ theorem expected_cash_from_event_sets (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
   calc
     _ = ∫ outcome, cashOutcome outcome (netCash success party)
           (netCash failure party) (-netCash common party)
-          ∂bernoulliMeasure q hq0 hq1 := by
+          ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1 := by
         apply integral_congr_ae
         exact Filter.Eventually.of_forall branchCash
     _ = Decision.net q (netCash success party) (netCash failure party)
@@ -107,7 +107,7 @@ theorem bernoulli_utility_two_branch (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (utility : ℝ → ℝ) (wealth success failure commonCost : ℝ)
     (noncash : Bool → ℝ) :
     (∫ outcome, utility (wealth + cashOutcome outcome success failure commonCost) +
-      noncash outcome ∂bernoulliMeasure q hq0 hq1) =
+      noncash outcome ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) =
       q * (utility (wealth + (success - commonCost)) + noncash true) +
         (1 - q) * (utility (wealth + (failure - commonCost)) + noncash false) := by
   rw [bernoulli_expected_value q hq0 hq1
@@ -120,7 +120,7 @@ actual expected utility is the affine image of expected net cash. -/
 theorem linear_risk_neutral_expected_utility (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (slope offset wealth success failure commonCost noncash : ℝ) :
     (∫ outcome, (slope * (wealth + cashOutcome outcome success failure commonCost) +
-      offset + noncash) ∂bernoulliMeasure q hq0 hq1) =
+      offset + noncash) ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) =
       slope * (wealth + Decision.net q success failure commonCost) + offset + noncash := by
   rw [bernoulli_expected_value q hq0 hq1
     (fun outcome => slope * (wealth + cashOutcome outcome success failure commonCost) +
@@ -135,9 +135,9 @@ theorem linear_risk_neutral_action_order_iff
     (slope offset wealth commonNoncash success1 failure1 cost1 success2 failure2 cost2 : ℝ)
     (slopePositive : 0 < slope) :
     (∫ outcome, (slope * (wealth + cashOutcome outcome success1 failure1 cost1) +
-      offset + commonNoncash) ∂bernoulliMeasure q1 hq10 hq11) ≤
+      offset + commonNoncash) ∂BernoulliMeanInstance20261031.bernoulliMeasure q1 hq10 hq11) ≤
       (∫ outcome, (slope * (wealth + cashOutcome outcome success2 failure2 cost2) +
-        offset + commonNoncash) ∂bernoulliMeasure q2 hq20 hq21) ↔
+        offset + commonNoncash) ∂BernoulliMeanInstance20261031.bernoulliMeasure q2 hq20 hq21) ↔
       Decision.net q1 success1 failure1 cost1 ≤ Decision.net q2 success2 failure2 cost2 := by
   rw [linear_risk_neutral_expected_utility q1 hq10 hq11 slope offset wealth
       success1 failure1 cost1 commonNoncash,
@@ -162,9 +162,9 @@ theorem linear_risk_neutral_threshold_iff (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤
     (slope offset wealth commonNoncash b k : ℝ)
     (slopePositive : 0 < slope) (bPositive : 0 < b) :
     (∫ outcome, (slope * (wealth + cashOutcome outcome 0 0 0) + offset + commonNoncash)
-      ∂bernoulliMeasure q hq0 hq1) ≤
+      ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) ≤
       (∫ outcome, (slope * (wealth + cashOutcome outcome b 0 k) +
-        offset + commonNoncash) ∂bernoulliMeasure q hq0 hq1) ↔
+        offset + commonNoncash) ∂BernoulliMeanInstance20261031.bernoulliMeasure q hq0 hq1) ↔
       k / b ≤ q := by
   rw [linear_risk_neutral_action_order_iff q hq0 hq1 q hq0 hq1
     slope offset wealth commonNoncash
@@ -175,9 +175,9 @@ theorem linear_risk_neutral_threshold_iff (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤
 /-- Higher success probability need not imply greater expected cash. -/
 theorem higher_win_probability_lower_expected_cash :
     (9 / 10 : ℝ) > 1 / 2 ∧
-    (∫ outcome, cashOutcome outcome 1 0 0 ∂bernoulliMeasure (9 / 10)
+    (∫ outcome, cashOutcome outcome 1 0 0 ∂BernoulliMeanInstance20261031.bernoulliMeasure (9 / 10)
       (by norm_num) (by norm_num)) <
-      (∫ outcome, cashOutcome outcome 4 0 0 ∂bernoulliMeasure (1 / 2)
+      (∫ outcome, cashOutcome outcome 4 0 0 ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2)
         (by norm_num) (by norm_num)) := by
   constructor
   · norm_num
@@ -188,16 +188,16 @@ theorem higher_win_probability_lower_expected_cash :
 /-- Equal expected cash can yield different expected utility under a strictly
 concave utility on nonnegative wealth. -/
 theorem same_expected_cash_different_concave_utility :
-    (∫ outcome, cashOutcome outcome 5 5 0 ∂bernoulliMeasure (1 / 2)
+    (∫ outcome, cashOutcome outcome 5 5 0 ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2)
       (by norm_num) (by norm_num)) = 5 ∧
-    (∫ outcome, cashOutcome outcome 10 0 0 ∂bernoulliMeasure (1 / 2)
+    (∫ outcome, cashOutcome outcome 10 0 0 ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2)
       (by norm_num) (by norm_num)) = 5 ∧
     (∀ outcome, 0 ≤ (0 + cashOutcome outcome 5 5 0) ∧
       0 ≤ (0 + cashOutcome outcome 10 0 0)) ∧
     (∫ outcome, Real.sqrt (0 + cashOutcome outcome 10 0 0)
-      ∂bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) <
+      ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) <
       (∫ outcome, Real.sqrt (0 + cashOutcome outcome 5 5 0)
-        ∂bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) := by
+        ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) := by
   have hJensen := Real.strictConcaveOn_sqrt.2
     (show (0 : ℝ) ∈ Set.Ici 0 by norm_num)
     (show (10 : ℝ) ∈ Set.Ici 0 by norm_num)
@@ -212,14 +212,14 @@ theorem same_expected_cash_different_concave_utility :
     cases outcome <;> norm_num [cashOutcome]
   have hRiskyUtility :
       (∫ outcome, Real.sqrt (0 + cashOutcome outcome 10 0 0)
-        ∂bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) =
+        ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) =
         (1 / 2 : ℝ) * Real.sqrt 10 + (1 / 2 : ℝ) * Real.sqrt 0 := by
     rw [bernoulli_expected_value (1 / 2) (by norm_num) (by norm_num)
       (fun outcome => Real.sqrt (0 + cashOutcome outcome 10 0 0))]
     simp [cashOutcome]
   have hSureUtility :
       (∫ outcome, Real.sqrt (0 + cashOutcome outcome 5 5 0)
-        ∂bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) = Real.sqrt 5 := by
+        ∂BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) = Real.sqrt 5 := by
     rw [bernoulli_expected_value (1 / 2) (by norm_num) (by norm_num)
       (fun outcome => Real.sqrt (0 + cashOutcome outcome 5 5 0))]
     simp [cashOutcome] <;> ring

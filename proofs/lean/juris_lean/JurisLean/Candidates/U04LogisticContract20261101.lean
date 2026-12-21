@@ -111,8 +111,15 @@ private theorem empiricalLoss_nonneg (X : Fin n → Fin d → ℚ)
 
 private theorem continuous_empiricalLoss (X : Fin n → Fin d → ℚ)
     (Y : Fin n → Bool) : Continuous (empiricalLoss X Y) := by
-  unfold empiricalLoss
-  exact continuous_const.mul (continuous_finset_sum Finset.univ fun i _ => continuous_loss (X i) (Y i))
+  have hsum : ∀ s : Finset (Fin n), Continuous (fun β => ∑ i ∈ s, loss (X i) (Y i) β) := by
+    intro s
+    classical
+    induction s using Finset.induction_on with
+    | empty => simpa using continuous_const
+    | @insert a s ha ih =>
+      simp_rw [Finset.sum_insert ha]
+      exact (continuous_loss (X a) (Y a)).add ih
+  exact continuous_const.mul (hsum Finset.univ)
 
 private theorem convexOn_empiricalLoss (X : Fin n → Fin d → ℚ)
     (Y : Fin n → Bool) : ConvexOn ℝ univ (empiricalLoss X Y) := by

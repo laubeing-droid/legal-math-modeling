@@ -40,7 +40,6 @@ theorem conditional_correct_score_is_calibrated
 
 /-- L91: discharge the original binary/bounded L2 premises, then reuse the
 conditional decomposition and minimum; integral_condExp gives the population objective. -/
-set_option maxHeartbeats 1600000 in
 theorem bounded_binary_brier_contract
     {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -66,10 +65,16 @@ theorem bounded_binary_brier_contract
   refine ⟨decomposition, ?_,
     q05_1_conditional_brier_unique_optimum (m₀ := mΩ) μ m hm Y p hY hp scoreMeasurable⟩
   calc
-    (∫ w, (Y w - p w) ^ 2 ∂μ) = ∫ w, (μ[(Y - p) ^ 2 | m]) w ∂μ :=
+    (∫ w, (Y w - p w) ^ 2 ∂μ) = ∫ w, ((Y - p) ^ 2) w ∂μ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+      simp only [Pi.pow_apply, Pi.sub_apply]
+    _ = ∫ w, (μ[(Y - p) ^ 2 | m]) w ∂μ :=
       (integral_condExp hm).symm
-    _ = ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ 2 ∂μ :=
+    _ = ∫ w, (Var[Y; μ | m] + (μ[Y | m] - p) ^ 2) w ∂μ :=
       integral_congr_ae decomposition
+    _ = ∫ w, (Var[Y; μ | m]) w + ((μ[Y | m]) w - p w) ^ 2 ∂μ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+      simp only [Pi.add_apply, Pi.pow_apply, Pi.sub_apply]
 
 def fairLabel (b : Bool) : ℝ := if b then 1 else 0
 

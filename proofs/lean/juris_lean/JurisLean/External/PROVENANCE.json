@@ -669,8 +669,10 @@
       "upstream_sha256": "d4c2a028b0f6c90df9dde04923a165b7acaeb464ad8aa5d29a3dff435f622ec0"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 / Mathlib compatibility: unfold pushforward in simpa inside pmfPi_bind_update_map (statement unchanged)."
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Math.PMFProduct",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Math/PMFProduct.lean",
       "source": "gametheory",

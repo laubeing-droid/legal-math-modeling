@@ -23,13 +23,29 @@ inductive Visible where
   | prior
   | seen (signal : Bool)
   | settled (success : Bool)
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype Visible :=
+  ⟨[ .prior, .seen false, .seen true, .settled false, .settled true ].toFinset,
+   fun x => by
+     cases x with
+     | prior => simp
+     | seen b => cases b <;> simp
+     | settled b => cases b <;> simp⟩
 
 inductive Choice where
   | guess (answer : Bool)
   | buy
   | stop
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype Choice :=
+  ⟨[ .guess false, .guess true, .buy, .stop ].toFinset,
+   fun x => by
+     cases x with
+     | guess b => cases b <;> simp
+     | buy => simp
+     | stop => simp⟩
 
 private lemma pair_univ :
     (Finset.univ : Finset (Bool × Bool)) =

@@ -72,7 +72,7 @@ theorem fixed_groups_bernoulli_uniform_error
     (sampleMeasurable : ∀ g i, Measurable (sample g i))
     (independent : ∀ g, iIndepFun (sample g) μ)
     (law : ∀ g i, IdentDistrib (sample g i) id μ
-      (bernoulliMeasure (p g) (hp0 g) (hp1 g)))
+      (BernoulliMeanInstance20261031.bernoulliMeasure (p g) (hp0 g) (hp1 g)))
     (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
     1 - δ ≤ μ.real {w | ∀ g : Fin m,
       |empiricalMean (fun i w => bitValue (sample g i w)) w - p g| ≤

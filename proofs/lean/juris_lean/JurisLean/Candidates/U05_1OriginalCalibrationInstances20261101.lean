@@ -56,14 +56,42 @@ theorem bounded_binary_brier_contract
   have hY : MemLp Y 2 μ := MemLp.of_bound labelMeasurable 1 <| by
     filter_upwards [binary] with w hw
     rcases hw with hw | hw <;> simp [hw]
-  have ambientScore : Measurable[mΩ] p := scoreMeasurable.measurable.mono hm le_rfl
-  have hp : MemLp p 2 μ := MemLp.of_bound ambientScore.aestronglyMeasurable 1 <| by
+  have hp : MemLp p 2 μ := MemLp.of_bound (scoreMeasurable.mono hm).aestronglyMeasurable 1 <| by
     filter_upwards [scoreRange] with w hw
     rw [Real.norm_eq_abs, abs_of_nonneg hw.1]
     exact hw.2
-  have decomposition := q05_1_conditional_brier_decomposition (m₀ := mΩ) μ m hm Y p hY hp scoreMeasurable
-  refine ⟨decomposition, ?_,
-    q05_1_conditional_brier_unique_optimum (m₀ := mΩ) μ m hm Y p hY hp scoreMeasurable⟩
+  have expanded : μ[(Y - p) ^ 2 | m] =ᵐ[μ]
+      μ[Y ^ 2 | m] - 2 * μ[Y | m] * p + p ^ 2 := by
+    rw [sub_sq]
+    have squareY : Integrable (Y ^ 2) μ := hY.integrable_sq
+    have product : Integrable (2 * Y * p) μ := by
+      rw [mul_assoc]
+      exact (memLp_one_iff_integrable.1 <| hY.mul hp).const_mul _
+    have squareP : Integrable (p ^ 2) μ := hp.integrable_sq
+    filter_upwards [condExp_add (m := m) (squareY.sub product) squareP,
+      condExp_sub (m := m) squareY product,
+      condExp_mul_of_stronglyMeasurable_right scoreMeasurable product
+        ((hY.integrable one_le_two).const_mul _), condExp_ofNat (m := m) 2 Y]
+      with w h₀ h₁ h₂ h₃
+    simp [h₀, h₁, h₂, h₃, condExp_of_stronglyMeasurable hm (scoreMeasurable.pow _) squareP]
+  have decomposition : μ[(Y - p) ^ 2 | m] =ᵐ[μ] Var[Y; μ | m] + (μ[Y | m] - p) ^ 2 := by
+    filter_upwards [expanded, condVar_ae_eq_condExp_sq_sub_sq_condExp hm hY] with w hRisk hVariance
+    dsimp at hRisk hVariance ⊢
+    rw [hRisk, hVariance]
+    ring
+  have unique_optimum : ∀ᵐ w ∂μ, (Var[Y; μ | m]) w ≤ (μ[(Y - p) ^ 2 | m]) w ∧
+      ((Var[Y; μ | m]) w = (μ[(Y - p) ^ 2 | m]) w ↔ p w = (μ[Y | m]) w) := by
+    filter_upwards [decomposition] with w hRisk
+    dsimp at hRisk
+    constructor
+    · nlinarith [sq_nonneg ((μ[Y | m]) w - p w)]
+    · constructor
+      · intro same
+        nlinarith
+      · intro same
+        rw [same] at hRisk
+        simpa using hRisk.symm
+  refine ⟨decomposition, ?_, unique_optimum⟩
   calc
     (∫ w, (Y w - p w) ^ 2 ∂μ) = ∫ w, ((Y - p) ^ 2) w ∂μ := by
       refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)

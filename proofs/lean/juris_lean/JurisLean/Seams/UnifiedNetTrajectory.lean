@@ -799,7 +799,7 @@ theorem ecoChain_sources : ∀ st ∈ ecoChain, srcInForce st.rule.src = true :=
   List.all_eq_true.mp ecoChain_sources_scan
 
 /-- 网络原子总数读数（57 材料＋29 推导＋10 失败）。 -/
-theorem net_atom_card : Fintype.card Atom = 96 := by rfl
+theorem net_atom_card : Fintype.card Atom = 96 := card_atom_eq_96
 
 /-! ## 四、部分料案：缺料阻断与轨迹差异 -/
 

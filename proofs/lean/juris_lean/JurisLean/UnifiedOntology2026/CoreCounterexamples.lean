@@ -421,6 +421,7 @@ theorem empty_cost_not_vacuous_in_leg :
     | done => cases h0
     | act a k =>
         have h1 := h0.2 false ⟨rfl, rfl⟩
+        dsimp only [emptyCostFailSystem] at h1
         cases hk : k () with
         | done => rw [hk] at h1; cases h1
         | act _ _ => rw [hk] at h1; exact h1
@@ -501,7 +502,8 @@ theorem runsRes_implies_runsLeg_H4_lift (sys : PlanningSystem)
           U_lift (sys.afterRes uR yR f) (sys.afterLeg uL yL) ∧
           sys.viewRes uR a yR f = g (sys.viewLeg uL a yL)) :
     ∀ n π uR uL, U_lift uR uL → sys.RunsRes n π uR → sys.RunsLeg n (translatePolicy g π) uL
-  | _, .done, uR, uL, hU, hG => hH1 uR uL hU hG
+  | 0, .done, uR, uL, hU, hG => hH1 uR uL hU hG
+  | _ + 1, .done, uR, uL, hU, hG => hH1 uR uL hU hG
   | 0, .act _ _, _, _, _, h => False.elim h
   | n + 1, .act a k, uR, uL, hU, ⟨hReadyR, hCont⟩ => by
       refine ⟨hH2 uR uL a hU hReadyR, ?_⟩
@@ -745,7 +747,7 @@ theorem feas1_strong_not_implies_feas2_two_account :
   · refine ⟨⟨⟨.acctA, false, false, .init⟩, Or.inl rfl⟩, ?_⟩
     intro u hu
     rcases hu with rfl | rfl
-    · refine ⟨.act .locate (fun _ => .act .takeA .done), ?_⟩
+    · refine ⟨.act .locate (fun _ => .act .takeA (fun _ => .done)), ?_⟩
       refine ⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, ?_⟩
       intro y hM
       cases hM
@@ -753,7 +755,7 @@ theorem feas1_strong_not_implies_feas2_two_account :
       intro y2 hM2
       cases hM2
       rfl
-    · refine ⟨.act .locate (fun _ => .act .takeB .done), ?_⟩
+    · refine ⟨.act .locate (fun _ => .act .takeB (fun _ => .done)), ?_⟩
       refine ⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, ?_⟩
       intro y hM
       cases hM
@@ -788,11 +790,13 @@ theorem feas1_strong_not_implies_feas2_two_account :
                 | locate => rcases hA1.1.1 with ⟨y, hM⟩; cases hM
                 | takeA =>
                     have hB2 := hB1.2 .failed rfl
+                    dsimp only [twoAcctSystem] at hB2
                     cases hk2 : k2 false with
                     | done => rw [hk2] at hB2; cases hB2
                     | act _ _ => rw [hk2] at hB2; exact hB2
                 | takeB =>
                     have hA2 := hA1.2 .failed rfl
+                    dsimp only [twoAcctSystem] at hA2
                     cases hk2 : k2 false with
                     | done => rw [hk2] at hA2; cases hA2
                     | act _ _ => rw [hk2] at hA2; exact hA2
@@ -805,7 +809,7 @@ theorem two_account_known_code01_feas2_true :
     twoAcctSystem.Feas2 2 S_sep01 := by
   refine ⟨⟨⟨.acctA, false, true, .init⟩, Or.inl rfl⟩, ?_⟩
   apply (backwardLeg_iff_exists_policy twoAcctSystem 2 S_sep01).mpr
-  refine ⟨.act .locate (fun | true => .act .takeB .done | false => .act .takeA .done), ?_⟩
+  refine ⟨.act .locate (fun | true => .act .takeB (fun _ => .done) | false => .act .takeA (fun _ => .done)), ?_⟩
   intro u hu
   rcases hu with rfl | rfl
   · refine ⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, ?_⟩
@@ -859,11 +863,13 @@ theorem two_account_unknown_code_feas2_false :
               | locate => rcases hA1.1.1 with ⟨y, hM⟩; cases hM
               | takeA =>
                   have hB2 := hB1.2 .failed rfl
+                  dsimp only [twoAcctSystem] at hB2
                   cases hk2 : k2 false with
                   | done => rw [hk2] at hB2; cases hB2
                   | act _ _ => rw [hk2] at hB2; exact hB2
               | takeB =>
                   have hA2 := hA1.2 .failed rfl
+                  dsimp only [twoAcctSystem] at hA2
                   cases hk2 : k2 false with
                   | done => rw [hk2] at hA2; cases hA2
                   | act _ _ => rw [hk2] at hA2; exact hA2
@@ -896,23 +902,26 @@ theorem feas3_not_implies_feas2_without_H4_cost_leak :
   constructor
   · refine ⟨⟨⟨.acctA, false, false, .init⟩, Or.inl rfl⟩, ?_⟩
     apply (backwardRes_iff_exists_policy costLeakSystem 2 S_blind00).mpr
-    refine ⟨.act .locate (fun | 1 => .act .takeA .done | _ => .act .takeB .done), ?_⟩
+    dsimp only [costLeakSystem]
+    refine ⟨.act .locate (fun | (1 : Nat) => .act .takeA (fun _ => .done) | _ => .act .takeB (fun _ => .done)), ?_⟩
     intro u hu
     rcases hu with rfl | rfl
-    · refine ⟨⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨1, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
+    · dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
+      refine ⟨⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨1, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y f hM hC
       cases hM
-      have hf : f = 1 := hC
-      subst hf
+      cases hC
+      dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
       refine ⟨⟨⟨⟨.goal, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨1, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y2 _ hM2 _
       cases hM2
       rfl
-    · refine ⟨⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨2, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
+    · dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
+      refine ⟨⟨⟨⟨.located, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨2, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y f hM hC
       cases hM
-      have hf : f = 2 := hC
-      subst hf
+      cases hC
+      dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
       refine ⟨⟨⟨⟨.goal, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨2, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y2 _ hM2 _
       cases hM2
@@ -930,6 +939,7 @@ theorem feas3_not_implies_feas2_without_H4_cost_leak :
         | locate =>
             have hA1 := hA.2 .located rfl
             have hB1 := hB.2 .located rfl
+            dsimp only [costLeakSystem] at hA1 hB1
             cases hk : k () with
             | done => rw [hk] at hA1; cases hA1
             | act a2 k2 =>
@@ -938,11 +948,13 @@ theorem feas3_not_implies_feas2_without_H4_cost_leak :
                 | locate => rcases hA1.1.1 with ⟨y, hM⟩; cases hM
                 | takeA =>
                     have hB2 := hB1.2 .failed rfl
+                    dsimp only [costLeakSystem] at hB2
                     cases hk2 : k2 () with
                     | done => rw [hk2] at hB2; cases hB2
                     | act _ _ => rw [hk2] at hB2; exact hB2
                 | takeB =>
                     have hA2 := hA1.2 .failed rfl
+                    dsimp only [costLeakSystem] at hA2
                     cases hk2 : k2 () with
                     | done => rw [hk2] at hA2; cases hA2
                     | act _ _ => rw [hk2] at hA2; exact hA2
@@ -983,12 +995,15 @@ theorem feas2_not_implies_feas3_liquidity_shortfall :
     refine ⟨.act () (fun _ => .act () (fun _ => .act () (fun _ => .done))), ?_⟩
     intro u hu
     subst hu
+    dsimp only [PlanningSystem.RunsLeg, PlanningSystem.ReadyLeg, cashSystem]
     refine ⟨⟨⟨1, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y1 hM1
     rcases hM1 with ⟨_, rfl⟩
+    dsimp only [PlanningSystem.RunsLeg, PlanningSystem.ReadyLeg, cashSystem]
     refine ⟨⟨⟨2, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y2 hM2
     rcases hM2 with ⟨_, rfl⟩
+    dsimp only [PlanningSystem.RunsLeg, PlanningSystem.ReadyLeg, cashSystem]
     refine ⟨⟨⟨3, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y3 hM3
     rcases hM3 with ⟨_, rfl⟩
@@ -999,13 +1014,14 @@ theorem feas2_not_implies_feas3_liquidity_shortfall :
     cases π with
     | done => cases h0
     | act a1 k1 =>
+        dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, cashSystem] at h0
         have h1 := h0.2 1 (-6) ⟨by omega, rfl⟩ (Or.inl ⟨rfl, rfl⟩)
         cases hk1 : k1 () with
         | done => rw [hk1] at h1; cases h1
         | act a2 k2 =>
             rw [hk1] at h1
+            dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, cashSystem] at h1
             have hCov := (h1.1.2 2 ⟨by omega, rfl⟩).2 (-6) (Or.inr (Or.inl ⟨rfl, rfl⟩))
-            simp only [cashSystem] at hCov
             omega
 
 end JurisLean.UnifiedOntology2026

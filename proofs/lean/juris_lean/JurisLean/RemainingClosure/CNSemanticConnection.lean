@@ -120,10 +120,16 @@ theorem actual_step_law (initial : Situation) (catalog : Fin k → PackedCommand
     _ = (policy (encode initial catalog h)).map
         (fun a => encode initial catalog (h ++ [a])) B := by
       rw [Measure.map_apply Measurable.of_discrete hB]
-      simpa only [Set.indicator_apply] using
-        (lintegral_indicator_one
-          ((Measurable.of_discrete : Measurable (fun a : Fin k => encode initial catalog (h ++ [a]))) hB)
-          (μ := policy (encode initial catalog h)))
+      have hInd :
+          (fun a : Fin k => B.indicator (1 : (List (Fin k) × Private) → ℝ≥0∞)
+            (encode initial catalog (h ++ [a]))) =
+          ((fun a : Fin k => encode initial catalog (h ++ [a])) ⁻¹' B).indicator 1 := by
+        funext a
+        by_cases hm : encode initial catalog (h ++ [a]) ∈ B <;> simp [Set.indicator, hm]
+      rw [hInd]
+      exact lintegral_indicator_one
+        ((Measurable.of_discrete : Measurable (fun a : Fin k => encode initial catalog (h ++ [a]))) hB)
+        (μ := policy (encode initial catalog h))
 
 /-- The next command law reads the actual post-history AND actual learned table. -/
 theorem next_action_reads_actual_post (initial : Situation) (catalog : Fin k → PackedCommand)
@@ -1157,8 +1163,7 @@ lemma learned_formula (s : Situation) (ready : FitReady s) (y : Bool) :
   have act : (Act.learnModel != Act.learnModel) = false := by decide
   change engineMaterialAllowed (fitPost s y) ⟨toyScope,(input s y).target⟩ (input s y) = true at allowed
   simp only [Examples.request,toyRequest,act,beq_self_eq_true,Bool.not_true,Bool.false_or,
-    Bool.false_eq_true,↓reduceIte]
-  rw [allowed]
+    Bool.false_eq_true,allowed,↓reduceIte]
   norm_num [learnedTable,input,Engines.material,fitInput,fitted,Examples.request,toyRequest]
   rfl
 
@@ -1494,9 +1499,8 @@ theorem actual_payment (source : Situation) (ready : LegalReady source) :
   rw [actual_permission (learned source true) current]
   simp only [Law.continueWith,quiet]
   rw [performPaired_actual source ready account atAccount relation payer payee tag conservation consistent]
-  simp only [Law.atomic,checkPost]
-  rw [cashPost_world_check (learned source true) current source account]
-  rfl
+  simp only [Law.atomic,checkPost,
+    cashPost_world_check (learned source true) current source account,↓reduceIte]
 
 /-- This is a compositional episode over the previous full CN post, never a
 reset to a fixture. Only initialization below starts from cashStart. -/
@@ -1714,9 +1718,8 @@ theorem public_performance (source : Situation) (ready : LegalReady source)
   simp only [Law.continueWith,quiet]
   rw [paired_performance source ready y quantity nonnegative account atAccount
     relation payer payee tag conservation consistent]
-  simp only [Law.atomic,checkPost]
-  rw [post_world (learned source y) current source quantity account]
-  rfl
+  simp only [Law.atomic,checkPost,
+    post_world (learned source y) current source quantity account,↓reduceIte]
 
 def episode (s : Situation) (action y : Bool) : Situation :=
   (executeCommand (learned s y)

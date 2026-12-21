@@ -593,17 +593,29 @@ private def atomAllList : List Atom :=
     .fraudConviction, .remoteProfitAward, .corporateVeilPierced, .loanFinalDecree,
     .dependentClaimFinalDecree, .adminFinalDisposition ]
 
-private def atomAllFinset : Finset Atom := atomAllList.toFinset
+private theorem atomAllList_nodup : atomAllList.Nodup := by
+  have hmap : atomAllList.map Atom.ctorIdx = List.range 96 := rfl
+  have hrange : (atomAllList.map Atom.ctorIdx).Nodup := by
+    rw [hmap]
+    simp
+  exact List.Nodup.of_map Atom.ctorIdx hrange
+
+private def atomAllFinset : Finset Atom :=
+  ⟨atomAllList, by simpa using atomAllList_nodup⟩
 
 private theorem mem_atomAllFinset (x : Atom) : x ∈ atomAllFinset := by
   unfold atomAllFinset
-  rw [List.mem_toFinset]
+  simp only [Finset.mem_mk, Multiset.mem_coe]
   cases x <;> simp only [atomAllList, List.mem_cons, eq_self_iff_true, true_or, or_true]
+
+private theorem card_atomAllFinset : atomAllFinset.card = 96 := rfl
 
 attribute [irreducible] atomAllFinset
 
 instance : Fintype Atom :=
   ⟨atomAllFinset, mem_atomAllFinset⟩
+
+theorem card_atom_eq_96 : Fintype.card Atom = 96 := card_atomAllFinset
 
 /- 裸构造子开箱：本件陈述与证明大量直接引用材料/状态原子。 -/
 open Atom

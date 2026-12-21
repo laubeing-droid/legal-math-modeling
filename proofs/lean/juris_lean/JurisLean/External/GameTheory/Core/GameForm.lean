@@ -500,7 +500,8 @@ theorem isNashFor_iff (F : GameForm ι)
       constDeviateDistributionFn_pure, correlatedOutcome_pure] using hwho s'
   · intro h who s'
     simpa [IsNashFor, IsDeviationEqFamilyFor, constantDeviationProfileFamily,
-      constDeviateDistributionFn_pure, correlatedOutcome_pure] using h who s'
+      constDeviateDistributionFn_pure, correlatedOutcome_pure,
+      correlatedOutcome_constDeviateDistributionFn_pure] using h who s'
 
 open Classical in
 /-- An action `s` is dominant for player `who` w.r.t. a preference if `who` weakly

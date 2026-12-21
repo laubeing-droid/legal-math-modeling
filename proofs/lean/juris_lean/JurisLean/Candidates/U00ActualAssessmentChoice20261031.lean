@@ -209,7 +209,7 @@ theorem actual_assessment_and_next_action_joint_confidence
   have serviceSame :
       (finishAdaptiveRound state.learning request samples permits).post.service =
         (activatedRound state.learning evaluation samples base.sampling permits base.permit).service := by
-    simpa only [request, sampledRequest] using
+    simpa only [request, sampledRequest, activatedRound] using
       (fresh_round_post_service_is_actual_activation state.learning declaration request samples permits
         evaluation loaded fresh round room pending actualEvaluation actualLoad)
   rw [← serviceSame] at result

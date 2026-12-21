@@ -593,11 +593,20 @@ private def atomAllList : List Atom :=
     .fraudConviction, .remoteProfitAward, .corporateVeilPierced, .loanFinalDecree,
     .dependentClaimFinalDecree, .adminFinalDisposition ]
 
+private theorem range_nodup : ∀ n : ℕ, (List.range n).Nodup
+  | 0 => List.nodup_nil
+  | n + 1 => by
+      rw [List.range_succ, List.nodup_append]
+      refine ⟨range_nodup n, by simp, ?_⟩
+      intro a ha b hb
+      simp only [List.mem_range, List.mem_singleton] at ha hb
+      omega
+
 private theorem atomAllList_nodup : atomAllList.Nodup := by
   have hmap : atomAllList.map Atom.ctorIdx = List.range 96 := rfl
   have hrange : (atomAllList.map Atom.ctorIdx).Nodup := by
     rw [hmap]
-    simp
+    exact range_nodup 96
   exact List.Nodup.of_map Atom.ctorIdx hrange
 
 private def atomAllFinset : Finset Atom :=

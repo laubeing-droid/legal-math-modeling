@@ -790,13 +790,15 @@ theorem feas1_strong_not_implies_feas2_two_account :
                 | locate => rcases hA1.1.1 with ⟨y, hM⟩; cases hM
                 | takeA =>
                     have hB2 := hB1.2 .failed rfl
-                    dsimp only [twoAcctSystem] at hB2
+                    have hvB2 : twoAcctSystem.viewLeg (twoAcctSystem.afterLeg ⟨.acctB, false, false, .init⟩ .located) .takeA .failed = false := rfl
+                    rw [hvB2] at hB2
                     cases hk2 : k2 false with
                     | done => rw [hk2] at hB2; cases hB2
                     | act _ _ => rw [hk2] at hB2; exact hB2
                 | takeB =>
                     have hA2 := hA1.2 .failed rfl
-                    dsimp only [twoAcctSystem] at hA2
+                    have hvA2 : twoAcctSystem.viewLeg (twoAcctSystem.afterLeg ⟨.acctA, false, false, .init⟩ .located) .takeB .failed = false := rfl
+                    rw [hvA2] at hA2
                     cases hk2 : k2 false with
                     | done => rw [hk2] at hA2; cases hA2
                     | act _ _ => rw [hk2] at hA2; exact hA2
@@ -863,13 +865,15 @@ theorem two_account_unknown_code_feas2_false :
               | locate => rcases hA1.1.1 with ⟨y, hM⟩; cases hM
               | takeA =>
                   have hB2 := hB1.2 .failed rfl
-                  dsimp only [twoAcctSystem] at hB2
+                  have hvB2 : twoAcctSystem.viewLeg (twoAcctSystem.afterLeg ⟨.acctB, true, false, .init⟩ .located) .takeA .failed = false := rfl
+                  rw [hvB2] at hB2
                   cases hk2 : k2 false with
                   | done => rw [hk2] at hB2; cases hB2
                   | act _ _ => rw [hk2] at hB2; exact hB2
               | takeB =>
                   have hA2 := hA1.2 .failed rfl
-                  dsimp only [twoAcctSystem] at hA2
+                  have hvA2 : twoAcctSystem.viewLeg (twoAcctSystem.afterLeg ⟨.acctA, false, true, .init⟩ .located) .takeB .failed = false := rfl
+                  rw [hvA2] at hA2
                   cases hk2 : k2 false with
                   | done => rw [hk2] at hA2; cases hA2
                   | act _ _ => rw [hk2] at hA2; exact hA2
@@ -911,7 +915,6 @@ theorem feas3_not_implies_feas2_without_H4_cost_leak :
       intro y f hM hC
       cases hM
       cases hC
-      dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
       refine ⟨⟨⟨⟨.goal, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨1, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y2 _ hM2 _
       cases hM2
@@ -921,7 +924,6 @@ theorem feas3_not_implies_feas2_without_H4_cost_leak :
       intro y f hM hC
       cases hM
       cases hC
-      dsimp only [PlanningSystem.RunsRes, PlanningSystem.ReadyRes, PlanningSystem.ReadyLeg, costLeakSystem]
       refine ⟨⟨⟨⟨.goal, rfl⟩, fun _ _ => trivial⟩, fun _ _ => ⟨⟨2, rfl⟩, fun _ _ => trivial⟩⟩, ?_⟩
       intro y2 _ hM2 _
       cases hM2
@@ -999,7 +1001,6 @@ theorem feas2_not_implies_feas3_liquidity_shortfall :
     refine ⟨⟨⟨1, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y1 hM1
     rcases hM1 with ⟨_, rfl⟩
-    dsimp only [PlanningSystem.RunsLeg, PlanningSystem.ReadyLeg, cashSystem]
     refine ⟨⟨⟨2, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y2 hM2
     rcases hM2 with ⟨_, rfl⟩

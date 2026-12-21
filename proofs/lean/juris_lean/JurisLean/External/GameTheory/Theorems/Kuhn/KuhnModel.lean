@@ -148,8 +148,11 @@ theorem currentObs_projectStatesFrom (O : ObsModelCore ι σ Obs Act) (i : ι)
       | nil =>
           simp [projectStatesFrom, currentObs, (O.infoState i).current_push]
       | cons t ts =>
-          simpa [projectStatesFrom] using
-            ih ((O.infoState i).push v (O.observe i s))
+          cases h : (t :: ts).getLast? with
+          | none => exact absurd (List.getLast?_eq_none_iff.mp h) (List.cons_ne_nil t ts)
+          | some x =>
+              simpa [projectStatesFrom, h] using
+                ih ((O.infoState i).push v (O.observe i s))
 
 /-- Observation equivalence: two states look the same to player `i`. -/
 def obsEq (O : ObsModelCore ι σ Obs Act) (i : ι) (s t : σ) : Prop :=

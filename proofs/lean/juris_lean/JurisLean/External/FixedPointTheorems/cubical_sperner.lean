@@ -791,7 +791,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
     apply Finset.card_nbij f2
     {
       intro I hI
-      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hI ⊢
+      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hI ⊢
       exact (hcomp I).mpr hI
     }
     {
@@ -819,9 +819,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       obtain ⟨I, h4⟩ := h4
       use I
-      refine ⟨?_, h4⟩
-      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact (hcomp I).mp (h4 ▸ h3)
+      exact ⟨(hcomp I).mp (h4 ▸ h3), h4⟩
     }
   }
 

@@ -163,8 +163,10 @@
       "upstream_sha256": "bc2c49676648d81b6ea1e3584bda45939c8707548c294882bafcc90f5d4daa73"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: add correlatedOutcome_constDeviateDistributionFn_pure to simpa in isNashFor_iff proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Core.GameForm",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Core/GameForm.lean",
       "source": "gametheory",
@@ -417,8 +419,10 @@
       "upstream_sha256": "c29e02d1cc7c6a3b0c9c26ff0f47630d30c417130aeaec1f622c8d5acc0b7327"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: case-split (t :: ts).getLast? in currentObs_projectStatesFrom proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Kuhn.KuhnModel",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Kuhn/KuhnModel.lean",
       "source": "gametheory",

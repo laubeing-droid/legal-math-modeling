@@ -22806,8 +22806,8 @@
     "JurisLean.Candidates.U06_2EquilibriumTransfer20261030.strictMono_expected_preference_reversal",
     "JurisLean.Seams.UnifiedEquilExist.legalGame_mixedExtension_eu"
    ],
-   "sha256": "d91f8a50b9f49dcf22e4e3c276c67f3c2218fde17cce893c0a0a31ad7b642c11",
-   "size_bytes": 37083,
+   "sha256": "0b5c5648e61016f63ea30fb24b059bdf1c19c7155d3668e858b7615b69ab7a41",
+   "size_bytes": 40259,
    "theorem_count": 30,
    "theorem_count_bol_convention": 30
   },
@@ -33525,8 +33525,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Languages/EFG/Refinements.lean",
    "print_axioms_targets": [],
-   "sha256": "b19947c8f0cb71182a0548ffefa7a61ce8d7cd2225032849cfa4104da680a2fe",
-   "size_bytes": 19686,
+   "sha256": "0e310205e469fa08833c25e6ceb32eded46db0bbc5a6f9ca981b0b589bdfab18",
+   "size_bytes": 19924,
    "theorem_count": 20,
    "theorem_count_bol_convention": 20
   },
@@ -35805,8 +35805,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Minimax.lean",
    "print_axioms_targets": [],
-   "sha256": "9c097f3a4ee1bd6d14d30a2a0738041a200a3a4b36b7e98b4dedefaabe32f3a1",
-   "size_bytes": 10187,
+   "sha256": "bc5793d968c1f84e26ab8b22622a898dfe84bcf02d3fcbe2b6c00b2be84c5926",
+   "size_bytes": 10205,
    "theorem_count": 10,
    "theorem_count_bol_convention": 10
   },
@@ -36047,8 +36047,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/OneShotDeviation.lean",
    "print_axioms_targets": [],
-   "sha256": "f277968447545bd690ca595df6cb4c1bde610f9986358d813077e1c8bd2033b0",
-   "size_bytes": 17785,
+   "sha256": "fa39057924c92f3f3119a729e5a4abe9c135f6d2cfd4ac9695fb0d22ef58275c",
+   "size_bytes": 17896,
    "theorem_count": 7,
    "theorem_count_bol_convention": 7
   },
@@ -53900,8 +53900,8 @@
     "private_parameters_advance",
     "simultaneous_best_replies_can_cycle"
    ],
-   "sha256": "4ff75edb21af65700339fb71ffcfd82cfca910730f8660a6c9978733bb670790",
-   "size_bytes": 32012,
+   "sha256": "fa1d408a5af4f2e4c738367b88d4589463eaadffe420a89662c9a2f679b3a97f",
+   "size_bytes": 32118,
    "theorem_count": 17,
    "theorem_count_bol_convention": 17
   },
@@ -63569,8 +63569,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Seams/UnifiedEquilExist.lean",
    "print_axioms_targets": [],
-   "sha256": "65065e301b35efba8de2f38ede9f57fabcfd8a66893d05ed0b5d08f750c84549",
-   "size_bytes": 42830,
+   "sha256": "bc03dc2e551a010b982d5106ed1684d7d1faa659603846f38d26cb8bdbdd478f",
+   "size_bytes": 43048,
    "theorem_count": 47,
    "theorem_count_bol_convention": 47
   },
@@ -80015,12 +80015,12 @@
    "proofs/lean/juris_lean/JurisLean/ULMCoreCompAxiomAudit.lean"
   ]
  },
- "source_inventory_digest": "970c76d87ee4826258cf5dd72bd475ef04d359219dab8e80d2c8a52137f1b26d",
+ "source_inventory_digest": "c7ac3cc70dd4793f8d2d42d1c7a8f44b414dedeb0fd16904fadcba2538b89949",
  "status": "static_source_inventory_not_release_certificate",
  "subject": {
   "branch": "feat/lean-4.36-unified-l1-l2",
-  "commit": "7c2272b1f7b19115dad99b264bf60485ad1a14ca",
-  "tree": "a40c3b39dff516eb4bdbb9ea5ac0342a3845d4e1"
+  "commit": "9370dc313065239cf6e3998e5f497a6db00aeae2",
+  "tree": "e499fad3a14316d66646e16f973096722e124d0f"
  },
  "subject_binding": {
   "binding": "BOUND_TO_SUBJECT",

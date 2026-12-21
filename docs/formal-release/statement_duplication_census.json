@@ -333,12 +333,12 @@
     "(u : (I → Act) → I → ℝ) : ∃ σ : I → Act → ℝ, InSimplexR σ ∧ IsNashR u σ": [
       {
         "carrier": "root/other/finite_legal_mixed_equilibrium_exists",
-        "line": 459,
+        "line": 462,
         "path": "Seams/UnifiedEquilExist.lean"
       },
       {
         "carrier": "root/other/finite_legal_mixed_equilibrium_exists_upstream",
-        "line": 613,
+        "line": 614,
         "path": "Seams/UnifiedEquilExist.lean"
       }
     ],

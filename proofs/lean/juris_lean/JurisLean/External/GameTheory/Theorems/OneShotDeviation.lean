@@ -76,28 +76,33 @@ theorem spe_hasNoOneShotDeviation (G : EFGGame)
     (hspe : G.IsSubgamePerfectEq σ) : HasNoOneShotDeviation G σ := by
   intro p I next ⟨h, hreach⟩ a'
   have hSub := perfectInfo_isSubgame_decision G.tree hpi I next hreach
+  let s' : PureStrategy G.inf p := Function.update (σ p) I a'
   -- Extract Nash inequality with our local Function.update instance
   have hDecN : expect ((.decision I next : GameTree G.inf G.Outcome).evalDist
       (pureToBehavioral σ)) (fun ω => G.utility ω p) ≥
     expect ((.decision I next : GameTree G.inf G.Outcome).evalDist
-      (pureToBehavioral (Function.update σ p (Function.update (σ p) I a'))))
+      (pureToBehavioral (Function.update σ p s')))
       (fun ω => G.utility ω p) := by
     have h' := ((G.withTree (.decision I next)).toStrategicKernelGame.toGameForm.isNashFor_iff
       (KernelGame.euPref G.toStrategicKernelGame) σ).1 (hspe _ hSub)
-    exact h' p (Function.update (σ p) I a')
+    have hRaw := h' p s'
+    dsimp only [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
+      KernelGame.toGameForm] at hRaw
+    convert hRaw
   -- Simplify both sides
   have hEvalL : (.decision I next : GameTree G.inf G.Outcome).evalDist (pureToBehavioral σ) =
       (next (σ p I)).evalDist (pureToBehavioral σ) := by
     simp [evalDist_decision, pureToBehavioral]
   have hEvalR : (.decision I next : GameTree G.inf G.Outcome).evalDist
-      (pureToBehavioral (Function.update σ p (Function.update (σ p) I a'))) =
-      (next a').evalDist
-        (pureToBehavioral (Function.update σ p (Function.update (σ p) I a'))) := by
-    simp [evalDist_decision, pureToBehavioral]
+      (pureToBehavioral (Function.update σ p s')) =
+      (next a').evalDist (pureToBehavioral (Function.update σ p s')) := by
+    have hAct : Function.update σ p s' p I = a' := by
+      simp [s', Function.update]
+    simp [evalDist_decision, pureToBehavioral, hAct]
   -- In subtree next a', the one-shot deviation agrees with σ
   have hpi_dec : IsPerfectInfo (.decision I next) := IsPerfectInfo_subtree hpi hreach
   have hAgree : (next a').evalDist
-      (pureToBehavioral (Function.update σ p (Function.update (σ p) I a'))) =
+      (pureToBehavioral (Function.update σ p s')) =
       (next a').evalDist (pureToBehavioral σ) := by
     apply evalDist_eq_of_agree
     intro q J hIn
@@ -105,7 +110,7 @@ theorem spe_hasNoOneShotDeviation (G : EFGGame)
     · subst hq
       have hJI : J ≠ I := fun hEq =>
         perfectInfo_root_not_in_subtree (hpi := hpi_dec) (hEq ▸ hIn)
-      simp [Function.update, hJI]
+      simp [s', Function.update, hJI]
     · simp [Function.update, hq]
   rw [hEvalL, hEvalR, hAgree] at hDecN
   exact hDecN

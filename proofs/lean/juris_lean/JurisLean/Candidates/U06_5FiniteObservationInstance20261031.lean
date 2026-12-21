@@ -307,7 +307,9 @@ theorem actual_purchase_trajectory_and_single_cost (k : ℝ) :
   have net :
       trajectoryExpectation control (netReward k) terminal
         observeThenAct 2 [] .prior = 4 / 5 - k := by
-    simpa only [netReward, purchase_gross, paid] using accounted
+    change trajectoryExpectation control (fun t s a => 0 - acquisition k t s a) terminal
+      observeThenAct 2 [] .prior = 4 / 5 - k
+    rw [accounted, purchase_gross, paid]
   refine ⟨paid, net, ?_⟩
   rw [net]
   constructor <;> intro h <;> linarith

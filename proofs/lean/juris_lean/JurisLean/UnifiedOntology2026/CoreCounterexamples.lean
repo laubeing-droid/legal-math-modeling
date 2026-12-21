@@ -1004,7 +1004,6 @@ theorem feas2_not_implies_feas3_liquidity_shortfall :
     refine ⟨⟨⟨2, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y2 hM2
     rcases hM2 with ⟨_, rfl⟩
-    dsimp only [PlanningSystem.RunsLeg, PlanningSystem.ReadyLeg, cashSystem]
     refine ⟨⟨⟨3, by omega, rfl⟩, fun _ _ => trivial⟩, ?_⟩
     intro y3 hM3
     rcases hM3 with ⟨_, rfl⟩

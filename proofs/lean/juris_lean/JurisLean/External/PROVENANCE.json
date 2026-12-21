@@ -314,8 +314,10 @@
       "upstream_sha256": "157a4a60f2dcd42756dcddb2514860e441fd5031ba07df87f06e04e38b9cac67"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: include ↓reduceIte in jointActionDist_pureToBehavioral simpa (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Kuhn.BehavioralToMixedCore",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Kuhn/BehavioralToMixedCore.lean",
       "source": "gametheory",
@@ -490,8 +492,10 @@
       "upstream_sha256": "5dc57e33ab288d250a88fd2ce8b332ed98e9827089a56c4e7b50a2c441d587c3"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: add ObsModel.toCore in stateSnapshot_projectStatesFrom and delegate currentObs_projectStatesFrom directly to O.toCore (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Kuhn.ObsModel",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Kuhn/ObsModel.lean",
       "source": "gametheory",

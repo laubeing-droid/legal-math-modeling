@@ -791,7 +791,10 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
     apply Finset.card_nbij f2
     {
       intro I hI
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hI ⊢
+      change I ∈ ({I | complete_simplex SC2 SC2.n I} : Finset (Fin (SC2.n + 1) → SC2.G)) at hI
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hI
+      change f2 I ∈ ({I | complete_boundary_face SC1 I} : Finset (Fin (k + 1) → SC1.G))
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       exact (hcomp I).mpr hI
     }
     {
@@ -819,7 +822,10 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       obtain ⟨I, h4⟩ := h4
       use I
-      exact ⟨(hcomp I).mp (h4 ▸ h3), h4⟩
+      refine ⟨?_, h4⟩
+      change I ∈ ({I | complete_simplex SC2 SC2.n I} : Finset (Fin (SC2.n + 1) → SC2.G))
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact (hcomp I).mp (h4 ▸ h3)
     }
   }
 

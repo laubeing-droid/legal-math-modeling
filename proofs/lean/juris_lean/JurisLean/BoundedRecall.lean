@@ -92,7 +92,7 @@ finite-horizon game. Every action and its following observation is retained. -/
 def toFiniteRecord (v : PersonalRecord T Obs Action) :
     LegalMath.FiniteHorizon.PersonalRecord T Obs Action :=
   (v.2.1 0, ⟨List.ofFn (fun i : Fin v.1.val => (v.2.2 i, v.2.1 i.succ)), by
-    simpa using stage_le v⟩)
+    simpa [stage] using stage_le v⟩)
 
 @[simp] theorem toFiniteRecord_stage (v : PersonalRecord T Obs Action) :
     LegalMath.FiniteHorizon.stage (toFiniteRecord v) = stage v := by
@@ -107,6 +107,7 @@ theorem toFiniteRecord_event (v : PersonalRecord T Obs Action) (i : Fin (stage v
     (toFiniteRecord v).2.val[i.val]'(by
       simpa [toFiniteRecord, stage] using i.isLt) = (v.2.2 i, v.2.1 i.succ) := by
   simp [toFiniteRecord, stage]
+  exact ⟨congrArg v.2.2 (Fin.ext rfl), congrArg v.2.1 (Fin.ext rfl)⟩
 
 /-- No original observation, action, or stage is lost in the conversion. -/
 theorem toFiniteRecord_injective : Function.Injective

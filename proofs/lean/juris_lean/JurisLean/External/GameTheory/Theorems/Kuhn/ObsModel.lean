@@ -158,7 +158,7 @@ theorem stateSnapshot_projectStatesFrom (O : ObsModel ι σ Obs Act) (i : ι)
   | nil =>
       simp [projectStatesFrom, ObsModelCore.projectStatesFrom, stateSnapshot]
   | cons s ss ih =>
-      simpa [projectStatesFrom, ObsModelCore.projectStatesFrom, stateSnapshot,
+      simpa [projectStatesFrom, ObsModelCore.projectStatesFrom, stateSnapshot, ObsModel.toCore,
         (O.infoState i).snapshot_push, List.map]
         using ih ((O.infoState i).push v (O.observe i s))
 
@@ -186,8 +186,7 @@ theorem currentObs_projectStatesFrom (O : ObsModel ι σ Obs Act) (i : ι)
       match ss.getLast? with
       | some s => O.observe i s
       | none => O.currentObs i v := by
-  simpa [ObsModel.currentObs, ObsModel.projectStatesFrom, ObsModel.toCore] using
-    O.toCore.currentObs_projectStatesFrom i v ss
+  exact O.toCore.currentObs_projectStatesFrom i v ss
 
 /-- Observation equivalence: two states look the same to player `i`. -/
 def obsEq (O : ObsModel ι σ Obs Act) (i : ι) (s t : σ) : Prop :=

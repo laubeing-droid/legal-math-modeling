@@ -750,8 +750,10 @@
       "upstream_sha256": "65e715d7cc735bfd0dad4e9be025f05e9cea186a11628475d4602ec93039685b"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 Set.indicator simp drift in expect_map_fintype_target proof body: rewrite Summable.indicator with convert + ext + Set.indicator_apply (theorem header unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Math.Probability",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Math/Probability.lean",
       "source": "gametheory",
@@ -960,8 +962,10 @@
       "upstream_sha256": "edd0295e8f0ae1e572d82705e89594f7069796877572563c9750a3d82ab0b005"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 Lean 4.36 compatibility in proof bodies and def modifiers: avoid dependent rw motive on Fin.ofNat in parent_simplex_case_BC, mark coord_change_count and ccc_fun noncomputable, and use Fin.ext_iff + explicit Fintype.card_fin rewrite in ccc_fun_case_D_iff (all lemma headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.FixedPointTheorems.cubical_sperner_prep",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/FixedPointTheorems/cubical_sperner_prep.lean",
       "source": "fixedpoint",

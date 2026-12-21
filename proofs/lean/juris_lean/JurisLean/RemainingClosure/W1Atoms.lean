@@ -70,21 +70,21 @@ theorem all_couplings_are_matrices (s t : State) (ρ : Measure (State × State))
       ENNReal.ofReal (1-probability s) := by
     have he := congrArg (fun μ : Measure State => μ {after s false}) hρ.1
     rw [hd, step_two_atoms] at he
-    simpa [Measure.map_add _ _ measurable_fst, Measure.map_smul,
+    simpa [Measure.map_add _ _ measurable_fst, Measure.map_smul _ measurable_fst.aemeasurable,
       Measure.map_dirac' measurable_fst, Measure.add_apply, Measure.smul_apply,
       smul_eq_mul, after_distinct, (after_distinct s).symm] using he
   have row1 : ρ {(after s true, after t false)} + ρ {(after s true, after t true)} =
       ENNReal.ofReal (probability s) := by
     have he := congrArg (fun μ : Measure State => μ {after s true}) hρ.1
     rw [hd, step_two_atoms] at he
-    simpa [Measure.map_add _ _ measurable_fst, Measure.map_smul,
+    simpa [Measure.map_add _ _ measurable_fst, Measure.map_smul _ measurable_fst.aemeasurable,
       Measure.map_dirac' measurable_fst, Measure.add_apply, Measure.smul_apply,
       smul_eq_mul, after_distinct, (after_distinct s).symm] using he
   have col1 : ρ {(after s false, after t true)} + ρ {(after s true, after t true)} =
       ENNReal.ofReal (probability t) := by
     have he := congrArg (fun μ : Measure State => μ {after t true}) hρ.2
     rw [hd, step_two_atoms] at he
-    simpa [Measure.map_add _ _ measurable_snd, Measure.map_smul,
+    simpa [Measure.map_add _ _ measurable_snd, Measure.map_smul _ measurable_snd.aemeasurable,
       Measure.map_dirac' measurable_snd, Measure.add_apply, Measure.smul_apply,
       smul_eq_mul, after_distinct, (after_distinct t).symm] using he
   have hr0 := congrArg ENNReal.toReal row0

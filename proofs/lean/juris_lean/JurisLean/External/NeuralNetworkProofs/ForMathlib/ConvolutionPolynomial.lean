@@ -170,10 +170,10 @@ theorem monomial_conv_isPoly {ψ : ℝ → ℝ} (hψ : Continuous ψ) (hψc : Ha
       (fun m hm => monomial_conv_poly_deg_le n m c hm)
   · -- the n-th coefficient picks out the m = n term
     rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single n]
-    · rw [Polynomial.coeff_monomial, if_pos rfl]
+    · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
       exact monomialConvCoeff_top n
     · intro m hm hmn
-      rw [Polynomial.coeff_monomial, if_neg hmn]
+      rw [Polynomial.coeff_monomial_apply, if_neg hmn]
     · intro hn
       exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self n)) hn
 

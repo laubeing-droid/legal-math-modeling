@@ -66,7 +66,7 @@ def semanticCompatible (s : Situation) (world : SemanticWorld) : Prop :=
     Refines (atomAssessment s law t a) (world.assessment law t a)
 
 def semanticKernel (s : Situation) : KernelState (List LegalRelation) SemanticWorld :=
-  ⟨s.core.state.L,semanticCompatible s⟩
+  ⟨s.core.state.L, {z | semanticCompatible s z}⟩
 
 def canonicalWorld (s : Situation) (nature : PossibleWorld) : SemanticWorld :=
   ⟨nature,atomAssessment s⟩
@@ -111,7 +111,7 @@ theorem actual_legal_step_semantic_ready (s : Situation) (r : Request) (p : Proo
    proof does not turn arbitrary admission into natural truth. Actual methods
    with conflicting/withdrawn inputs are recomputed and may be nonmonotone. -/
 def addTrustedConstraint (s : Situation) (phi : SemanticWorld → Prop) : Set SemanticWorld :=
-  fun z => semanticCompatible s z ∧ phi z
+  {z | semanticCompatible s z ∧ phi z}
 
 theorem trusted_constraint_narrows (s : Situation) (phi : SemanticWorld → Prop) :
     addTrustedConstraint s phi ⊆ (semanticKernel s).K_et := by

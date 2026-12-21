@@ -413,8 +413,9 @@ theorem expect_map_fintype_target {α β : Type*} [Finite β]
   · intro b _
     have hs :
         Summable fun a : α => if b = f a then (p a).toReal else 0 := by
-      simpa [Set.indicator, eq_comm] using
-        (hp.indicator {a : α | f a = b})
+      convert hp.indicator {a : α | b = f a} using 1
+      ext a
+      simp [Set.indicator_apply]
     exact hs.mul_right (u b)
 
 end Probability

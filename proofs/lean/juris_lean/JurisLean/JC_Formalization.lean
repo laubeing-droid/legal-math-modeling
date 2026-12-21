@@ -9,7 +9,6 @@
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
-import Mathlib.Logic.Basic
 
 -- ==============================================
 -- 1.1 证明状态枚举（v5.0 诚实标签）

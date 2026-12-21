@@ -202,7 +202,7 @@ def paramStep (v : Param) : Param := fun i =>
 /-- 实参数子步可测：比较的可测集（`measurableSet_le`）分支（`Measurable.ite`）
 加法（`Measurable.add`）。 -/
 theorem measurable_paramStep : Measurable paramStep := by
-  refine measurable_pi_lambda paramStep fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   exact Measurable.ite (measurableSet_le (measurable_pi_apply 0) (measurable_pi_apply 1))
     ((measurable_pi_apply i).add (measurable_pi_apply 2)) (measurable_pi_apply i)
 

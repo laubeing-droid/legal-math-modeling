@@ -67,22 +67,19 @@ theorem joint_normalizes {n : ℕ} (c : Chain n) :
     simp
     decide
   | @cons m k rest =>
-    show Finset.sum Finset.univ
-        (fun s : State m × Bool => joint (Chain.cons k rest) s) = 1
-    rw [Fintype.sum_prod_type]
+    have h1 : Finset.sum Finset.univ (fun s : State (m + 1) => joint (Chain.cons k rest) s) =
+        Finset.sum Finset.univ (fun p : State m × Bool => joint rest p.1 * k.cond p.1 p.2) := rfl
+    rw [h1, Fintype.sum_prod_type]
     have hstep : ∀ pre : State m,
-        Finset.sum Finset.univ (fun b : Bool => joint (Chain.cons k rest) (pre, b))
+        Finset.sum Finset.univ (fun b : Bool => joint rest pre * k.cond pre b)
           = joint rest pre * 1 := by
       intro pre
-      have hjoint : ∀ b : Bool,
-          joint (Chain.cons k rest) (pre, b) = joint rest pre * k.cond pre b :=
-        fun b => rfl
       have hrow : Finset.sum Finset.univ (fun b : Bool => k.cond pre b) = 1 := by
         have huniv : (Finset.univ : Finset Bool) = {false, true} := by decide
         rw [huniv]
         simp
         rw [k.row pre]
-      rw [Finset.sum_congr rfl (fun b _ => hjoint b), ← Finset.mul_sum, hrow]
+      rw [← Finset.mul_sum, hrow]
     rw [Finset.sum_congr rfl (fun pre _ => hstep pre)]
     have hih : Finset.sum Finset.univ (fun pre : State m => joint rest pre * 1)
         = Finset.sum Finset.univ (fun pre : State m => joint rest pre) := by

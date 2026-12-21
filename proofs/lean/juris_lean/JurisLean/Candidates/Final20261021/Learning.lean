@@ -102,7 +102,6 @@ theorem u01_0_zero_width_tail {Ω I : Type*} [MeasurableSpace Ω]
   have same : {w | t ≤ |∑ i ∈ s, (X i w - ∫ z, X i z ∂μ)|} =ᵐ[μ] (∅ : Set Ω) := by
     filter_upwards [zero] with w hw
     simp only [Pi.zero_apply] at hw
-    apply propext
     change (t ≤ |∑ i ∈ s, (X i w - ∫ z, X i z ∂μ)|) ↔ False
     rw [hw, abs_zero]
     exact iff_false_intro (not_le.mpr ht)

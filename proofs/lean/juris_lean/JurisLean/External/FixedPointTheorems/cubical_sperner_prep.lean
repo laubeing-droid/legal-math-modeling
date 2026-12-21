@@ -608,12 +608,17 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
     exact Nat.lt_of_succ_lt hj1
   }
   {
-    have h6 := h5 n1 (lt_add_one n1)
-    convert (h3 k1).2
-    convert h6
-    rw [hn1]
-    simp only [Fin.ofNat_eq_cast, Fin.natCast_eq_last]
-    simp only [Fin.ofNat_eq_cast, Fin.natCast_eq_last]
+    have h6 : J (Fin.last SC.n) = I (Fin.last n1) := by
+      have h6' := h5 n1 (lt_add_one n1)
+      have hl1 : (Fin.ofNat (SC.n + 1) (n1 + 1) : Fin (SC.n + 1)) = Fin.last SC.n := by
+        ext
+        simp [hn1, Nat.mod_eq_of_lt (Nat.lt_succ_self SC.n)]
+      have hl2 : (Fin.ofNat (n1 + 1) n1 : Fin (n1 + 1)) = Fin.last n1 := by
+        ext
+        simp [Nat.mod_eq_of_lt (Nat.lt_succ_self n1)]
+      rwa [hl1, hl2] at h6'
+    rw [h6]
+    exact (h3 k1).2
   }
 }
 
@@ -811,7 +816,7 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
 }
 
 
-def coord_change_count (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
+noncomputable def coord_change_count (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
 
 lemma ccc_add {m} I (hs : simplex SC m I) (i1 i2 i3) (h1 : i1 ≤ i2 ∧ i2 ≤ i3) :
     coord_change_count SC (I i1) (I i3) =
@@ -866,7 +871,7 @@ lemma ccc_pos {m} I (hs : simplex SC m I) i1 i2 (h1 : i1 ≠ i2)
   apply h2
 }
 
-def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
+noncomputable def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
     := ⟨ coord_change_count SC (I 0) (I i), by {
       refine Nat.lt_succ_of_le ?_
       exact card_finset_fin_le {i_1 | I 0 i_1 ≠ I i i_1}
@@ -895,12 +900,11 @@ lemma ccc_fun_case_D_iff {m} I (hs : simplex SC m I) :
     case_D SC I ↔ ccc_fun SC I (Fin.last m) = Fin.last SC.n := by {
   have h1 : (ccc_fun SC I (Fin.last m) = Fin.last SC.n) ↔ ∀ k, I 0 k ≠ I (Fin.last m) k  := by {
     unfold ccc_fun coord_change_count
-    rw [Fin.mk.inj_iff]
-    have h3 : SC.n = Fintype.card (Fin SC.n) := by {exact Eq.symm (Fintype.card_fin SC.n)}
-    simp only [ne_eq, Fin.val_last]
-    nth_rewrite 7 [h3]
+    rw [Fin.ext_iff]
+    rw [show (Fin.last SC.n).val = Fintype.card (Fin SC.n) from (Fintype.card_fin SC.n).symm]
+    dsimp only
     rw [Finset.card_eq_iff_eq_univ, Finset.eq_univ_iff_forall]
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [ne_eq, Finset.mem_filter, Finset.mem_univ, true_and]
   }
   apply Iff.trans _ h1.symm
   unfold case_D

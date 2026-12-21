@@ -167,7 +167,7 @@ theorem monthLen_ge_28 (y m : ℕ) (h1 : 1 ≤ m) (h2 : m ≤ 12) : 28 ≤ month
     unfold monthLen
     by_cases hl : leap y = true
     · rw [if_pos hl]; norm_num
-    · rw [if_neg hl]
+    · rw [if_neg hl]; norm_num
   match m with
   | 1 => norm_num [monthLen]
   | 2 => exact hfeb

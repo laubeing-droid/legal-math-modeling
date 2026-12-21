@@ -126,7 +126,7 @@ theorem copied_and_independent_observation_laws_differ :
       tenIndependentLaw (1 / 2) (by norm_num) (by norm_num) := by
   let event : Set (Fin 10 → Bool) := {w | ∀ i, w i = true}
   have hrep : Measurable (fun b : Bool => fun _ : Fin 10 => b) :=
-    measurable_pi_lambda _ (fun _ => measurable_id)
+    Measurable.of_eval (fun _ => measurable_id)
   have hEvent : MeasurableSet event := by
     have hs : event =
         ⋂ i : Fin 10, (fun w : Fin 10 → Bool => w i) ⁻¹' ({true} : Set Bool) := by

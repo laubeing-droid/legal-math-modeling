@@ -65,8 +65,8 @@ theorem horn_result_least_fixed_point (S : Finset α) (hS : TH sys S = S) :
     | zero => simp [FiniteMonotoneSystem.iter]
     | succ m ih =>
       rw [FiniteMonotoneSystem.iter_succ]
-      unfold toFiniteMonotoneSystem
       have h_mono := TH_monotone sys ih
+      change TH sys (FiniteMonotoneSystem.iter (toFiniteMonotoneSystem sys) m) ⊆ S
       simpa [hS] using h_mono
   exact h_ind (Finset.card sys.univ)
 

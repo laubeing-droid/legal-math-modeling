@@ -36,7 +36,7 @@ def legalWorldCheck (s : Situation) (w : PossibleWorld) : Bool :=
 /- C1/P3: one projection is actually used by the legal transition. Evidence
    and the proof criterion are deliberately absent from natural truth here. -/
 def legalKernel (s : Situation) : KernelState (List LegalRelation) PossibleWorld :=
-  ⟨s.core.state.L, legalCompatible s⟩
+  ⟨s.core.state.L, {w | legalCompatible s w}⟩
 
 theorem legalWorldCheck_sound (s : Situation) (w : PossibleWorld)
     (h : legalWorldCheck s w = true) : legalCompatible s w := by

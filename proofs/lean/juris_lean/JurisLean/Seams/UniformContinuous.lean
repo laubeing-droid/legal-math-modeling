@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
 
 /-!
@@ -60,12 +61,131 @@ theorem uniform01_is_probability : IsProbabilityMeasure uniform01 := by
   rw [uniform01, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
   exact volume_unit_interval
 
-/-- 连续载体的无原子性：勒贝格测度无原子，其任意限制亦然
-（mathlib `Measure.restrict.instNoAtoms`，源头实例 `Real.noAtoms_volume`
-Lebesgue/Basic.lean:173）。 -/
+/-- 勒贝格测度无原子（Mathlib v4.36.0 将单点零测拆为 `NullSingletonClass`，
+真无原子性 `NoAtoms` 在本文件由 `NoAtoms.mk'` + 区间单调连续介值定理直接证出）。 -/
+private instance volume_noAtoms : NoAtoms (volume : Measure ℝ) := by
+  refine NoAtoms.mk' fun s hs hpos => ?_
+  have hcov : (⋃ k : ℤ, Ioc (k : ℝ) ((k : ℝ) + 1)) = Set.univ := by
+    ext x
+    simp only [Set.mem_iUnion, Set.mem_Ioc, Set.mem_univ, iff_true]
+    refine ⟨⌈x⌉ - 1, ?_, ?_⟩
+    · push_cast
+      linarith [Int.ceil_lt_add_one x]
+    · push_cast
+      linarith [Int.le_ceil x]
+  have hex : ∃ k : ℤ, 0 < volume (s ∩ Ioc (k : ℝ) ((k : ℝ) + 1)) := by
+    by_contra hall
+    push_neg at hall
+    have hzero : ∀ k : ℤ, volume (s ∩ Ioc (k : ℝ) ((k : ℝ) + 1)) = 0 :=
+      fun k => nonpos_iff_eq_zero.mp (hall k)
+    have hs0 : volume s = 0 := by
+      have heq : s = ⋃ k : ℤ, (s ∩ Ioc (k : ℝ) ((k : ℝ) + 1)) := by
+        rw [← Set.inter_iUnion, hcov, Set.inter_univ]
+      rw [heq]
+      exact measure_iUnion_null hzero
+    exact hpos.ne' hs0
+  obtain ⟨k, hkpos⟩ := hex
+  set u : Set ℝ := s ∩ Ioc (k : ℝ) ((k : ℝ) + 1)
+  have hu_sub : u ⊆ s := Set.inter_subset_left
+  have hu_le : volume u ≤ volume s := measure_mono hu_sub
+  have hu_le_one : volume u ≤ 1 := by
+    calc volume u ≤ volume (Ioc (k : ℝ) ((k : ℝ) + 1)) := measure_mono Set.inter_subset_right
+      _ = ENNReal.ofReal (((k : ℝ) + 1) - (k : ℝ)) := Real.volume_Ioc
+      _ = 1 := by simp
+  have hu_ne_top : volume u ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top hu_le_one
+  by_cases hlt : volume u < volume s
+  · exact ⟨u, hu_sub, hkpos, hlt⟩
+  · have hueq : volume u = volume s := le_antisymm hu_le (le_of_not_gt hlt)
+    let f : ℝ → ℝ := fun x => (volume (u ∩ Iic x)).toReal
+    have hf_mono : ∀ {a b : ℝ}, a ≤ b → f a ≤ f b := by
+      intro a b hab
+      exact ENNReal.toReal_mono
+        (ne_top_of_le_ne_top hu_ne_top (measure_mono Set.inter_subset_left))
+        (measure_mono (Set.inter_subset_inter_left u (Set.Iic_subset_Iic.mpr hab)))
+    have hf_diff : ∀ {a b : ℝ}, a ≤ b → f b - f a ≤ b - a := by
+      intro a b hab
+      have hsub : u ∩ Iic b ⊆ (u ∩ Iic a) ∪ Ioc a b := by
+        rintro x ⟨hxu, hxb⟩
+        by_cases hxa : x ≤ a
+        · exact Or.inl ⟨hxu, hxa⟩
+        · exact Or.inr ⟨lt_of_not_ge hxa, hxb⟩
+      have hvol : volume (u ∩ Iic b) ≤ volume (u ∩ Iic a) + ENNReal.ofReal (b - a) := by
+        calc volume (u ∩ Iic b)
+            ≤ volume ((u ∩ Iic a) ∪ Ioc a b) := measure_mono hsub
+          _ ≤ volume (u ∩ Iic a) + volume (Ioc a b) := measure_union_le _ _
+          _ = volume (u ∩ Iic a) + ENNReal.ofReal (b - a) := by rw [Real.volume_Ioc]
+      have hne_a : volume (u ∩ Iic a) ≠ ⊤ :=
+        ne_top_of_le_ne_top hu_ne_top (measure_mono Set.inter_subset_left)
+      have htr := ENNReal.toReal_mono
+        (ENNReal.add_ne_top.mpr ⟨hne_a, ENNReal.ofReal_ne_top⟩) hvol
+      rw [ENNReal.toReal_add hne_a ENNReal.ofReal_ne_top,
+          ENNReal.toReal_ofReal (sub_nonneg.mpr hab)] at htr
+      linarith
+    have hf_cont : Continuous f := by
+      rw [Metric.continuous_iff]
+      intro x ε hε
+      refine ⟨ε, hε, fun y hy => ?_⟩
+      rw [Real.dist_eq] at hy ⊢
+      rcases le_total x y with hxy | hyx
+      · have h1 := hf_mono hxy
+        have h2 := hf_diff hxy
+        rw [abs_of_nonneg (sub_nonneg.mpr h1)]
+        rw [abs_of_nonneg (sub_nonneg.mpr hxy)] at hy
+        linarith
+      · have h1 := hf_mono hyx
+        have h2 := hf_diff hyx
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr h1)]
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hyx)] at hy
+        linarith
+    have hfk : f (k : ℝ) = 0 := by
+      have hemp : u ∩ Iic (k : ℝ) = ∅ := by
+        ext x
+        simp only [u, Set.mem_inter_iff, Set.mem_Ioc, Set.mem_Iic, Set.mem_empty_iff_false,
+          iff_false]
+        rintro ⟨⟨_, hxk, _⟩, hxk'⟩
+        linarith
+      simp [f, hemp]
+    have hfk1 : f ((k : ℝ) + 1) = (volume u).toReal := by
+      have hfull : u ∩ Iic ((k : ℝ) + 1) = u := by
+        ext x
+        simp only [u, Set.mem_inter_iff, Set.mem_Ioc, Set.mem_Iic, and_iff_left_iff_imp]
+        rintro ⟨_, _, hx1⟩
+        exact hx1
+      simp [f, hfull]
+    have hposR : 0 < (volume u).toReal := ENNReal.toReal_pos hkpos.ne' hu_ne_top
+    have hmid_mem : (volume u).toReal / 2 ∈ Icc (f (k : ℝ)) (f ((k : ℝ) + 1)) := by
+      rw [hfk, hfk1]
+      constructor <;> linarith
+    obtain ⟨c, _, hfc⟩ := intermediate_value_Icc (by linarith : (k : ℝ) ≤ (k : ℝ) + 1)
+      hf_cont.continuousOn hmid_mem
+    refine ⟨u ∩ Iic c, Set.inter_subset_left.trans hu_sub, ?_, ?_⟩
+    · have hne0 : (volume (u ∩ Iic c)).toReal ≠ 0 := by
+        change f c ≠ 0
+        rw [hfc]
+        linarith
+      exact pos_iff_ne_zero.mpr (fun h0 => hne0 (by simp [h0]))
+    · rw [← hueq]
+      have hne_c : volume (u ∩ Iic c) ≠ ⊤ :=
+        ne_top_of_le_ne_top hu_ne_top (measure_mono Set.inter_subset_left)
+      have hltR : (volume (u ∩ Iic c)).toReal < (volume u).toReal := by
+        change f c < (volume u).toReal
+        rw [hfc]
+        linarith
+      exact (ENNReal.toReal_lt_toReal hne_c hu_ne_top).mp hltR
+
+/-- 连续载体的无原子性：勒贝格测度无原子，其在闭单位区间上的限制亦然。 -/
 theorem uniform01_no_atoms : NoAtoms uniform01 := by
-  unfold uniform01
-  infer_instance
+  refine NoAtoms.mk' fun s hs hpos => ?_
+  rw [uniform01, Measure.restrict_apply hs] at hpos
+  obtain ⟨t, hts, ht_meas, ht_pos, ht_lt⟩ :=
+    NoAtoms.exists_measurable_subset_lt (hs.inter measurableSet_Icc) hpos
+  refine ⟨t, hts.trans Set.inter_subset_left, ?_, ?_⟩
+  · rw [uniform01, Measure.restrict_apply ht_meas,
+        Set.inter_eq_left.mpr (hts.trans Set.inter_subset_right)]
+    exact ht_pos
+  · rw [uniform01, Measure.restrict_apply ht_meas, Measure.restrict_apply hs,
+        Set.inter_eq_left.mpr (hts.trans Set.inter_subset_right)]
+    exact ht_lt
 
 /-! ## 二、区间事件的概率计算引理（测度＝长度，ℝ 层精确） -/
 
@@ -119,7 +239,7 @@ theorem uniform_prob_Ioo_event {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ 1) :
 theorem uniform01_of_Icc_event {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ 1) :
     uniform01 {x ∈ Icc (0 : ℝ) 1 | a ≤ x ∧ x ≤ b} = ENNReal.ofReal (b - a) := by
   rw [uniform01, unit_interval_inter_Icc ha hb, Measure.restrict_apply measurableSet_Icc,
-    Set.inter_eq_left.mpr (fun x hx => Set.mem_Icc.2 ⟨ha.trans hx.1, hx.2.trans hb⟩),
+    Set.inter_eq_left.mpr (Set.Icc_subset_Icc ha hb),
     Real.volume_Icc]
 
 /-- 单点事件零测：{y ∈ [0,1] | y = x} 是子单集，无原子测度下零测
@@ -268,7 +388,7 @@ theorem ae_truth_not_universal_truth_uniform :
 /-- 概率测度 uniform01 本身上的针 54 读数（restrict_apply 化归 ℝ 层 volume）。 -/
 theorem uniform01_truth_event : uniform01 {x ∈ Icc (0 : ℝ) 1 | x ≠ 0} = 1 := by
   rw [uniform01, truth_event_eq_Ioc, Measure.restrict_apply measurableSet_Ioc,
-    Set.inter_eq_left.mpr (fun x hx => Set.mem_Icc.2 ⟨hx.1.le, hx.2⟩), Real.volume_Ioc]
+    Set.inter_eq_left.mpr Set.Ioc_subset_Icc_self, Real.volume_Ioc]
   simp
 
 /-! ## 四、机制对照：有理网格替身（零质量原子）vs 连续载体（无原子） -/

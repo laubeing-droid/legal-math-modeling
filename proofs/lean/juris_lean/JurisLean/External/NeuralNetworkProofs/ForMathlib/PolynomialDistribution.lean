@@ -93,6 +93,7 @@ private lemma linFunctional_pi_eq_sum {n : ℕ} (ℓ : (Fin n → ℝ) →ₗ[�
   rw [Pi.single_apply]
   exact if_congr eq_comm rfl rfl
 
+set_option maxHeartbeats 1600000 in
 /-- Integration of a test function against a polynomial expressed as weighted moment sum.
 `∫ g · p.eval = ∑ k, c k * ∫ y^k * g y` when `p.eval y = ∑ k, c k * y^k`. -/
 private lemma integral_mul_poly_eq_sum {d : ℕ} (c : Fin (d + 1) → ℝ)
@@ -112,6 +113,7 @@ private lemma integral_mul_poly_eq_sum {d : ℕ} (c : Fin (d + 1) → ℝ)
     _ = ∑ k : Fin (d + 1), c k * ∫ y, y ^ (k : ℕ) * g y := by
         apply Finset.sum_congr rfl; intro k _; rw [integral_const_mul]
 
+set_option maxHeartbeats 1600000 in
 /-- Distributional characterization of polynomials of degree `≤ d`: if a locally integrable
 `f : ℝ → ℝ` annihilates (via `∫ g · f`) every `C^∞` compactly-supported test function `g` whose
 moments `∫ yʲ · g y` vanish for all `j ≤ d`, then `f` agrees a.e. with a polynomial. The test
@@ -142,8 +144,10 @@ theorem aePolynomial_of_annihilates_moment_vanishing {f : ℝ → ℝ} (d : ℕ)
       simp only [Submodule.coe_add, Pi.add_apply]
       rw [← integral_add]
       · congr 1; funext y; ring
-      · exact (hf.integrable_smul_left_of_hasCompactSupport g.2.1.continuous g.2.2)
-      · exact (hf.integrable_smul_left_of_hasCompactSupport g'.2.1.continuous g'.2.2)
+      · simpa only [smul_eq_mul] using
+          (hf.integrable_smul_left_of_hasCompactSupport g.2.1.continuous g.2.2)
+      · simpa only [smul_eq_mul] using
+          (hf.integrable_smul_left_of_hasCompactSupport g'.2.1.continuous g'.2.2)
     map_smul' := fun c g => by
       simp only [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
       rw [← integral_const_mul]

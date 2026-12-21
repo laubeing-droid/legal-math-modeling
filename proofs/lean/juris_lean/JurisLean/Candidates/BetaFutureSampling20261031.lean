@@ -447,7 +447,7 @@ instance observedFutureKernel_markov (joint : Kernel ℝ (Bool × Bool))
     · rw [if_neg hz]
       letI : IsProbabilityMeasure (ProbabilityTheory.cond (joint θ) fixedDataEvent) :=
         ProbabilityTheory.cond_isProbabilityMeasure hz
-      exact Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
+      exact inferInstance
 
 private theorem normalized_beta_absolutelyContinuous (α β : ℝ) (s f : ℕ) :
     volume.withDensity (normalizedBetaLikelihood α β s f) ≪ betaMeasure α β := by

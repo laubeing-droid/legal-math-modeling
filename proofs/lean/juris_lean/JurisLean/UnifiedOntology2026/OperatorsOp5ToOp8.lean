@@ -1,3 +1,5 @@
+import JurisLean.UnifiedOntology2026.InputDerived
+
 /-!
 # Unified Ontology 2026 — Common Operators Op5–Op8
 
@@ -21,8 +23,6 @@ Formalizes Sections 2.5–2.8 (Theorems 2.5–2.8) of
 
 Pure Lean 4 kernel formalization (zero `sorry`, zero `native_decide`, zero custom axioms).
 -/
-
-import JurisLean.UnifiedOntology2026.InputDerived
 
 namespace JurisLean.UnifiedOntology2026
 

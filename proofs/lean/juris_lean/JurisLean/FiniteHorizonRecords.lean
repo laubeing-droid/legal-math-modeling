@@ -109,12 +109,12 @@ theorem terminal_action_subsingleton (r : PersonalRecord T Obs Action)
   simpa [ActionAt, h] using (inferInstance : Subsingleton Unit)
 
 def ofAction (r : PersonalRecord T Obs Action) (h : stage r < T)
-    (a : Action) : ActionAt r := by
-  simpa only [ActionAt, if_pos h] using a
+    (a : Action) : ActionAt r :=
+  cast (by simp [ActionAt, h]) a
 
 def toAction (r : PersonalRecord T Obs Action) (h : stage r < T)
-    (a : ActionAt r) : Action := by
-  simpa only [ActionAt, if_pos h] using a
+    (a : ActionAt r) : Action :=
+  cast (by simp [ActionAt, h]) a
 
 @[simp] theorem toAction_ofAction (r : PersonalRecord T Obs Action)
     (h : stage r < T) (a : Action) :

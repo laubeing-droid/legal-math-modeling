@@ -305,7 +305,7 @@ theorem finite_action_causal_ipw
   let F : XSpace × JointOutcome Act → ℝ := jointWeight K π
   let G : XSpace × JointOutcome Act → ℝ := jointPolicyReturn π
   have measurableT : Measurable T :=
-    Measurable.prod (measurable_pi_lambda _ measurablePotential) measurableA
+    Measurable.prod (Measurable.of_eval measurablePotential) measurableA
   have measurableXT : Measurable (fun ω => (X ω, T ω)) :=
     Measurable.prod measurableX measurableT
   have measurableF : Measurable F := jointWeight_measurable K π measurablePolicy

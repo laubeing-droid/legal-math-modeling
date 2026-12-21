@@ -87,7 +87,7 @@ private noncomputable def scaleHom (a : Fin n → ℝ) :
 
 /-- `scaleHom` scales the coefficient of `monomial e` by `∏ i, a i ^ e i`. -/
 private theorem coeff_scaleHom (a : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) (e : Fin n →₀ ℕ) :
-    coeff e (scaleHom a p) = (∏ i, a i ^ e i) * coeff e p := by
+    (scaleHom a p).coeff e = (∏ i, a i ^ e i) * p.coeff e := by
   unfold scaleHom
   induction p using MvPolynomial.induction_on' with
   | monomial d r =>
@@ -107,7 +107,7 @@ private theorem coeff_scaleHom (a : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ
     · subst h; simp; ring
     · simp [h]
   | add p q hp hq =>
-    rw [map_add, coeff_add, coeff_add, hp, hq, mul_add]
+    rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, mul_add]
 
 private theorem scaleHom_ridgePoly (k : ℕ) (a : Fin n → ℝ) :
     scaleHom a (ridgePoly k 1) = ridgePoly k a := by
@@ -122,12 +122,12 @@ private theorem scaleHom_ridgePoly (k : ℕ) (a : Fin n → ℝ) :
 
 /-- `coeff d (ridgePoly k a) = (∏ i, a i ^ d i) * coeff d (ridgePoly k 1)`. -/
 private theorem coeff_ridgePoly (k : ℕ) (a : Fin n → ℝ) (d : Fin n →₀ ℕ) :
-    coeff d (ridgePoly k a) = (∏ i, a i ^ d i) * coeff d (ridgePoly k 1) := by
+    (ridgePoly k a).coeff d = (∏ i, a i ^ d i) * (ridgePoly k 1).coeff d := by
   rw [← scaleHom_ridgePoly k a, coeff_scaleHom]
 
 /-- The coefficient of `ridgePoly k 1` at `d` is the (nonzero) multinomial coefficient. -/
 private theorem coeff_ridgePoly_one (k : ℕ) (d : Fin n →₀ ℕ) (hd : d.degree = k) :
-    coeff d (ridgePoly k 1) = (Nat.multinomial Finset.univ d : ℝ) := by
+    (ridgePoly k 1).coeff d = (Nat.multinomial Finset.univ d : ℝ) := by
   unfold ridgePoly linForm
   simp only [Pi.one_apply, map_one, one_mul]
   rw [Finset.sum_pow_eq_sum_piAntidiag, coeff_sum]
@@ -165,14 +165,14 @@ private theorem dual_ridgePoly_eq_sum (k : ℕ) (f : Module.Dual ℝ (MvPolynomi
     (a : Fin n → ℝ) :
     f (ridgePoly k a)
       = ∑ e ∈ (ridgePoly k 1).support,
-          coeff e (ridgePoly k a) * f (monomial e 1) := by
+          (ridgePoly k a).coeff e * f (monomial e 1) := by
   conv_lhs => rw [ridgePoly, ← ridgePoly, MvPolynomial.as_sum (ridgePoly k a)]
   rw [Finset.sum_subset (ridgePoly_support_subset k a)]
   · rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro e _
-    rw [show (monomial e) (coeff e (ridgePoly k a))
-          = coeff e (ridgePoly k a) • monomial e 1 by
+    rw [show (monomial e) ((ridgePoly k a).coeff e)
+          = (ridgePoly k a).coeff e • monomial e 1 by
           rw [MvPolynomial.smul_monomial, smul_eq_mul, mul_one], map_smul, smul_eq_mul]
   · intro e _ he
     rw [MvPolynomial.notMem_support_iff] at he
@@ -183,7 +183,7 @@ evaluates at `a` to `f (ridgePoly k a)`. -/
 private theorem eval_witness_poly (k : ℕ) (f : Module.Dual ℝ (MvPolynomial (Fin n) ℝ))
     (a : Fin n → ℝ) :
     eval a (∑ e ∈ (ridgePoly k 1).support,
-        monomial e (f (monomial e 1) * coeff e (ridgePoly k 1)))
+        monomial e (f (monomial e 1) * (ridgePoly k 1).coeff e))
       = f (ridgePoly k a) := by
   rw [dual_ridgePoly_eq_sum k f a, map_sum]
   refine Finset.sum_congr rfl ?_
@@ -218,7 +218,7 @@ private theorem ridgePoly_span (k : ℕ) :
   -- Reduce `H` to the span of degree-`k` monomials.
   intro p hp
   rw [hH, MvPolynomial.homogeneousSubmodule_eq_finsupp_supported,
-    Finsupp.supported_eq_span_single] at hp
+    AddMonoidAlgebra.supported_eq_span_single] at hp
   induction hp using Submodule.span_induction with
   | mem _ h =>
     obtain ⟨d, hd, rfl⟩ := h
@@ -228,7 +228,7 @@ private theorem ridgePoly_span (k : ℕ) :
     -- Build the witness polynomial whose evaluation at `a` equals `f (ridgePoly k a)`.
     set T := (ridgePoly k (1 : Fin n → ℝ)).support with hT
     set P : MvPolynomial (Fin n) ℝ :=
-      ∑ e ∈ T, monomial e (f (monomial e 1) * coeff e (ridgePoly k 1)) with hP
+      ∑ e ∈ T, monomial e (f (monomial e 1) * (ridgePoly k 1).coeff e) with hP
     -- `P` vanishes identically (every `ridgePoly k a` is annihilated by `f`).
     have hP0 : P = 0 := by
       apply MvPolynomial.funext
@@ -237,13 +237,14 @@ private theorem ridgePoly_span (k : ℕ) :
       exact hf _ (Submodule.subset_span ⟨a, rfl⟩)
     -- Read off the coefficient at `d` from `P = 0`.
     have hdT : d ∈ T := degree_k_mem_ridgePoly_support k d hd
-    have hcoeff : coeff d P = f (monomial d 1) * coeff d (ridgePoly k 1) := by
+    have hcoeff : P.coeff d = f (monomial d 1) * (ridgePoly k 1).coeff d := by
       rw [hP, coeff_sum, Finset.sum_eq_single d]
       · rw [coeff_monomial, if_pos rfl]
       · intro e _ hed; rw [coeff_monomial, if_neg hed]
       · intro h; exact absurd hdT h
-    rw [hP0, coeff_zero] at hcoeff
-    have hne : coeff d (ridgePoly k 1) ≠ 0 := by
+    have h0 : (0 : MvPolynomial (Fin n) ℝ).coeff d = 0 := by simp
+    rw [hP0, h0] at hcoeff
+    have hne : (ridgePoly k 1).coeff d ≠ 0 := by
       rw [coeff_ridgePoly_one k d hd]
       exact_mod_cast (Nat.multinomial_pos Finset.univ d).ne'
     exact (mul_eq_zero.mp hcoeff.symm).resolve_right hne

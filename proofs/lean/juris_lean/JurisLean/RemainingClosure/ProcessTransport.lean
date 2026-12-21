@@ -31,17 +31,17 @@ def mapPath (φ : S → T) (p : ℕ → S) : ℕ → T := fun n => φ (p n)
 
 lemma measurable_mapPrefix {φ : S → T} (hφ : Measurable φ) (n : ℕ) :
     Measurable (mapPrefix φ n) :=
-  measurable_pi_lambda _ (fun i => hφ.comp (measurable_pi_apply i))
+  Measurable.of_eval (fun i => hφ.comp (measurable_pi_apply i))
 
 lemma measurable_mapPath {φ : S → T} (hφ : Measurable φ) :
     Measurable (mapPath φ) :=
-  measurable_pi_lambda _ (fun n => hφ.comp (measurable_pi_apply n))
+  Measurable.of_eval (fun n => hφ.comp (measurable_pi_apply n))
 
 def constantPrefix (n : ℕ) (s : S) : StatePrefix S n := fun _ => s
 
 lemma measurable_constantPrefix (n : ℕ) :
     Measurable (constantPrefix (S := S) n) :=
-  measurable_pi_lambda _ (fun _ => measurable_id)
+  Measurable.of_eval (fun _ => measurable_id)
 
 /-- The next-state draw is appended to the whole preceding state prefix. -/
 def gluePrefix (n : ℕ) (z : StatePrefix S n × S) : StatePrefix S (n+1) :=
@@ -49,7 +49,7 @@ def gluePrefix (n : ℕ) (z : StatePrefix S n × S) : StatePrefix S (n+1) :=
 
 lemma measurable_gluePrefix (n : ℕ) : Measurable (gluePrefix (S := S) n) := by
   classical
-  refine measurable_pi_lambda _ (fun i => ?_)
+  refine Measurable.of_eval (fun i => ?_)
   by_cases hi : (i : ℕ) ≤ n
   · simpa only [gluePrefix,dif_pos hi] using
       (measurable_pi_apply (⟨i,Finset.mem_Iic.mpr hi⟩ : Finset.Iic n)).comp measurable_fst
@@ -136,8 +136,9 @@ def prefixLaw (μ : Measure (H × Θ)) (n : ℕ) : Measure (Prefix H Θ n) :=
   (pathLaw D μ).map (frestrictLe n)
 
 instance prefixLaw_probability (μ : Measure (H × Θ)) [IsProbabilityMeasure μ] (n : ℕ) :
-    IsProbabilityMeasure (prefixLaw D μ n) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+    IsProbabilityMeasure (prefixLaw D μ n) := by
+  unfold prefixLaw
+  infer_instance
 
 lemma prefixLaw_zero (μ : Measure (H × Θ)) :
     prefixLaw D μ 0 = μ.map (constantPrefix 0) := by
@@ -174,7 +175,7 @@ theorem complete_prefix_transport
     (hstep : ∀ s, (step D s).map φ = step E (φ s))
     (μ : Measure (H × Θ)) [IsProbabilityMeasure μ] (n : ℕ) :
     (prefixLaw D μ n).map (mapPrefix φ n) = prefixLaw E (μ.map φ) n := by
-  letI : IsProbabilityMeasure (μ.map φ) := Measure.isProbabilityMeasure_map hφ.aemeasurable
+  letI : IsProbabilityMeasure (μ.map φ) := inferInstance
   induction n with
   | zero =>
       rw [prefixLaw_zero,prefixLaw_zero,
@@ -208,7 +209,7 @@ theorem pathLaw_transport
     (hstep : ∀ s, (step D s).map φ = step E (φ s))
     (μ : Measure (H × Θ)) [IsProbabilityMeasure μ] :
     (pathLaw D μ).map (mapPath φ) = pathLaw E (μ.map φ) := by
-  letI : IsProbabilityMeasure (μ.map φ) := Measure.isProbabilityMeasure_map hφ.aemeasurable
+  letI : IsProbabilityMeasure (μ.map φ) := inferInstance
   apply path_measure_ext
   intro n
   rw [Measure.map_map (by fun_prop) (measurable_mapPath hφ),mapPath_restrict,

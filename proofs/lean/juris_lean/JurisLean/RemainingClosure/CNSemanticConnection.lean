@@ -2172,7 +2172,7 @@ instance learningKernel_markov : IsMarkovKernel learningKernel where
   isProbabilityMeasure s := by
     change IsProbabilityMeasure
       ((LegalMath20261108.UnifiedFeedbackBridge.coin (reading s)).map (learned s))
-    exact Measure.isProbabilityMeasure_map (Measurable.of_discrete : Measurable (learned s)).aemeasurable
+    exact inferInstance
 
 /-- The commuting equation is calculated from the old native minimizer and
 actual source commands, under only their checked permissions/version guards. -/

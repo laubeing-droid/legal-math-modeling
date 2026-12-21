@@ -48,10 +48,8 @@ theorem actual_source_law_contracts (state : ℚ × ℚ)
     distributionW1 ((step (sourceModel state) ∘ₘ μ).map (projection state))
         ((step (sourceModel state) ∘ₘ ν).map (projection state)) ≤
       (3/4 : ℝ≥0∞) * distributionW1 (μ.map (projection state)) (ν.map (projection state)) := by
-  haveI : IsProbabilityMeasure (μ.map (projection state)) :=
-    Measure.isProbabilityMeasure_map (measurable_projection state).aemeasurable
-  haveI : IsProbabilityMeasure (ν.map (projection state)) :=
-    Measure.isProbabilityMeasure_map (measurable_projection state).aemeasurable
+  haveI : IsProbabilityMeasure (μ.map (projection state)) := inferInstance
+  haveI : IsProbabilityMeasure (ν.map (projection state)) := inferInstance
   rw [actual_projected_law, actual_projected_law]
   exact W1Transport.generalW1Lift _ _ inferInstance inferInstance hμ hν
 

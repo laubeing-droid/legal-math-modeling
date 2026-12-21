@@ -178,7 +178,7 @@ inductive PayloadVal where
   | num (val : Int)
   | pair (k : String) (v : PayloadVal)
   | list (items : List PayloadVal)
-  deriving DecidableEq, Repr
+  deriving Repr
 
 /-- Forbidden derived-conclusion keys blocked from entering U_in. -/
 def forbiddenPrefillKeys : List String :=
@@ -298,9 +298,9 @@ theorem constructInput_rejects_extra_field
     (x : ExogenousInput) (f : String) (fs : List String)
     (hExtra : x.extraFields = f :: fs) :
     constructInput x = .error (.errUnknownSchemaField f) := by
-  unfold constructInput wellFormedInput
-  rw [hExtra]
-  simp
+  have hwf : wellFormedInput x = false := by
+    simp [wellFormedInput, hExtra]
+  simp [constructInput, hwf, hExtra]
 
 theorem constructInput_rejects_forbidden_payload_key
     (x : ExogenousInput) (d : DocRecord) (k : String) (v : PayloadVal)
@@ -309,9 +309,10 @@ theorem constructInput_rejects_forbidden_payload_key
     (hPay : d.payload = .pair k v)
     (hForb : isForbiddenKey k = true) :
     constructInput x = .error (.errConclusionPrefillForbidden "prefill_detected") := by
-  unfold constructInput wellFormedInput
-  rw [hExtra, hDocs]
-  simp [allDocsClean, docRecordClean, hPay, payloadBlacklistFree, hForb]
+  have hwf : wellFormedInput x = false := by
+    simp [wellFormedInput, hExtra, hDocs, allDocsClean, docRecordClean,
+          hPay, payloadBlacklistFree, hForb]
+  simp [constructInput, hwf, hExtra]
 
 theorem constructInput_rejects_nested_enforceable
     (x : ExogenousInput) (d : DocRecord)
@@ -320,10 +321,10 @@ theorem constructInput_rejects_nested_enforceable
     (hPay : d.payload = .list [.pair "meta" (.pair "enforceable" (.atom "yes"))]) :
     constructInput x = .error (.errConclusionPrefillForbidden "prefill_detected") := by
   have hEnf : isForbiddenKey "enforceable" = true := by decide
-  unfold constructInput wellFormedInput
-  rw [hExtra, hDocs]
-  simp [allDocsClean, docRecordClean, hPay, payloadBlacklistFree,
-        payloadBlacklistFree.payloadListBlacklistFree, hEnf]
+  have hwf : wellFormedInput x = false := by
+    simp [wellFormedInput, hExtra, hDocs, allDocsClean, docRecordClean, hPay,
+          payloadBlacklistFree, payloadBlacklistFree.payloadListBlacklistFree, hEnf]
+  simp [constructInput, hwf, hExtra]
 
 theorem constructInput_rejects_targetFact_prefill
     (x : ExogenousInput) (d : DocRecord) (k : String)
@@ -332,9 +333,9 @@ theorem constructInput_rejects_targetFact_prefill
     (hFact : d.targetFact = k)
     (hForb : isForbiddenKey k = true) :
     constructInput x = .error (.errConclusionPrefillForbidden "prefill_detected") := by
-  unfold constructInput wellFormedInput
-  rw [hExtra, hDocs]
-  simp [allDocsClean, docRecordClean, hFact, hForb]
+  have hwf : wellFormedInput x = false := by
+    simp [wellFormedInput, hExtra, hDocs, allDocsClean, docRecordClean, hFact, hForb]
+  simp [constructInput, hwf, hExtra]
 
 /-! ## 3. Well-Founded 4-Layer Derivation DAG & Leaf Provenance -/
 
@@ -385,7 +386,7 @@ def DerivTree.height {Leaf : Type} : {r : Nat} → DerivTree Leaf r → Nat
 
 def DerivTree.leaves {Leaf : Type} : {r : Nat} → DerivTree Leaf r → List Leaf
   | _, .leaf item => [item]
-  | _, .step _ _ k _ _ ch => collect k ch
+  | _, .step _ _ _ _ _ ch => collect ch
 where
   collect {Leaf : Type} : {k : Nat} → {cr : Fin k → Nat} →
       ((i : Fin k) → DerivTree Leaf (cr i)) → List Leaf

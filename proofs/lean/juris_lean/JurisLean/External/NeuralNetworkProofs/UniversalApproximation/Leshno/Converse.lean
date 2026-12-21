@@ -110,7 +110,7 @@ theorem quasiMeasurePreserving_affine {a b : ℝ} (ha : a ≠ 0) :
     exact Measure.smul_absolutelyContinuous
   have hadd : Measure.QuasiMeasurePreserving (fun t : ℝ => t + b) volume volume :=
     (measurePreserving_add_right volume b).quasiMeasurePreserving
-  have hcomp := hadd.comp hmul
+  have hcomp := MeasureTheory.QuasiMeasurePreserving.comp hadd hmul
   have : (fun t : ℝ => t + b) ∘ (fun t : ℝ => a * t) = (fun t : ℝ => a * t + b) := by
     ext t; simp
   rwa [this] at hcomp
@@ -146,7 +146,8 @@ theorem aeEq_poly_of_affine {σ : ℝ → ℝ} {p : Polynomial ℝ} (hp : σ =�
           (by simp [Polynomial.natDegree_X])
       · simp [Polynomial.natDegree_C]
     refine ⟨p.comp L, degree_comp_le_of_natDegree_le_one p L hLnat, ?_⟩
-    · have hae := (quasiMeasurePreserving_affine (a := a) (b := b) ha).ae_eq_comp hp
+    · have hae := MeasureTheory.QuasiMeasurePreserving.ae_eq_comp
+        (quasiMeasurePreserving_affine (a := a) (b := b) ha) hp
       have hcomp2 : (fun t => p.eval t) ∘ (fun t : ℝ => a * t + b)
           = fun t : ℝ => (p.comp L).eval t := by
         ext t; simp [hL, Polynomial.eval_comp]

@@ -1,3 +1,5 @@
+import JurisLean.UnifiedOntology2026.InputDerived
+
 /-!
 # Unified Ontology 2026 — V16-FINAL Unified Mathematical Kernel
 
@@ -29,8 +31,6 @@ representation specification merged into Chapter 7 of
 
 Pure Lean 4 Core kernel formalization (zero `sorry`, zero `native_decide`, zero custom axioms).
 -/
-
-import JurisLean.UnifiedOntology2026.InputDerived
 
 namespace JurisLean.UnifiedOntology2026
 

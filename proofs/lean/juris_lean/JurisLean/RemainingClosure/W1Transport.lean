@@ -38,7 +38,7 @@ lemma couplingAt_fst (s t : State) (r : ℝ)
     (couplingAt s t r).map Prod.fst = step model s := by
   obtain ⟨h00,h01,h10,h11⟩ := weight_nonneg s t r hr
   rw [couplingAt, step_two_atoms]
-  simp only [Measure.map_add _ _ measurable_fst, Measure.map_smul,
+  simp only [Measure.map_add _ _ measurable_fst, Measure.map_smul _ measurable_fst.aemeasurable,
     Measure.map_dirac' measurable_fst, Prod.fst]
   rw [← add_smul, add_assoc, ← add_smul, ← ENNReal.ofReal_add h00 h01,
     ← ENNReal.ofReal_add h10 h11]
@@ -49,7 +49,7 @@ lemma couplingAt_snd (s t : State) (r : ℝ)
     (couplingAt s t r).map Prod.snd = step model t := by
   obtain ⟨h00,h01,h10,h11⟩ := weight_nonneg s t r hr
   rw [couplingAt, step_two_atoms]
-  simp only [Measure.map_add _ _ measurable_snd, Measure.map_smul,
+  simp only [Measure.map_add _ _ measurable_snd, Measure.map_smul _ measurable_snd.aemeasurable,
     Measure.map_dirac' measurable_snd, Prod.snd]
   trans (ENNReal.ofReal (1-probability s-probability t+r) +
       ENNReal.ofReal (probability s-r)) • Measure.dirac (after t false) +
@@ -111,6 +111,7 @@ instance monotoneCoupling_markov : IsMarkovKernel monotoneCoupling where
   isProbabilityMeasure z := ⟨by
     have h := congrArg (fun μ : Measure State => μ Set.univ)
       (couplingAt_fst z.1 z.2 _ (monotone_admissible z.1 z.2))
+    change (couplingAt z.1 z.2 (min (probability z.1) (probability z.2))) Set.univ = 1
     simpa only [Measure.map_apply measurable_fst MeasurableSet.univ,
       Set.preimage_univ, measure_univ] using h⟩
 
@@ -157,10 +158,10 @@ lemma coupling_supported {μ ν : Measure State} [IsProbabilityMeasure μ]
   have hn : ∀ᵐ s ∂ν, s ∈ square := (mem_ae_iff_prob_eq_one measurable_square).mpr hν
   have hmf : ∀ᵐ z ∂ρ, z.1 ∈ square := by
     apply (ae_map_iff measurable_fst.aemeasurable measurable_square).mp
-    simpa only [hρ.1] using hm
+    simpa [hρ.1, square] using hm
   have hns : ∀ᵐ z ∂ρ, z.2 ∈ square := by
     apply (ae_map_iff measurable_snd.aemeasurable measurable_square).mp
-    simpa only [hρ.2] using hn
+    simpa [hρ.2, square] using hn
   exact hmf.and hns
 
 lemma transported_cost {μ ν : Measure State} [IsProbabilityMeasure μ]

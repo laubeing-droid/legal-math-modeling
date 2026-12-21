@@ -57,7 +57,6 @@ theorem pathLaw_initial (μ₀ : Measure (H × Θ)) :
       Kernel.traj_map_frestrictLe, Kernel.partialTraj_self, Measure.id_comp]
   have h := congrArg (fun ν : Measure (Prefix H Θ 0) =>
     ν.map (fun x => x ⟨0, Finset.mem_Iic.mpr le_rfl⟩)) hzero
-  dsimp only at h
   rw [Measure.map_map (by fun_prop) (by fun_prop),
     Measure.map_map (by fun_prop) (by fun_prop)] at h
   change (pathLaw D μ₀).map (fun x => x 0) = μ₀.map id at h
@@ -68,7 +67,6 @@ theorem pathLaw_next (μ₀ : Measure (H × Θ)) [IsProbabilityMeasure μ₀] (n
       step D ∘ₘ (pathLaw D μ₀).map (fun x => x n) := by
   have h := congrArg (fun ν : Measure (Prefix H Θ n × (H × Θ)) => ν.map Prod.snd)
     (complete_prefix_joint D μ₀ n)
-  dsimp only at h
   change ((pathLaw D μ₀).map (frestrictLe n) ⊗ₘ chain D n).snd = _ at h
   rw [Measure.snd_compProd, Measure.map_map measurable_snd (by fun_prop)] at h
   have hk : chain D n ∘ₘ (pathLaw D μ₀).map (frestrictLe n) =
@@ -230,8 +228,7 @@ theorem full_history_mean_geometric_bound
         |(mean ((pathLaw historyModel μ₀).map (fun x => forgetLog (x n)))).2 - 1/2| ≤
       (3/4 : ℝ)^n * max |(mean (μ₀.map forgetLog)).1 - 1/2|
         |(mean (μ₀.map forgetLog)).2 - 1/2| := by
-  letI : IsProbabilityMeasure (μ₀.map forgetLog) :=
-    Measure.isProbabilityMeasure_map measurable_forgetLog.aemeasurable
+  letI : IsProbabilityMeasure (μ₀.map forgetLog) := inferInstance
   rw [full_history_numeric_law]
   exact law_mean_geometric_bound (μ₀.map forgetLog) h₀ n
 

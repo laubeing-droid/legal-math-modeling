@@ -42,9 +42,9 @@ def isExcluded {i : Ref .material} : EvidenceCell i → Bool
   | .excluded _ _ => true
   | _ => false
 
-def Evidence.raws (e : Evidence) : Set (Ref .material) := fun i => (rawOf (e i)).isSome
-def Evidence.admitted (e : Evidence) : Set (Ref .material) := fun i => isAdmitted (e i)
-def Evidence.excluded (e : Evidence) : Set (Ref .material) := fun i => isExcluded (e i)
+def Evidence.raws (e : Evidence) : Set (Ref .material) := {i | (rawOf (e i)).isSome}
+def Evidence.admitted (e : Evidence) : Set (Ref .material) := {i | isAdmitted (e i)}
+def Evidence.excluded (e : Evidence) : Set (Ref .material) := {i | isExcluded (e i)}
 
 def setEvidence (e : Evidence) (i : Ref .material) (c : EvidenceCell i) : Evidence :=
   fun j => if h : j = i then h.symm ▸ c else e j
@@ -184,9 +184,9 @@ structure Sit where
   interpretations : List (Ref .object × Formula)
   refusals : List Scope
 
-def compatible (s : Sit) : Set PossibleWorld := fun w =>
+def compatible (s : Sit) : Set PossibleWorld := {w |
   (∀ i raw receipt, s.E i = .accepted raw receipt → w.fact raw.atom = raw.asserted) ∧
-  (∀ c, c ∈ s.constraints → satisfies w c)
+  (∀ c, c ∈ s.constraints → satisfies w c)}
 
 def relationView (s : Sit) : RelationalState LegalRelation :=
   { relations := {r | r ∈ s.L}
@@ -243,7 +243,7 @@ structure RuleTicket (s : Sit) where
   law : Rule
   member : law ∈ s.N.rules
   compatibleWorld : PossibleWorld
-  compatibleProof : compatible s compatibleWorld
+  compatibleProof : compatibleWorld ∈ compatible s
   policy : ProofPolicy
   policyScope : policy.scope = law.scope
   policyVersion : policy.source.version = law.source.version
@@ -378,7 +378,7 @@ def prepared : Sit := admitEvidence recorded ⟨9⟩ toyRaw toyReceipt
 def toyWorld : PossibleWorld :=
   ⟨fun _ => true, fun _ => false, fun _ => ⟨0⟩, fun _ => ⟨0⟩⟩
 
-theorem prepared_has_compatible_world : compatible prepared toyWorld := by
+theorem prepared_has_compatible_world : toyWorld ∈ compatible prepared := by
   constructor
   · intro i raw rc h
     by_cases hi : i = ⟨9⟩

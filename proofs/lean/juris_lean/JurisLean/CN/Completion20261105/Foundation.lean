@@ -47,7 +47,7 @@ theorem constraintCheck_sound (w : PossibleWorld)
   | equalReduction a b => simpa [constraintCheck, satisfies] using h
 
 theorem worldCheck_sound (x : CaseState) (w : PossibleWorld)
-    (h : worldCheck x w = true) : compatible x.state w := by
+    (h : worldCheck x w = true) : w ∈ compatible x.state := by
   have hh : x.keys.all (fun i => cellCheck w (x.state.E i)) = true ∧
       x.state.constraints.all (constraintCheck w) = true := by
     simpa only [worldCheck, Bool.and_eq_true] using h
@@ -82,7 +82,7 @@ def Refines (a b : Judgment) : Prop := a = .undetermined ∨ a = b
 /- Obligation: every non-unknown policy fact comes from an admitted receipt and
    is true in every compatible world, not from an arbitrary function value. -/
 theorem admittedVote_refines (s : Sit) (ids : List (Ref .material))
-    (w : PossibleWorld) (hw : compatible s w) (a : Atom) :
+    (w : PossibleWorld) (hw : w ∈ compatible s) (a : Atom) :
     Refines (admittedVote s ids a) (factJudge w a) := by
   induction ids with
   | nil => exact Or.inl rfl
@@ -125,8 +125,8 @@ theorem formula_refines (v z : Atom → Judgment) (f : Formula)
   | neg a ha => exact notJ_refines _ _ ha
 
 def SemanticReady (x : CaseState) (law : Rule) : Prop :=
-  (∃ w, compatible x.state w) ∧
-  ∀ w, compatible x.state w →
+  (∃ w, w ∈ compatible x.state) ∧
+  ∀ w, w ∈ compatible x.state →
     evalFormula (factJudge w) law.guard = .established
 
 def readyCheck (x : CaseState) (law : Rule) (p : ProofPolicy)
@@ -154,7 +154,7 @@ theorem readyCheck_sound (x : CaseState) (law : Rule) (p : ProofPolicy)
   · exact good.symm
 
 theorem empty_worlds_not_ready (x : CaseState) (law : Rule)
-    (h : ∀ w, ¬ compatible x.state w) : ¬ SemanticReady x law := by
+    (h : ∀ w, w ∉ compatible x.state) : ¬ SemanticReady x law := by
   rintro ⟨⟨w, hw⟩, _⟩
   exact h w hw
 

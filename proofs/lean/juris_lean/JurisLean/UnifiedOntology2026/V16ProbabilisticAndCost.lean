@@ -1,3 +1,5 @@
+import JurisLean.UnifiedOntology2026.InputDerived
+
 /-!
 # Unified Ontology 2026 — V16-FINAL Causal Non-Interference, Kernel Equivalence & Worst-Case Cost
 
@@ -17,8 +19,6 @@ and the JEPA physical-isolation non-interference theorem:
 
 Pure Lean 4 Core kernel formalization (zero `sorry`, zero `native_decide`, zero custom axioms).
 -/
-
-import JurisLean.UnifiedOntology2026.InputDerived
 
 namespace JurisLean.UnifiedOntology2026
 

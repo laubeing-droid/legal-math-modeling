@@ -94,10 +94,10 @@ theorem logit_zero_means :
 theorem logit_high_rationality_limits :
     Tendsto logitQuality atTop (𝓝 0) ∧ Tendsto logitScore atTop (𝓝 1) := by
   have first : Tendsto (fun beta : ℝ => Real.exp (-(9/10) * beta)) atTop (𝓝 0) := by
-    simpa only [neg_mul] using Real.tendsto_exp_neg_atTop_nhds_zero.comp
+    simpa only [Function.comp_def, id_eq, neg_mul] using Real.tendsto_exp_neg_atTop_nhds_zero.comp
       (tendsto_id.const_mul_atTop (show (0 : ℝ) < 9/10 by norm_num))
   have second : Tendsto (fun beta : ℝ => Real.exp (-(1/2) * beta)) atTop (𝓝 0) := by
-    simpa only [neg_mul] using Real.tendsto_exp_neg_atTop_nhds_zero.comp
+    simpa only [Function.comp_def, id_eq, neg_mul] using Real.tendsto_exp_neg_atTop_nhds_zero.comp
       (tendsto_id.const_mul_atTop (show (0 : ℝ) < 1/2 by norm_num))
   have denominator : Tendsto
       (fun beta : ℝ => Real.exp (-(9/10) * beta) + Real.exp (-(1/2) * beta) + 1)

@@ -1,3 +1,6 @@
+import JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4
+import JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8
+
 /-!
 # Unified Ontology 2026 — Core Counterexamples & Forward-Backward Equivalence
 
@@ -25,9 +28,6 @@ Formalizes the four load-bearing counterexamples and theorems of
 
 Pure Lean 4 kernel formalization (zero `sorry`, zero `native_decide`, zero custom axioms).
 -/
-
-import JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4
-import JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8
 
 namespace JurisLean.UnifiedOntology2026
 

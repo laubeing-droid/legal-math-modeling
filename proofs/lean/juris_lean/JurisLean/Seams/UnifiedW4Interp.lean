@@ -428,7 +428,6 @@ theorem resolved_omits_inferior (pairs : List PriorityPair)
     y ∉ resolvedByPriority pairs pool := by
   intro hyres
   have hpred := (List.mem_filter.mp hyres).2
-  simp only at hpred
   obtain ⟨p, hp_mem, hs, hn⟩ := hprio
   have h2 : hasPriorityB pairs x.candId y.candId = true :=
     Iff.mpr (hasPriorityB_iff pairs x.candId y.candId) ⟨p, hp_mem, hs, hn⟩
@@ -448,7 +447,6 @@ theorem resolved_keeps_unopposed (pairs : List PriorityPair)
       ¬ HasPriority pairs s.candId x.candId) :
     x ∈ resolvedByPriority pairs pool := by
   refine List.mem_filter.mpr ⟨hx, ?_⟩
-  dsimp only
   cases hany : pool.any
       (fun s => decide (s ≠ x) && hasPriorityB pairs s.candId x.candId) with
   | true =>

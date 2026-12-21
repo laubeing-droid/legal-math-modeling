@@ -431,7 +431,7 @@ theorem nash_iff_no_pure_dev_gain (u : (I → Act) → I → ℚ) (σ : I → Ac
       _ = 1 * eu u σ i := by rw [hσ'.2]
       _ = eu u σ i := one_mul _
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- 单剖面期望扰动界：逐剖面逐玩家收益误差 ≤ η 且 σ 在单纯形内时，
     期望收益误差 ≤ η（混合期望保持；总概率归一）。 -/
 theorem eu_abs_sub_le (u v : (I → Act) → I → ℚ) (η : ℚ) (j : I) (σ : I → Act → ℚ)
@@ -446,7 +446,7 @@ theorem eu_abs_sub_le (u v : (I → Act) → I → ℚ) (η : ℚ) (j : I) (σ :
       = ∑ a : I → Act, (∏ k : I, σ k (a k)) * (v a j - u a j) := by
     simp only [eu]
     rw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl (fun a _ => by ring)
+    exact Finset.sum_congr rfl (fun a _ => (mul_sub _ _ _).symm)
   calc |eu v σ j - eu u σ j|
       = |∑ a, (∏ k, σ k (a k)) * (v a j - u a j)| := by rw [hsplit]
     _ ≤ ∑ a, |(∏ k, σ k (a k)) * (v a j - u a j)| :=
@@ -456,8 +456,7 @@ theorem eu_abs_sub_le (u v : (I → Act) → I → ℚ) (η : ℚ) (j : I) (σ :
     _ ≤ ∑ a, (∏ k, σ k (a k)) * η :=
         Finset.sum_le_sum (fun a _ => mul_le_mul_of_nonneg_left (hpt a j) (hw a))
     _ = (∑ a : I → Act, ∏ k : I, σ k (a k)) * η := (Finset.sum_mul _ _ _).symm
-    _ = η * 1 := by rw [htotal]; ring
-    _ = η := mul_one _
+    _ = η := by rw [htotal, one_mul]
 
 /-- **第 31 针（任意有限玩家版）**：收益误差产出 (ε+2η)-均衡——全允许偏离统一 η、
     混合期望保持。近似模型 `v` 的 ε-均衡折回真实模型 `u` 的 (ε+2η)-均衡；

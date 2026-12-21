@@ -32,8 +32,10 @@
       "upstream_sha256": "f7c8d84f71bb26137893577baf16cb352f34634fec71fd8e8cf84ee7d97c238d"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 Polynomial.coeff_monomial split: use Polynomial.coeff_monomial_apply in monomial_conv_isPoly proof body (all theorem/lemma headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.NeuralNetworkProofs.ForMathlib.ConvolutionPolynomial",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/NeuralNetworkProofs/ForMathlib/ConvolutionPolynomial.lean",
       "upstream_header_lines": [
@@ -82,8 +84,10 @@
       "upstream_sha256": "2c0d175bc399d0c1facce77e245ddc425818dcf3d54fdd22e0ebecb5d2469a5b"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 elaboration heartbeat budget and smul_eq_mul simplification in integral_mul_poly_eq_sum and aePolynomial_of_annihilates_moment_vanishing (all theorem/lemma headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.NeuralNetworkProofs.ForMathlib.PolynomialDistribution",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/NeuralNetworkProofs/ForMathlib/PolynomialDistribution.lean",
       "upstream_header_lines": [
@@ -97,8 +101,10 @@
       "upstream_sha256": "0a8c4fd74a92e31b918883cd940ef8b9079e5f2ce935f4ba219b8ed0970abd9d"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 MvPolynomial.coeff dot-notation/argument-order and AddMonoidAlgebra.supported_eq_span_single migration in proof bodies and private theorem statements below headers (all recorded theorem header lines unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.NeuralNetworkProofs.ForMathlib.RidgePowersSpan",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/NeuralNetworkProofs/ForMathlib/RidgePowersSpan.lean",
       "upstream_header_lines": [
@@ -188,8 +194,10 @@
       "upstream_sha256": "36f1ee0db370650c12dfa438c90dcd179fa5a9b6dcd91e3e7229fb79f6402678"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 MeasureTheory.QuasiMeasurePreserving namespace move: use explicit MeasureTheory.QuasiMeasurePreserving.comp and MeasureTheory.QuasiMeasurePreserving.ae_eq_comp in proof bodies (all theorem headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.NeuralNetworkProofs.UniversalApproximation.Leshno.Converse",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/NeuralNetworkProofs/UniversalApproximation/Leshno/Converse.lean",
       "upstream_header_lines": [

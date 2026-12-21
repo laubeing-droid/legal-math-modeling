@@ -277,8 +277,8 @@ private lemma score_vector_exchangeable
   intro σ
   simpa only [Function.comp_def] using
     (hex σ).comp
-      (measurable_pi_lambda
-        (fun x : Fin N → E => fun i => score (x i))
+      (Measurable.of_eval
+        (f := fun x : Fin N → E => fun i => score (x i))
         (fun i => hscore.comp (measurable_pi_apply i)))
 
 /--
@@ -312,7 +312,7 @@ private instance auxiliaryBase_probability :
     IsProbabilityMeasure auxiliaryBase :=
   ⟨by simp [auxiliaryBase]⟩
 
-private instance auxiliaryBase_noAtoms : NoAtoms auxiliaryBase := by
+private instance auxiliaryBase_nullSingletonClass : NullSingletonClass auxiliaryBase := by
   unfold auxiliaryBase
   infer_instance
 
@@ -333,13 +333,13 @@ private lemma measurable_augmentedScore
     {Ω : Type*} [MeasurableSpace Ω] {N : ℕ}
     {S : Ω → Fin N → ℝ} (hS : Measurable S) :
     Measurable (augmentedScore S) :=
-  measurable_pi_lambda _ fun i =>
+  Measurable.of_eval fun i =>
     ((measurable_pi_apply i).comp (hS.comp measurable_fst)).prodMk
       ((measurable_pi_apply i).comp measurable_snd)
 
 private lemma measurable_reindex {N : ℕ} (σ : Equiv.Perm (Fin N)) :
     Measurable (fun u : Fin N → ℝ => fun i => u (σ i)) :=
-  measurable_pi_lambda _ fun i => measurable_pi_apply (σ i)
+  Measurable.of_eval fun i => measurable_pi_apply (σ i)
 
 private lemma iidAux_reindex {N : ℕ} (σ : Equiv.Perm (Fin N)) :
     (iidAuxLaw N).map (fun u i => u (σ i)) = iidAuxLaw N := by
@@ -454,10 +454,13 @@ private lemma augmented_exchangeable
       Measurable
         (fun p : (Fin N → ℝ) × (Fin N → ℝ) =>
           fun i => (p.1 i, p.2 i)) :=
-    measurable_pi_lambda _ fun i =>
+    Measurable.of_eval fun i =>
       ((measurable_pi_apply i).comp measurable_fst).prodMk
         ((measurable_pi_apply i).comp measurable_snd)
-  simpa [augmentedScore, Sσ, Uσ, Function.comp_def, Prod.map] using
+  change IdentDistrib (fun p i => (S p.1 (σ i), p.2 (σ i)))
+    (fun p i => (S p.1 i, p.2 i))
+    (μ.prod (iidAuxLaw N)) (μ.prod (iidAuxLaw N))
+  simpa [Sσ, Uσ, Function.comp_def, Prod.map] using
     hpair.comp hzip
 
 /- The finite probability calculation uses the actual full-measure rank permutation. -/
@@ -487,7 +490,6 @@ private lemma rank_point_probability
     calc
       μ G = μ Set.univ := measure_congr (by
         filter_upwards [hz] with ω hω
-        apply propext
         change Function.Injective (Z ω) ↔ True
         exact ⟨fun _ => True.intro, fun _ => hω⟩)
       _ = 1 := measure_univ
@@ -495,7 +497,6 @@ private lemma rank_point_probability
       μ (E a) = μ {ω | keyRank (Z ω) a = j.val + 1} :=
     measure_congr (by
       filter_upwards [hz] with ω hω
-      apply propext
       change (Function.Injective (Z ω) ∧ keyRank (Z ω) a = j.val + 1) ↔
         keyRank (Z ω) a = j.val + 1
       exact ⟨fun h => h.2, fun h => ⟨hω, h⟩⟩)
@@ -578,7 +579,11 @@ private lemma rank_prefix_probability
     have hj : j.val + 1 = a := by
       dsimp [j]
       omega
-    simpa [R, hj] using rank_point_probability μ hN Z hZ hex hz i j
+    have hset : R ⁻¹' {a} = {ω | keyRank (Z ω) i = j.val + 1} := by
+      ext ω
+      simp [R, hj]
+    rw [hset]
+    exact rank_point_probability μ hN Z hZ hex hz i j
   calc
     μ {ω | R ω ≤ k} =
         ∑ a ∈ Finset.Icc 1 k, μ (R ⁻¹' {a}) := by
@@ -614,7 +619,7 @@ private lemma measurable_calibrationQuantile
     Measurable (fun s : Fin n → ℝ => calibrationQuantile s k hk0 hkn) := by
   classical
   have hz : Measurable (fun s : Fin n → ℝ => calibrationKeys s) :=
-    measurable_pi_lambda _ fun i =>
+    Measurable.of_eval fun i =>
       (measurable_pi_apply i).prodMk measurable_const
   have hrep (s : Fin n → ℝ) :
       calibrationQuantile s k hk0 hkn =
@@ -748,7 +753,7 @@ theorem exchangeable_split_conformal_coverage
         Measurable
           (fun p : Ω × (Fin (n + 1) → ℝ) =>
             fun i : Fin n => S p.1 i.castSucc) :=
-      measurable_pi_lambda _ fun i =>
+      Measurable.of_eval fun i =>
         (measurable_pi_apply i.castSucc).comp (hS.comp measurable_fst)
     have hmC : MeasurableSet C := by
       rw [hC]
@@ -805,8 +810,8 @@ theorem scored_sample_split_conformal_coverage
           (fun i : Fin n => score (X ω i.castSucc)) α hα1} := by
   let S : Ω → Fin (n + 1) → ℝ := fun ω i => score (X ω i)
   have hS : Measurable S :=
-    (measurable_pi_lambda
-      (fun x : Fin (n + 1) → E => fun i => score (x i))
+    (Measurable.of_eval
+      (f := fun x : Fin (n + 1) → E => fun i => score (x i))
       (fun i => hscore.comp (measurable_pi_apply i))).comp hX
   have hsx := score_vector_exchangeable μ X score hscore hex
   have hfull := exchangeable_split_conformal_coverage

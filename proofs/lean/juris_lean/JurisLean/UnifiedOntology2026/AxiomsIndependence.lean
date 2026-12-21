@@ -1,3 +1,5 @@
+import JurisLean.UnifiedOntology2026.InputDerived
+
 /-!
 # Unified Ontology 2026 — Axioms A1–A8 Consistency & Crosstalk-Free Independence
 
@@ -29,8 +31,6 @@ Chapter 8 of `01_第一层_法理学本体总论.md`:
 
 Pure Lean 4 kernel formalization (zero `sorry`, zero `native_decide`, zero custom axioms).
 -/
-
-import JurisLean.UnifiedOntology2026.InputDerived
 
 namespace JurisLean.UnifiedOntology2026
 

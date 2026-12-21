@@ -89,6 +89,10 @@ theorem spe_hasNoOneShotDeviation (G : EFGGame)
     dsimp only [KernelGame.euPref, EFGGame.toStrategicKernelGame, EFGGame.withTree,
       KernelGame.toGameForm] at hRaw
     convert hRaw
+    funext q
+    by_cases hq : q = p
+    · subst hq; simp [Function.update]
+    · simp [Function.update, hq]
   -- Simplify both sides
   have hEvalL : (.decision I next : GameTree G.inf G.Outcome).evalDist (pureToBehavioral σ) =
       (next (σ p I)).evalDist (pureToBehavioral σ) := by

@@ -38,6 +38,7 @@ theorem conditional_correct_score_is_calibrated
     observedScore.comap_le hX.comap_le (fun w => if Y w then (1 : ℝ) else 0)
     (score ∘ X) (comap_measurable (score ∘ X)).aestronglyMeasurable correct
 
+set_option diagnostics true in
 /-- L91: discharge the original binary/bounded L2 premises, then reuse the
 conditional decomposition and minimum; integral_condExp gives the population objective. -/
 theorem bounded_binary_brier_contract

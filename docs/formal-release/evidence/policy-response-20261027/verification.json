@@ -1,9 +1,9 @@
 {
   "schema": "original-learning-theory-module-evidence-v1",
   "status": "PASS_NAMED_TYPES_AND_AXIOMS_MODULE_ONLY",
-  "subject": "c77fd50a8e6c0b937b0315ea1a6647387d7ba561",
-  "run_id": 40451401604,
-  "job_id": 122014729609,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "job_conclusion": "success",
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/PolicyResponseAudit20261027.lean",
   "named_count": 17,
@@ -29,7 +29,7 @@
   "sources": [
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/PolicyResponse20261027.lean",
-      "sha256": "43ad3c70bc0cba072980805fa66e55fd9293fbd8158c8b5f1e0d022bd1b481ef"
+      "sha256": "e5c2e5b0a1c4e4f11339a5fef95824ff54a91fd4af9ad3b029549cb11ded6749"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/PolicyResponseAudit20261027.lean",
@@ -39,7 +39,7 @@
   "axiom_audit": {
     "audited_targets": 17,
     "axiom_vocabulary": {
-      "Classical.choice": 15,
+      "Classical.choice": 16,
       "Quot.sound": 17,
       "propext": 17
     },

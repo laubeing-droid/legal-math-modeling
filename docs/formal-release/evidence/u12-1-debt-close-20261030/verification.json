@@ -1,26 +1,26 @@
 {
   "schema": "independent-original-residual-close-v1",
-  "subject": "1959afb04058afbff8495baea92ef6ac1687a577",
-  "run_id": 41004233670,
-  "job_id": 123895367398,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "attempt": 1,
   "job_conclusion": "success",
-  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41004233670",
-  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41004233670/job/123895367398",
-  "artifact_name": "changed-module-only-41004233670-1",
-  "artifact_id": 12954856579,
-  "artifact_sha256": "0fa985ccbd5247a8bc53d2638d84a0e01256ad64b92470722e510821e5f873be",
-  "artifact_size_bytes": 9300,
+  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091",
+  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091/job/156803928739",
+  "artifact_name": "lean-full-build-run50809565091-attempt1",
+  "artifact_id": 17443201872,
+  "artifact_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
+  "artifact_size_bytes": 839071,
   "artifact_files": [
     {
-      "path": "changed-module.log",
-      "size_bytes": 66363,
-      "sha256": "4bf0a5a760be169d56a01521b75496e7811bc8ed3a496d7e6a3512ef8c44aad5"
+      "path": "axiom-audit.raw.txt",
+      "size_bytes": 762179,
+      "sha256": "3bbe6b2084e164aa522dbee9937f57499b9bf7915b6e330b10730495552cf6ab"
     },
     {
-      "path": "module-plan.json",
-      "size_bytes": 265,
-      "sha256": "0f9e24959176d45d17bd4546dfa2c739c437c80cabbcd3f940dec0685507931a"
+      "path": "lake-clean-build.log",
+      "size_bytes": 6563125,
+      "sha256": "c89ea642072ec6780901b563f3c33c4f0b4d2096d1f4ba02b828eb42f39c0443"
     }
   ],
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/U12_1DebtClosureAudit20261030.lean",
@@ -65,7 +65,7 @@
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U12_1CausalPolicyBridge20261030.lean",
-      "sha256": "f19979e31638c102799a1ed667dc40318c4cb5542b75492bf0bae5c17b228588"
+      "sha256": "d6c02f75243fbfbd5b26b0717ecb4762d0e12b2dd94761aead74523e4d0bc062"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U12_1OriginalInstances20261030.lean",
@@ -140,10 +140,10 @@
   "open_after": 1,
   "discharges_archived_manuscript_gaps": false,
   "tip_pin": {
-    "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-    "run_id": 40274167574,
-    "job_id": 121413235107,
+    "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+    "run_id": 50809565091,
+    "job_id": 156803928739,
     "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-    "verification": "evidence/ci-tip-21862d9b/verification.json"
+    "verification": "evidence/ci-tip-15a0fa0e/verification.json"
   }
 }

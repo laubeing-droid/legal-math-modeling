@@ -51,19 +51,19 @@ def test_close_layer_matches_the_pack_and_keeps_discharges_false() -> None:
     assert "wiring 50" in proc.stdout
     assert "open_formal_tail 0" in proc.stdout
     assert "discharges false" in proc.stdout
-    assert "40274167574" in proc.stdout
+    assert "50809565091" in proc.stdout
     assert "formal_tail_closed_this_round 1" in proc.stdout
     assert "step_2_closed false" in proc.stdout
     pack = next(p for p in checker.disp.INDEPENDENT_CLOSE_PACKS if p["pack"] == checker.disp.U05_1_CLOSE_PACK)
     receipt = checker.load_json(ROOT / pack["receipt"])
     raw = (ROOT / pack["pack"] / "axiom-audit.raw.txt").read_text(encoding="utf-8")
     assert checker.independent_close_errors(receipt, raw, pack) == []
-    assert receipt["subject"] == "72135485cb4cbba15ec3e2bdd0183d99d05e9947"
-    assert receipt["subject_tree"] == "ff6132ec279f6f9d020e455d4b0f11a44f054578"
-    assert receipt["run_id"] == 41163534485
-    assert receipt["job_id"] == 124426094626
-    assert receipt["artifact_id"] == 13027479267
-    assert receipt["artifact_sha256"] == "18735b40445d38b68c36d226731daca9550bc44d2c88da877e85cbc6ace03dfb"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert receipt["subject_tree"] == "b11f9fabaae32ce6c9c75ded1085a88d5cfb02ac"
+    assert receipt["run_id"] == 50809565091
+    assert receipt["job_id"] == 156803928739
+    assert receipt["artifact_id"] == 17443201872
+    assert receipt["artifact_sha256"] == "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f"
     assert receipt["named_count"] == receipt["axiom_audit"]["audited_targets"] == 6
     assert len(receipt["object_checks"]) == 3
     assert len(receipt["sources"]) == 3
@@ -87,7 +87,7 @@ def test_u00_close_binds_the_conditional_scope_and_real_objects() -> None:
 def test_original03_and_065_supplements_are_six_block_three_target_receipts() -> None:
     cases = (
         ("original03-boundaries-20261031", "8b90bc43d1132b3d7e2f2853481a2c4508ce3a5b", 41180037686, 3),
-        ("original06-5-observation-20261031", "9c6e5603a226aba53861f9d151cf97b5350387a7", 41182937172, 3),
+        ("original06-5-observation-20261031", "15a0fa0ef14936bb6358f67e45896991c27167c3", 50809565091, 3),
     )
     for folder, subject, run_id, target_count in cases:
         pack = ROOT / "docs/formal-release/evidence" / folder
@@ -168,17 +168,17 @@ def test_u04_3_existence_stays_unproved_and_u02_4_u10_1_carry_non_goals() -> Non
     assert summary["step_2_closed"] is False
     assert summary["close_pack"] == checker.disp.CURRENT_CLOSE_PACK
     assert summary["tip_pin_not_retargeted"] is False
-    assert summary["tip_pin"]["subject"] == "21862d9bdd94bfa15e5da39079538b5eb30ff235"
-    assert summary["tip_pin"]["run_id"] == 40274167574
-    assert summary["tip_pin"]["job_id"] == 121413235107
-    assert summary["tip_pin"]["verification"] == "evidence/ci-tip-21862d9b/verification.json"
+    assert summary["tip_pin"]["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert summary["tip_pin"]["run_id"] == 50809565091
+    assert summary["tip_pin"]["job_id"] == 156803928739
+    assert summary["tip_pin"]["verification"] == "evidence/ci-tip-15a0fa0e/verification.json"
     assert summary["formal_tail_expand_audit"]["verification"] == (
-        "evidence/ci-tip-21862d9b/verification.json"
+        "evidence/ci-tip-15a0fa0e/verification.json"
     )
-    assert summary["formal_tail_expand_audit"]["tip_authority_run_id"] == 40274167574
+    assert summary["formal_tail_expand_audit"]["tip_authority_run_id"] == 50809565091
     assert summary["formal_tail_expand_audit"]["live_tip_pin_retarget"] == "BOUND"
     assert summary["formal_tail_expand_audit"]["tip_authority_run_status"] == "SUCCESS"
-    assert summary["formal_tail_expand_audit"]["job_id"] == 121413235107
+    assert summary["formal_tail_expand_audit"]["job_id"] == 156803928739
     assert summary["formal_tail_expand_audit"]["criteria_pack"] == "tip_pin_扩审计_CAND7_20261026"
     assert ledger["tip_pin_not_retargeted"] is False
     assert ledger["counts"]["OPEN_FORMAL_TAIL"] == 0
@@ -428,7 +428,7 @@ def test_u04_3_existence_stays_unproved_and_u02_4_u10_1_carry_non_goals() -> Non
     assert any("校准" in item for item in u04_3["non_goals"])
     # Live expand receipt is ci-tip-21862d9b (named_count=61). 1c72e444 stays 49.
     assert summary["formal_tail_expand_audit"]["verification"] == (
-        "evidence/ci-tip-21862d9b/verification.json"
+        "evidence/ci-tip-15a0fa0e/verification.json"
     )
     # U13.1 authority integration stays a non-goal / companion on the same row.
     u13 = by_clause["U13.1"]
@@ -608,7 +608,7 @@ def test_u12_4_close_binds_full_frozen_audit_model_acceptance():
     assert checker.independent_close_errors(receipt, raw, pack) == []
     assert receipt["named_count"] == 5
     assert (receipt["open_before"], receipt["open_after"]) == (12, 11)
-    assert receipt["subject"] == "845163f918573c17d89be3def6eff2bfd316a18f"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
     assert receipt["axiom_audit"]["audited_targets"] == 5
     assert receipt["original_residuals"]["U12.4"] == (
         "Two incentive inequalities and distinguishability counterexample present; verify full frozen model acceptance in CI."
@@ -914,11 +914,11 @@ def test_u06_1_close_binds_finite_bellman_and_actual_trajectory_evidence():
     raw = (ROOT / pack["pack"] / "axiom-audit.raw.txt").read_text(encoding="utf-8")
     assert checker.independent_close_errors(receipt, raw, pack) == []
     assert receipt["named_count"] == 14
-    assert receipt["subject"] == "8340ffa6d88138b89ec9083253414d8b69e96803"
-    assert receipt["run_id"] == 40919387762
-    assert receipt["job_id"] == 123608188128
-    assert receipt["artifact_id"] == 12917367581
-    assert receipt["artifact_sha256"] == "aaf0f038397ded7d503a055245d4921d686af680d9bf7751418ad18af0b553b8"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert receipt["run_id"] == 50809565091
+    assert receipt["job_id"] == 156803928739
+    assert receipt["artifact_id"] == 17443201872
+    assert receipt["artifact_sha256"] == "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f"
     assert (receipt["open_before"], receipt["open_after"]) == (7, 6)
     assert receipt["axiom_audit"]["audited_targets"] == 14
     assert receipt["axiom_audit"]["targets_with_sorryAx"] == {}
@@ -970,11 +970,11 @@ def test_u06_2_close_binds_mixed_transfer_and_fixed_tree_bridge():
     raw = (ROOT / pack["pack"] / "axiom-audit.raw.txt").read_text(encoding="utf-8")
     assert checker.independent_close_errors(receipt, raw, pack) == []
     assert receipt["named_count"] == 32
-    assert receipt["subject"] == "fe9e4b689d317e75d91415ea65d701583a205929"
-    assert receipt["run_id"] == 40939134896
-    assert receipt["job_id"] == 123677528713
-    assert receipt["artifact_id"] == 12925329796
-    assert receipt["artifact_sha256"] == "46591a17cd3591eccbd2ffc912718b10b538f159a9c05f32bea2762905bd820e"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert receipt["run_id"] == 50809565091
+    assert receipt["job_id"] == 156803928739
+    assert receipt["artifact_id"] == 17443201872
+    assert receipt["artifact_sha256"] == "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f"
     assert (receipt["open_before"], receipt["open_after"]) == (6, 5)
     assert receipt["axiom_audit"]["audited_targets"] == 32
     assert receipt["axiom_audit"]["targets_with_sorryAx"] == {}
@@ -1028,11 +1028,11 @@ def test_u12_3_close_binds_policy_learning_mar_and_finite_sequential_transport()
     raw = (ROOT / pack["pack"] / "axiom-audit.raw.txt").read_text(encoding="utf-8")
     assert checker.independent_close_errors(receipt, raw, pack) == []
     assert receipt["named_count"] == 34
-    assert receipt["subject"] == "935b1bd8420c9433c9918d53d935b0948bf51089"
-    assert receipt["run_id"] == 40964036223
-    assert receipt["job_id"] == 123763838851
-    assert receipt["artifact_id"] == 12937870526
-    assert receipt["artifact_sha256"] == "dd8a379bec390cfc92478ea5a652f57e4ffb42f049a41d94758fa16bab82a77e"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert receipt["run_id"] == 50809565091
+    assert receipt["job_id"] == 156803928739
+    assert receipt["artifact_id"] == 17443201872
+    assert receipt["artifact_sha256"] == "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f"
     assert (receipt["open_before"], receipt["open_after"]) == (5, 4)
     assert receipt["axiom_audit"]["audited_targets"] == 34
     assert receipt["axiom_audit"]["targets_with_sorryAx"] == {}
@@ -1191,12 +1191,12 @@ def test_u01_4_close_binds_exact_finite_witnesses():
     receipt = checker.load_json(ROOT / pack["receipt"])
     raw = (ROOT / pack["pack"] / "axiom-audit.raw.txt").read_text(encoding="utf-8")
     assert checker.independent_close_errors(receipt, raw, pack) == []
-    assert receipt["subject"] == "f80e790e6d6ecbd8449f2181433673945540e5af"
-    assert receipt["subject_tree"] == "21de998db857fc5cbd642a198a8a11b5fb25483b"
-    assert receipt["run_id"] == 41081311144
-    assert receipt["job_id"] == 124150886815
-    assert receipt["artifact_id"] == 12989961441
-    assert receipt["artifact_sha256"] == "7a311f75069f797acfeb1efb879af00dae6e1e95f29016abe5fbfa3fa55497bc"
+    assert receipt["subject"] == "15a0fa0ef14936bb6358f67e45896991c27167c3"
+    assert receipt["subject_tree"] == "b11f9fabaae32ce6c9c75ded1085a88d5cfb02ac"
+    assert receipt["run_id"] == 50809565091
+    assert receipt["job_id"] == 156803928739
+    assert receipt["artifact_id"] == 17443201872
+    assert receipt["artifact_sha256"] == "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f"
     assert receipt["named_count"] == receipt["axiom_audit"]["audited_targets"] == 10
     assert receipt["axiom_audit"]["axiom_vocabulary"] == {
         "Classical.choice": 9,

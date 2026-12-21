@@ -724,14 +724,14 @@
     "formal_ci": "CI_NOT_RUN_FOR_REPAIR"
   },
   "tip_declaration_location": {
-    "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-    "run_id": 40274167574,
+    "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+    "run_id": 50809565091,
     "job": "lean-full-clean-build",
-    "job_id": 121413235107,
-    "verification": "evidence/ci-tip-21862d9b/verification.json",
+    "job_id": 156803928739,
+    "verification": "evidence/ci-tip-15a0fa0e/verification.json",
     "meaning": "LISTED_DECLARATIONS_AXIOM_AUDITED_LIVE_SCOPE_EMPTY",
     "acceptance_discharged": true,
-    "artifact_zip_sha256": "f07687bd4f95c3fc28d858f6ace1dbc4f078aac8336923bc9ea2ececc87ec0cc",
+    "artifact_zip_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
     "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
     "scope_archive": "evidence/ci-tip-21862d9b/scope-archive.json",
     "discharges_archived_manuscript_gaps": false
@@ -747,11 +747,11 @@
     "prior_tip_pin_did_not_close_archive_debt": true,
     "tip_pin_not_retargeted": false,
     "tip_pin": {
-      "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-      "run_id": 40274167574,
-      "job_id": 121413235107,
+      "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+      "run_id": 50809565091,
+      "job_id": 156803928739,
       "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-      "verification": "evidence/ci-tip-21862d9b/verification.json"
+      "verification": "evidence/ci-tip-15a0fa0e/verification.json"
     },
     "discharges_archived_manuscript_gaps": false,
     "math_flip_authorized": false,
@@ -901,17 +901,17 @@
       "step_2_closed": false,
       "tip_pin_not_retargeted": false,
       "tip_pin": {
-        "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-        "run_id": 40274167574,
-        "job_id": 121413235107,
+        "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+        "run_id": 50809565091,
+        "job_id": 156803928739,
         "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-        "verification": "evidence/ci-tip-21862d9b/verification.json"
+        "verification": "evidence/ci-tip-15a0fa0e/verification.json"
       },
       "formal_tail_expand_audit": {
-        "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-        "tip_authority_run_id": 40274167574,
-        "job_id": 121413235107,
-        "verification": "evidence/ci-tip-21862d9b/verification.json",
+        "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+        "tip_authority_run_id": 50809565091,
+        "job_id": 156803928739,
+        "verification": "evidence/ci-tip-15a0fa0e/verification.json",
         "live_tip_pin_retarget": "BOUND",
         "tip_authority_run_status": "SUCCESS",
         "criteria_pack": "tip_pin_扩审计_CAND7_20261026"

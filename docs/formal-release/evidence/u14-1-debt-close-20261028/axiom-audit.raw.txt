@@ -24,9 +24,11 @@ JurisLean.Candidates.ProtectedFeedback20261027.protected_iid_joint_event.{u_1, u
               |↑(JurisLean.Candidates.LearningERM20261027.empiricalScore loss (fun i => sample g i w) h) -
                     ∫ (z : Z), ↑(loss h z) ∂P g| ≤
                 JurisLean.Candidates.LearningFiniteClass20261027.finiteRadius (n g) models.card (delta g)}
+
 'JurisLean.Candidates.ProtectedFeedback20261027.protected_iid_joint_event' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ProtectedFeedback20261027.actual_protected_evaluation_confidence.{u_1} {Ω : Type u_1} {m G : ℕ}
   [MeasurableSpace Ω] [MeasurableSpace (Fin m × Bool)] [MeasurableSingletonClass (Fin m × Bool)]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
@@ -61,9 +63,11 @@ JurisLean.Candidates.ProtectedFeedback20261027.actual_protected_evaluation_confi
                     ∫ (z : Fin m × Bool),
                         ↑(JurisLean.Candidates.LearningConsumer20261027.tableLoss loss parent.fitted.table z) ∂P g +
                       ↑(tolerance g)
+
 'JurisLean.Candidates.ProtectedFeedback20261027.actual_protected_evaluation_confidence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ProtectedFeedback20261027.bounds_gate_on_joint_event_preserves_each_risk {m : ℕ}
   (plan : JurisLean.Candidates.ProtectedFeedback20261027.ValidationPlan)
   (parent candidate : JurisLean.Candidates.EventFeedbackConsumer20261027.TrainingCandidate m) (loss : ℚ → Bool → ℚ)
@@ -81,9 +85,11 @@ JurisLean.Candidates.ProtectedFeedback20261027.bounds_gate_on_joint_event_preser
             ↑block.delta)
   (block : JurisLean.Candidates.ProtectedFeedback20261027.DomainBlock m) :
   block ∈ blocks → risk block.domain candidate.fitted.table ≤ risk block.domain parent.fitted.table + ↑block.tolerance
+
 'JurisLean.Candidates.ProtectedFeedback20261027.bounds_gate_on_joint_event_preserves_each_risk' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ProtectedFeedback20261027.strict_bounds_prove_strict_improvement {m : ℕ}
   (plan : JurisLean.Candidates.ProtectedFeedback20261027.ValidationPlan)
   (parent candidate : JurisLean.Candidates.EventFeedbackConsumer20261027.TrainingCandidate m) (loss : ℚ → Bool → ℚ)
@@ -103,9 +109,11 @@ JurisLean.Candidates.ProtectedFeedback20261027.strict_bounds_prove_strict_improv
     JurisLean.Candidates.ProtectedFeedback20261027.blockRisk loss block candidate.fitted.table + block.radius <
       JurisLean.Candidates.ProtectedFeedback20261027.blockRisk loss block parent.fitted.table - block.radius) :
   risk candidate.fitted.table < risk parent.fitted.table
+
 'JurisLean.Candidates.ProtectedFeedback20261027.strict_bounds_prove_strict_improvement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ProtectedFeedback20261027.observed_improvement_is_not_certified_improvement :
   49 / 100 < 1 / 2 ∧
     { domain := 1, snapshot := 1, sampleSize := 400, oldEmpirical := 1 / 2, newEmpirical := 49 / 100, radius := 1 / 10,
@@ -114,9 +122,11 @@ JurisLean.Candidates.ProtectedFeedback20261027.observed_improvement_is_not_certi
       { domain := 1, snapshot := 1, sampleSize := 400, oldEmpirical := 1 / 2, newEmpirical := 1 / 2, radius := 1 / 10,
             tolerance := 1 / 5, delta := 1 / 20 }.acceptable =
         true
+
 'JurisLean.Candidates.ProtectedFeedback20261027.observed_improvement_is_not_certified_improvement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.AdaptiveValidation20261027.predictable_failure_budget.{u_1, u_2, u_3} {Ω : Type u_1} {H : Type u_2}
   {T : Type u_3} [MeasurableSpace Ω] [Fintype H] [Fintype T] (μ : MeasureTheory.Measure Ω)
   [MeasureTheory.IsProbabilityMeasure μ] (history : T → Ω → H)
@@ -132,9 +142,11 @@ JurisLean.Candidates.AdaptiveValidation20261027.predictable_failure_budget.{u_1,
         if active t h = true then
           μ.real (JurisLean.Candidates.AdaptiveValidation20261027.historyCell (history t) h) * delta t h
         else 0
+
 'JurisLean.Candidates.AdaptiveValidation20261027.predictable_failure_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.AdaptiveValidation20261027.fresh_iid_history_budget.{u_1, u_2, u_3, u_4, u_5} {Ω : Type u_1}
   {Z : Type u_2} {H : Type u_3} {K : Type u_4} {T : Type u_5} [MeasurableSpace Ω] [MeasurableSpace Z] [Fintype H]
   [Fintype T] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (P : MeasureTheory.Measure Z)
@@ -168,15 +180,19 @@ JurisLean.Candidates.AdaptiveValidation20261027.fresh_iid_history_budget.{u_1, u
                   JurisLean.Candidates.LearningFiniteClass20261027.finiteRadius (n t (history t w))
                     (models t (history t w)).card (delta t (history t w))} ≤
     ∫ (w : Ω), ∑ t, if active t (history t w) = true then delta t (history t w) else 0 ∂μ
+
 'JurisLean.Candidates.AdaptiveValidation20261027.fresh_iid_history_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.AdaptiveValidation20261027.sample_count_covers_radius (n M : ℕ) (positive : 0 < n)
   (delta epsilon : ℝ) (epsilonPositive : 0 < epsilon) (enough : Real.log (2 * ↑M / delta) / (2 * epsilon ^ 2) ≤ ↑n) :
   JurisLean.Candidates.LearningFiniteClass20261027.finiteRadius n M delta ≤ epsilon
+
 'JurisLean.Candidates.AdaptiveValidation20261027.sample_count_covers_radius' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.HarnessRisk20261027.finite_adaptive_union_bound {Ω I : Type} [m₀ : MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (attempts : Finset I)
   (past : I → MeasurableSpace Ω) (information : ∀ (t : I), past t ≤ m₀) (bad : I → Set Ω)
@@ -184,9 +200,11 @@ JurisLean.Candidates.HarnessRisk20261027.finite_adaptive_union_bound {Ω I : Typ
   (integrable : ∀ (t : I), MeasureTheory.Integrable (budget t) μ)
   (conditional : ∀ t ∈ attempts, ∀ᵐ (w : Ω) ∂μ, μ[(bad t).indicator fun x => 1 | past t] w ≤ budget t w) :
   μ.real (⋃ t ∈ attempts, bad t) ≤ ∫ (w : Ω), ∑ t ∈ attempts, budget t w ∂μ
+
 'JurisLean.Candidates.HarnessRisk20261027.finite_adaptive_union_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.AdaptiveRoundLedger20261027.assessed_load_comes_from_actual_activation {m : ℕ}
   (s : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m)
   (d : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundDeclaration m)
@@ -202,9 +220,11 @@ JurisLean.Candidates.AdaptiveRoundLedger20261027.assessed_load_comes_from_actual
     (JurisLean.Candidates.AdaptiveRoundLedger20261027.assessAdaptiveRound s d r samples permits).load = some loaded) :
   loaded =
     JurisLean.Candidates.ValidatedFeedbackLoad20261027.activate s.service evaluation samples r.sampling permits r.permit
+
 'JurisLean.Candidates.AdaptiveRoundLedger20261027.assessed_load_comes_from_actual_activation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.AdaptiveRoundLedger20261027.arbitrary_finite_round_actions_keep_budget {m : ℕ}
   (actions : List (JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundAction m))
   (s : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m)
@@ -213,9 +233,11 @@ JurisLean.Candidates.AdaptiveRoundLedger20261027.arbitrary_finite_round_actions_
     JurisLean.Candidates.AdaptiveRoundLedger20261027.roundSpent
         (List.foldl JurisLean.Candidates.AdaptiveRoundLedger20261027.applyRoundAction s actions) ≤
       s.limit
+
 'JurisLean.Candidates.AdaptiveRoundLedger20261027.arbitrary_finite_round_actions_keep_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ValidatedFeedbackLoad20261027.loaded_package_is_actual_written_readback {m : ℕ}
   (s : JurisLean.Candidates.ValidatedFeedbackLoad20261027.Service m)
   (evaluation : JurisLean.Candidates.ProtectedFeedback20261027.Evaluation m)
@@ -245,9 +267,11 @@ JurisLean.Candidates.ValidatedFeedbackLoad20261027.loaded_package_is_actual_writ
                     (JurisLean.Candidates.ValidatedFeedbackLoad20261027.readLoaded
                       (JurisLean.Candidates.ValidatedFeedbackLoad20261027.activate s evaluation samplingCatalog receipt
                           authorityCatalog permit).post)
+
 'JurisLean.Candidates.ValidatedFeedbackLoad20261027.loaded_package_is_actual_written_readback' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ValidatedFeedbackLoad20261027.actual_loaded_risk_follows_computed_domain_bounds {m : ℕ}
   (s : JurisLean.Candidates.ValidatedFeedbackLoad20261027.Service m)
   (evaluation : JurisLean.Candidates.ProtectedFeedback20261027.Evaluation m)
@@ -276,9 +300,11 @@ JurisLean.Candidates.ValidatedFeedbackLoad20261027.actual_loaded_risk_follows_co
                   authorityCatalog permit).post).fitted.table ≤
       risk block.domain (JurisLean.Candidates.ValidatedFeedbackLoad20261027.readLoaded s).fitted.table +
         ↑block.tolerance
+
 'JurisLean.Candidates.ValidatedFeedbackLoad20261027.actual_loaded_risk_follows_computed_domain_bounds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ValidatedFeedbackLoad20261027.newly_loaded_model_is_next_actual_parent {m : ℕ}
   (s : JurisLean.Candidates.ValidatedFeedbackLoad20261027.Service m)
   (evaluation : JurisLean.Candidates.ProtectedFeedback20261027.Evaluation m)
@@ -304,9 +330,11 @@ JurisLean.Candidates.ValidatedFeedbackLoad20261027.newly_loaded_model_is_next_ac
               authorityCatalog permit).post
           now correctionPermits change protocol proposals).models =
       evaluation.candidate.fitted.table :: proposals
+
 'JurisLean.Candidates.ValidatedFeedbackLoad20261027.newly_loaded_model_is_next_actual_parent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.BusinessFeedbackLoop20261027.next_action_reads_actual_assessment_post {W : Type} {m : ℕ}
   (state : JurisLean.Candidates.BusinessFeedbackLoop20261027.State m)
   (round : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundRequest m)
@@ -324,6 +352,7 @@ JurisLean.Candidates.BusinessFeedbackLoop20261027.next_action_reads_actual_asses
     (JurisLean.Candidates.ValidatedFeedbackLoad20261027.readLoaded
         (JurisLean.Candidates.AdaptiveRoundLedger20261027.finishAdaptiveRound state.learning round samples
               permits).post.service).fitted
+
 'JurisLean.Candidates.BusinessFeedbackLoop20261027.next_action_reads_actual_assessment_post' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

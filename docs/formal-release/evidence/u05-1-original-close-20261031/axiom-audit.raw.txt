@@ -7,9 +7,11 @@ JurisLean.Candidates.ExchangeableRank20261031.rank_order_statistic_core {n : ℕ
     (JurisLean.Candidates.ExchangeableRank20261031.keyRank z (Fin.last n) ≤ k →
       (z (Fin.last n)).1 ≤
         JurisLean.Candidates.ExchangeableRank20261031.calibrationQuantile (fun i => (z i.castSucc).1) k hk0 hkn)
+
 'JurisLean.Candidates.ExchangeableRank20261031.rank_order_statistic_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ExchangeableRank20261031.iid_auxiliary_rank_prefix.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {N : ℕ}
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (hN : 0 < N) (S : Ω → Fin N → ℝ)
   (hS : Measurable S) (hex : ∀ (σ : Equiv.Perm (Fin N)), ProbabilityTheory.IdentDistrib (fun ω i => S ω (σ i)) S μ μ)
@@ -20,9 +22,11 @@ JurisLean.Candidates.ExchangeableRank20261031.iid_auxiliary_rank_prefix.{u_1} {�
             (JurisLean.Candidates.ExchangeableRank20261031.augmentedScore S p) i ≤
           k} =
     ↑k / ↑N
+
 'JurisLean.Candidates.ExchangeableRank20261031.iid_auxiliary_rank_prefix' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ExchangeableRank20261031.exchangeable_split_conformal_coverage.{u_1} {Ω : Type u_1}
   [MeasurableSpace Ω] {n : ℕ} (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (S : Ω → Fin (n + 1) → ℝ) (hS : Measurable S)
@@ -36,9 +40,11 @@ JurisLean.Candidates.ExchangeableRank20261031.exchangeable_split_conformal_cover
         JurisLean.Candidates.ExchangeableRank20261031.conformalThreshold (fun i => S p.1 i.castSucc) α hα1};
   1 - α ≤ ↑k / ↑(n + 1) ∧
     MeasurableSet C ∧ ENNReal.ofReal (1 - α) ≤ Q C ∧ (k ≤ n → ↑k / ↑(n + 1) ≤ Q C) ∧ (n < k → Q C = 1)
+
 'JurisLean.Candidates.ExchangeableRank20261031.exchangeable_split_conformal_coverage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ExchangeableRank20261031.scored_sample_split_conformal_coverage.{u_1, u_2} {Ω : Type u_1}
   {E : Type u_2} [MeasurableSpace Ω] [MeasurableSpace E] {n : ℕ} (μ : MeasureTheory.Measure Ω)
   [MeasureTheory.IsProbabilityMeasure μ] (X : Ω → Fin (n + 1) → E) (hX : Measurable X) (score : E → ℝ)
@@ -50,9 +56,11 @@ JurisLean.Candidates.ExchangeableRank20261031.scored_sample_split_conformal_cove
       {ω |
         ↑(score (X ω (Fin.last n))) ≤
           JurisLean.Candidates.ExchangeableRank20261031.conformalThreshold (fun i => score (X ω i.castSucc)) α hα1}
+
 'JurisLean.Candidates.ExchangeableRank20261031.scored_sample_split_conformal_coverage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ExchangeableRank20261031.finite_group_and_deployment_boundaries :
   JurisLean.Candidates.ExchangeableRank20261031.conformalIndex 1 (1 / 2) = 1 ∧
     (∀ (s : Fin 1 → ℝ), JurisLean.Candidates.ExchangeableRank20261031.calibrationQuantile s 1 ⋯ ⋯ = s 0) ∧
@@ -98,14 +106,19 @@ JurisLean.Candidates.ExchangeableRank20261031.finite_group_and_deployment_bounda
                           1 / 2) ∧
                 PMF.map Prod.swap (JurisLean.Candidates.ExchangeableRank20261031.boundaryLaw✝ true) ≠
                   JurisLean.Candidates.ExchangeableRank20261031.boundaryLaw✝ true
+
 'JurisLean.Candidates.ExchangeableRank20261031.finite_group_and_deployment_boundaries' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.ExchangeableRank20261031.calibrationOrder {n : ℕ} (s : Fin n → ℝ) : Equiv.Perm (Fin n)
+
 JurisLean.Candidates.ExchangeableRank20261031.calibrationQuantile {n : ℕ} (s : Fin n → ℝ) (k : ℕ) (hk0 : 0 < k)
   (hkn : k ≤ n) : ℝ
+
 JurisLean.Candidates.ExchangeableRank20261031.conformalThreshold {n : ℕ} (s : Fin n → ℝ) (α : ℝ) (hα : α < 1) :
   WithTop ℝ
+
 JurisLean.Candidates.GroupedConformalInstance20261031.group_conditional_split_conformal_coverage.{u_1, u_2, u_3}
   {Ω : Type u_1} {E : Type u_2} {G : Type u_3} [MeasurableSpace Ω] [MeasurableSpace E] {n : ℕ}
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : Ω → Fin (n + 1) → E) (hX : Measurable X)
@@ -123,6 +136,7 @@ JurisLean.Candidates.GroupedConformalInstance20261031.group_conditional_split_co
         ↑(score (X ω (Fin.last n))) ≤
           JurisLean.Candidates.ExchangeableRank20261031.conformalThreshold (fun i => score (X ω i.castSucc)) α hα1} |
       {ω | group (X ω (Fin.last n)) = g}]
+
 'JurisLean.Candidates.GroupedConformalInstance20261031.group_conditional_split_conformal_coverage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

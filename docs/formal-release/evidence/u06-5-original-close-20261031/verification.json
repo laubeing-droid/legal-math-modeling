@@ -1,27 +1,27 @@
 {
   "schema": "independent-original-residual-close-v1",
-  "subject": "9945f1710a7d8067ebeb264ed35d28b4394a1c33",
-  "subject_tree": "d236456ca367d8145f3e1c59cb0cb4049a8c341c",
-  "run_id": 41136762457,
-  "job_id": 124341022636,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "subject_tree": "b11f9fabaae32ce6c9c75ded1085a88d5cfb02ac",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "attempt": 1,
   "job_conclusion": "success",
-  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41136762457",
-  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41136762457/job/124341022636",
-  "artifact_name": "changed-module-only-41136762457-1",
-  "artifact_id": 13016933102,
-  "artifact_sha256": "c8056bfd68b444fe64ffea029b89f1d514d1ff6128b1d1ff2d36b4b3d21eefdb",
-  "artifact_size_bytes": 6115,
+  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091",
+  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091/job/156803928739",
+  "artifact_name": "lean-full-build-run50809565091-attempt1",
+  "artifact_id": 17443201872,
+  "artifact_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
+  "artifact_size_bytes": 839071,
   "artifact_files": [
     {
-      "path": "module-plan.json",
-      "size_bytes": 273,
-      "sha256": "70dc2303429558ebc2641fa1762b907140a76c97cf5375c53cf84c7e9903e4ee"
+      "path": "axiom-audit.raw.txt",
+      "size_bytes": 762179,
+      "sha256": "3bbe6b2084e164aa522dbee9937f57499b9bf7915b6e330b10730495552cf6ab"
     },
     {
-      "path": "changed-module.log",
-      "size_bytes": 49701,
-      "sha256": "e685b4cfe7af1b5f156f3d66b72a9ec47a813f0dea9b0eb9501a11dfb315f647"
+      "path": "lake-clean-build.log",
+      "size_bytes": 6563125,
+      "sha256": "c89ea642072ec6780901b563f3c33c4f0b4d2096d1f4ba02b828eb42f39c0443"
     }
   ],
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_5OriginalClosureAudit20261031.lean",
@@ -54,7 +54,7 @@
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_2EquilibriumTransfer20261030.lean",
-      "sha256": "bbc3f3c3a3084d0087030060499fcf59298c5ea6acfa88f1f90580ed45729829"
+      "sha256": "00b8d1922b52efd4f6954e2bede548342505f206d0e903b4caa7fad7ee8daab9"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/Final20261021/Decision.lean",
@@ -62,7 +62,7 @@
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Seams/UnifiedEquilExist.lean",
-      "sha256": "65065e301b35efba8de2f38ede9f57fabcfd8a66893d05ed0b5d08f750c84549"
+      "sha256": "bc03dc2e551a010b982d5106ed1684d7d1faa659603846f38d26cb8bdbdd478f"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Seams/UnifiedW4Games.lean",
@@ -72,9 +72,9 @@
   "axiom_audit": {
     "audited_targets": 3,
     "axiom_vocabulary": {
-      "propext": 3,
       "Classical.choice": 3,
-      "Quot.sound": 3
+      "Quot.sound": 3,
+      "propext": 3
     },
     "targets_with_sorryAx": {},
     "targets_outside_standard_axioms": {},
@@ -97,10 +97,10 @@
   "open_after": 0,
   "discharges_archived_manuscript_gaps": false,
   "tip_pin": {
-    "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-    "run_id": 40274167574,
-    "job_id": 121413235107,
+    "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+    "run_id": 50809565091,
+    "job_id": 156803928739,
     "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-    "verification": "evidence/ci-tip-21862d9b/verification.json"
+    "verification": "evidence/ci-tip-15a0fa0e/verification.json"
   }
 }

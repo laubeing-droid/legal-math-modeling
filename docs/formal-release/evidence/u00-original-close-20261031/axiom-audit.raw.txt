@@ -12,6 +12,7 @@ JurisLean.Candidates.U00ActualSourceProtocol20261031.source_failure_is_retained 
   JurisLean.Candidates.U00ActualSourceProtocol20261031.sourceThenProtocol background grants before change input branch
       meaning renewals =
     Except.error failure
+
 JurisLean.Candidates.U00ActualSourceProtocol20261031.successful_joint_source_is_actual_current_rule_input {V R W : Type}
   [DecidableEq R] (background : JurisLean.Seams.UnifiedModel V R)
   (grants : List JurisLean.Candidates.Final20261021.Authorization.Grant)
@@ -53,6 +54,7 @@ JurisLean.Candidates.U00ActualSourceProtocol20261031.successful_joint_source_is_
                                 JurisLean.Candidates.Final20261021.Trace.Path before final ∧
                                   JurisLean.Candidates.Final20261021.Trace.Invariant final ∧
                                     before.state.used ⊆ final.state.used
+
 JurisLean.Candidates.U00ActualStatisticalJoin20261031.sample_packet_reads_actual_column {m n : ℕ}
   (template : JurisLean.Candidates.LoadedLegalConsumer20261027.CalibrationPacket m) (models : List (List ℚ))
   (events : Fin n → JurisLean.Candidates.Final20261021.EventId) (data : Fin n → Fin m × Bool) :
@@ -63,6 +65,7 @@ JurisLean.Candidates.U00ActualStatisticalJoin20261031.sample_packet_reads_actual
           (JurisLean.Candidates.U00ActualStatisticalJoin20261031.samplePacket template models events data)
           (Fin.cast ⋯ i) =
         data i
+
 JurisLean.Candidates.U00ActualStatisticalJoin20261031.sampled_request_reads_actual_blocks {m G : ℕ}
   (base : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundRequest m)
   (plan : JurisLean.Candidates.ProtectedFeedback20261027.ValidationPlan) (n domain snapshot : Fin G → ℕ)
@@ -80,6 +83,7 @@ JurisLean.Candidates.U00ActualStatisticalJoin20261031.sampled_request_reads_actu
       (JurisLean.Candidates.U00ActualStatisticalJoin20261031.sampledRequest base plan n domain snapshot delta radius
             exponent tolerance events data).permit =
         base.permit
+
 JurisLean.Candidates.U00ActualStatisticalJoin20261031.actual_chosen_and_loaded_joint_confidence.{u_1} {Ω : Type u_1}
   {m nc G : ℕ} [MeasurableSpace Ω] [MeasurableSpace (Fin m × Bool)] [MeasurableSingletonClass (Fin m × Bool)]
   (QΓ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure QΓ] (Pc : MeasureTheory.Measure (Fin m × Bool))
@@ -196,6 +200,7 @@ JurisLean.Candidates.U00ActualStatisticalJoin20261031.actual_chosen_and_loaded_j
                                               state.service).fitted.table
                                         z) ∂Pv g +
                                   ↑(tolerance g)
+
 JurisLean.Candidates.U00RoundPostBridge20261031.fresh_round_post_service_is_actual_activation {m : ℕ}
   (s : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m)
   (d : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundDeclaration m)
@@ -214,6 +219,7 @@ JurisLean.Candidates.U00RoundPostBridge20261031.fresh_round_post_service_is_actu
   (JurisLean.Candidates.AdaptiveRoundLedger20261027.finishAdaptiveRound s r samples permits).post.service =
     (JurisLean.Candidates.ValidatedFeedbackLoad20261027.activate s.service evaluation samples r.sampling permits
         r.permit).post
+
 JurisLean.Candidates.U00RoundPostBridge20261031.actual_round_choice_transports_to_activation_projection {W : Type}
   {m : ℕ} (s : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m)
   (d : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundDeclaration m)
@@ -254,6 +260,7 @@ JurisLean.Candidates.U00RoundPostBridge20261031.actual_round_choice_transports_t
           learnerChanges := s.learnerChanges }
         request packet catalog radius exponent utility grants initial).decision =
     JurisLean.Candidates.Final20261021.Result.known selected
+
 JurisLean.Candidates.U00RSICandidateBridge20261031.personal_producer_preserves_actual_frame {m : ℕ}
   (exchange : JurisLean.Candidates.U00RSICandidateBridge20261031.PersonalExchange m) :
   JurisLean.Candidates.U00RSICandidateBridge20261031.exchangeCatalog exchange 0 =
@@ -272,6 +279,7 @@ JurisLean.Candidates.U00RSICandidateBridge20261031.personal_producer_preserves_a
                 other ≠ exchange.round.service.principal →
                   (JurisLean.Candidates.U00RSICandidateBridge20261031.producedState exchange).personal other =
                     exchange.before.personal other
+
 JurisLean.Candidates.U00RSICandidateBridge20261031.actual_personal_round_uses_native_entry {m : ℕ}
   (exchange : JurisLean.Candidates.U00RSICandidateBridge20261031.PersonalExchange m)
   (request : JurisLean.Candidates.Final20261021.RSI.PredictionRequest)
@@ -309,6 +317,7 @@ JurisLean.Candidates.U00RSICandidateBridge20261031.actual_personal_round_uses_na
                           JurisLean.Candidates.ValidatedFeedbackLoad20261027.readLoaded
                               (JurisLean.Candidates.U00RSICandidateBridge20261031.prefixRound exchange input).service =
                             JurisLean.Candidates.ValidatedFeedbackLoad20261027.readLoaded exchange.round.service
+
 JurisLean.Candidates.U00RSICandidateBridge20261031.native_pending_binds_actual_parent_and_sample {m : ℕ}
   (exchange : JurisLean.Candidates.U00RSICandidateBridge20261031.PersonalExchange m)
   (request : JurisLean.Candidates.Final20261021.RSI.PredictionRequest)
@@ -336,6 +345,7 @@ JurisLean.Candidates.U00RSICandidateBridge20261031.native_pending_binds_actual_p
                               exchange.round.service).fitted.protocol ∧
                       candidate.fitted.sampleSize =
                         (JurisLean.Candidates.EventFeedbackConsumer20261027.trainingRows native.service.journal).length
+
 JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_policy_log_recovers_full_observation {m : ℕ}
   (business : JurisLean.Candidates.Final20261021.Pipeline.PaymentRun)
   (input : JurisLean.Candidates.BusinessFeedbackLoop20261027.MeasurementInput m)
@@ -360,6 +370,7 @@ JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_policy_log_recovers_full
               (JurisLean.Candidates.U00MeasuredRSIEntry20261031.policyLog row) =
             JurisLean.Candidates.Final20261021.Result.known out →
           out = JurisLean.Candidates.MeasuredPolicy20261027.measuredFeedback row
+
 JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_continuation_binds_accepted_row_and_native_entry {m : ℕ}
   (state : JurisLean.Candidates.BusinessFeedbackLoop20261027.State m)
   (before : JurisLean.Candidates.Final20261021.RSI.State) (query : Fin m)
@@ -427,6 +438,7 @@ JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_continuation_binds_accep
                     state.feedbackQueue ++
                       JurisLean.Candidates.U00MeasuredRSIEntry20261031.remainingCurrent✝ row
                         (JurisLean.Candidates.Final20261021.Result.known native)
+
 JurisLean.Candidates.U00MeasuredRSIEntry20261031.personal_continuation_observes_without_reexecuting {m : ℕ}
   (state : JurisLean.Candidates.BusinessFeedbackLoop20261027.State m)
   (before : JurisLean.Candidates.Final20261021.RSI.State) (query : Fin m)
@@ -480,6 +492,7 @@ JurisLean.Candidates.U00MeasuredRSIEntry20261031.personal_continuation_observes_
                   actual.post.learning = state.learning ∧
                     actual.post.observationHistory = state.observationHistory ∧
                       actual.post.feedbackQueue = state.feedbackQueue)
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.accepted_query_checks_every_retained_branch {W : Type} {m : ℕ}
   (version : ℕ) (encode : JurisLean.Candidates.SourceCompilation20261027.ConsumedView → Fin m)
   (opening : JurisLean.Candidates.SourceOpening20261027.SharedOpening W)
@@ -490,6 +503,7 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.accepted_query_checks_ever
   version = protocol.fit.featureVersion ∧
     query = encode opening.anchor.frame.source.decoded ∧
       ∀ branch ∈ opening.branches, encode branch.frame.source.decoded = query
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_head_enters_personal_continuation {W : Type} {m : ℕ}
   (legal : JurisLean.Candidates.LegalActionDomain20261027.LegalInput W)
   (learning : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m) (version : ℕ)
@@ -531,6 +545,7 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_head_enters_
                   measurement.treatments ∧
                 (JurisLean.Candidates.U00SourcePersonalEpisode20261031.queryMeasurement measurement out.query).sources =
                   measurement.sources
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.selected_personal_source_plan_reuses_actual_source_validation
   {W : Type} {m : ℕ} (legal : JurisLean.Candidates.LegalActionDomain20261027.LegalInput W)
   (learning : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m) (version : ℕ)
@@ -560,6 +575,7 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.selected_personal_source_p
           JurisLean.Candidates.LegalActionDomain20261027.accepts settings.model legal.truth out.opening.handle
               legal.anchor.gamma branches proposal =
             true
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.reported_refresh_retains_actual_business_result {V R W : Type}
   {m : ℕ} [DecidableEq R] (state : JurisLean.Candidates.BusinessFeedbackLoop20261027.State m)
   (background : JurisLean.Seams.UnifiedModel V R) (grants : List JurisLean.Candidates.Final20261021.Authorization.Grant)
@@ -588,6 +604,7 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.reported_refresh_retains_a
                   { business := protocol.payment, learning := state.learning, policyRows := state.policyRows,
                     lastObservation := state.lastObservation, observationHistory := state.observationHistory,
                     feedbackQueue := state.feedbackQueue }
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_action_refresh_then_personal_continuation
   {V R W : Type} {m : ℕ} [DecidableEq R] (legal : JurisLean.Candidates.LegalActionDomain20261027.LegalInput W)
   (learning : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m) (version : ℕ)
@@ -632,6 +649,7 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_action_refre
                 out.query evidence
                 (JurisLean.Candidates.U00SourcePersonalEpisode20261031.queryMeasurement measurement out.query) policy
                 request now meanings plan
+
 JurisLean.Candidates.U00ActualAssessmentChoice20261031.actual_assessment_and_next_action_joint_confidence.{u_1}
   {Ω : Type u_1} {m nc G : ℕ} [MeasurableSpace Ω] [MeasurableSpace (Fin m × Bool)]
   [MeasurableSingletonClass (Fin m × Bool)] (QΓ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure QΓ]
@@ -771,59 +789,79 @@ JurisLean.Candidates.U00ActualAssessmentChoice20261031.actual_assessment_and_nex
                                                               state.learning.service).fitted.table
                                                         z) ∂Pv g +
                                                   ↑(tolerance g)
+
 'JurisLean.Candidates.U00ActualSourceProtocol20261031.source_failure_is_retained' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00ActualSourceProtocol20261031.successful_joint_source_is_actual_current_rule_input' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00ActualStatisticalJoin20261031.sample_packet_reads_actual_column' depends on axioms: [propext]
+
 'JurisLean.Candidates.U00ActualStatisticalJoin20261031.sampled_request_reads_actual_blocks' does not depend on any axioms
+
 'JurisLean.Candidates.U00ActualStatisticalJoin20261031.actual_chosen_and_loaded_joint_confidence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00RoundPostBridge20261031.fresh_round_post_service_is_actual_activation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00RoundPostBridge20261031.actual_round_choice_transports_to_activation_projection' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00RSICandidateBridge20261031.personal_producer_preserves_actual_frame' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00RSICandidateBridge20261031.actual_personal_round_uses_native_entry' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00RSICandidateBridge20261031.native_pending_binds_actual_parent_and_sample' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_policy_log_recovers_full_observation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00MeasuredRSIEntry20261031.actual_continuation_binds_accepted_row_and_native_entry' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00MeasuredRSIEntry20261031.personal_continuation_observes_without_reexecuting' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00SourcePersonalEpisode20261031.accepted_query_checks_every_retained_branch' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_head_enters_personal_continuation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00SourcePersonalEpisode20261031.selected_personal_source_plan_reuses_actual_source_validation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00SourcePersonalEpisode20261031.reported_refresh_retains_actual_business_result' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00SourcePersonalEpisode20261031.actual_source_action_refresh_then_personal_continuation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 'JurisLean.Candidates.U00ActualAssessmentChoice20261031.actual_assessment_and_next_action_joint_confidence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
 JurisLean.Candidates.U00SourcePersonalEpisode20261031.runRefreshedPersonalSource {V R W : Type} {m : ℕ} [DecidableEq R]
   (legal : JurisLean.Candidates.LegalActionDomain20261027.LegalInput W)
   (learning : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundState m) (version : ℕ)
@@ -844,10 +882,12 @@ JurisLean.Candidates.U00SourcePersonalEpisode20261031.runRefreshedPersonalSource
   (plan : JurisLean.Candidates.ProtectedFeedback20261027.ValidationPlan) :
   Except (JurisLean.Candidates.Final20261021.Result Unit)
     (JurisLean.Candidates.U00SourcePersonalEpisode20261031.RefreshedPersonalSourceEpisode V W m)
+
 JurisLean.Candidates.U00ActualStatisticalJoin20261031.samplePacket {m n : ℕ}
   (template : JurisLean.Candidates.LoadedLegalConsumer20261027.CalibrationPacket m) (models : List (List ℚ))
   (events : Fin n → JurisLean.Candidates.Final20261021.EventId) (data : Fin n → Fin m × Bool) :
   JurisLean.Candidates.LoadedLegalConsumer20261027.CalibrationPacket m
+
 JurisLean.Candidates.U00ActualStatisticalJoin20261031.sampledRequest {m G : ℕ}
   (base : JurisLean.Candidates.AdaptiveRoundLedger20261027.RoundRequest m)
   (plan : JurisLean.Candidates.ProtectedFeedback20261027.ValidationPlan) (n domain snapshot : Fin G → ℕ)

@@ -114,4 +114,5 @@ JurisLean.Candidates.PolicyResponse20261027.stable_fixed_point_can_be_outside_le
 JurisLean.Candidates.PolicyResponse20261027.behavior_only_cannot_recover_admissible_sets.{u_1} {Data : Type u_1}
   (observations : Data) (algorithm : Data → Finset ℕ) : ¬(algorithm observations = {1} ∧ algorithm observations = ∅)
 'JurisLean.Candidates.PolicyResponse20261027.behavior_only_cannot_recover_admissible_sets' depends on axioms: [propext,
+ Classical.choice,
  Quot.sound]

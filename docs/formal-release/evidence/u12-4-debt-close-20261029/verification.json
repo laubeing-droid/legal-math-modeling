@@ -1,12 +1,12 @@
 {
   "schema": "independent-original-residual-close-v1",
-  "subject": "845163f918573c17d89be3def6eff2bfd316a18f",
-  "run_id": 40728881795,
-  "job_id": 122959474942,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "job_conclusion": "success",
-  "artifact_name": "changed-module-only-40728881795-1",
-  "artifact_id": 12834257400,
-  "artifact_sha256": "b0c55f0a8ebfef71471e29525f15e40809703d82989cb3b5628b934d74d0d06f",
+  "artifact_name": "lean-full-build-run50809565091-attempt1",
+  "artifact_id": 17443201872,
+  "artifact_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/U12_4FrozenAuditModel20261029.lean",
   "named_count": 5,
   "names_by_clause": {
@@ -25,7 +25,7 @@
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/PolicyResponse20261027.lean",
-      "sha256": "43ad3c70bc0cba072980805fa66e55fd9293fbd8158c8b5f1e0d022bd1b481ef"
+      "sha256": "e5c2e5b0a1c4e4f11339a5fef95824ff54a91fd4af9ad3b029549cb11ded6749"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U12_4FrozenAuditModel20261029.lean",
@@ -55,10 +55,10 @@
   "open_after": 11,
   "discharges_archived_manuscript_gaps": false,
   "tip_pin": {
-    "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-    "run_id": 40274167574,
-    "job_id": 121413235107,
+    "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+    "run_id": 50809565091,
+    "job_id": 156803928739,
     "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-    "verification": "evidence/ci-tip-21862d9b/verification.json"
+    "verification": "evidence/ci-tip-15a0fa0e/verification.json"
   }
 }

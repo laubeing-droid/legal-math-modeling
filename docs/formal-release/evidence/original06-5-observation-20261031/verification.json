@@ -1,18 +1,18 @@
 {
   "schema": "original-question-supplemental-module-v1",
   "repository": "laubeing-droid/legal-math-modeling",
-  "subject": "9c6e5603a226aba53861f9d151cf97b5350387a7",
-  "subject_tree": "cf07752ad13dbd6e22b78b0458dc60025ad973af",
-  "run_id": 41182937172,
-  "job_id": 124483896794,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "subject_tree": "b11f9fabaae32ce6c9c75ded1085a88d5cfb02ac",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "attempt": 1,
   "job_conclusion": "success",
-  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41182937172",
-  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/41182937172/job/124483896794",
-  "artifact_name": "changed-module-only-41182937172-1",
-  "artifact_id": 13035807675,
-  "artifact_size_bytes": 8402,
-  "artifact_sha256": "a3deeadbd3d60a662ed07566c8be8d2d70e72300cc0dfafe898f9aaa7813178c",
+  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091",
+  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091/job/156803928739",
+  "artifact_name": "lean-full-build-run50809565091-attempt1",
+  "artifact_id": 17443201872,
+  "artifact_size_bytes": 839071,
+  "artifact_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_5FiniteObservationInstanceAudit20261031.lean",
   "named_count": 3,
   "names_by_clause": {
@@ -34,11 +34,11 @@
   "sources": [
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_5FiniteObservationInstance20261031.lean",
-      "bytes": 13257,
-      "lines": 327,
+      "bytes": 13788,
+      "lines": 345,
       "line_ending": "LF",
-      "git_blob": "bc4efe80213dcb8eb53bfdc3c10600c7ab2a3d0b",
-      "sha256": "87ef9339a589c7468830c57b68d246092ca888099779ffe40c69e5368081509a",
+      "git_blob": "c7634ec709304f25dde5bfec762fe30e6c9440c7",
+      "sha256": "295a0b414cb76d5f84486364c68c7ad716264ad383dfe9c5bac7211eca9cbb67",
       "encoding": "UTF-8"
     },
     {
@@ -59,9 +59,9 @@
   "axiom_audit": {
     "audited_targets": 3,
     "axiom_vocabulary": {
-      "propext": 3,
       "Classical.choice": 3,
-      "Quot.sound": 3
+      "Quot.sound": 3,
+      "propext": 3
     },
     "targets_with_sorryAx": {},
     "targets_outside_standard_axioms": {},

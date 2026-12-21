@@ -1,26 +1,26 @@
 {
   "schema": "independent-original-residual-close-v1",
-  "subject": "8340ffa6d88138b89ec9083253414d8b69e96803",
-  "run_id": 40919387762,
-  "job_id": 123608188128,
+  "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+  "run_id": 50809565091,
+  "job_id": 156803928739,
   "attempt": 1,
   "job_conclusion": "success",
-  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/40919387762",
-  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/40919387762/job/123608188128",
-  "artifact_name": "changed-module-only-40919387762-1",
-  "artifact_id": 12917367581,
-  "artifact_sha256": "aaf0f038397ded7d503a055245d4921d686af680d9bf7751418ad18af0b553b8",
-  "artifact_size_bytes": 3136,
+  "run_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091",
+  "job_url": "https://github.com/laubeing-droid/legal-math-modeling/actions/runs/50809565091/job/156803928739",
+  "artifact_name": "lean-full-build-run50809565091-attempt1",
+  "artifact_id": 17443201872,
+  "artifact_sha256": "7ae6acc98f6c5cbffce4ea3b87c00acd74a5515bdc9ab461dbf7aca7d540720f",
+  "artifact_size_bytes": 839071,
   "artifact_files": [
     {
-      "path": "changed-module.log",
-      "size_bytes": 20712,
-      "sha256": "92eef916b5a17f0d9e48122eed68768abef27b7bce0ead4af0490ec2ab11b603"
+      "path": "axiom-audit.raw.txt",
+      "size_bytes": 762179,
+      "sha256": "3bbe6b2084e164aa522dbee9937f57499b9bf7915b6e330b10730495552cf6ab"
     },
     {
-      "path": "module-plan.json",
-      "size_bytes": 259,
-      "sha256": "aff84906c612a10c25922fe656816f2fc7c4f2ceb127b8e77311ed673ac42ad6"
+      "path": "lake-clean-build.log",
+      "size_bytes": 6563125,
+      "sha256": "c89ea642072ec6780901b563f3c33c4f0b4d2096d1f4ba02b828eb42f39c0443"
     }
   ],
   "driver_path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_1FiniteBellman20261030.lean",
@@ -46,7 +46,7 @@
   "sources": [
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/U06_1FiniteBellman20261030.lean",
-      "sha256": "230d5492821f6f5762da2d550894ebcd5f40a5866163852718d5c2c33b35698d"
+      "sha256": "2a721430d63e1bf522120c419e6c1d5469cc7b9cc8fb4b7089fb518ecb79cde6"
     },
     {
       "path": "proofs/lean/juris_lean/JurisLean/Candidates/Final20261021/Decision.lean",
@@ -56,9 +56,9 @@
   "axiom_audit": {
     "audited_targets": 14,
     "axiom_vocabulary": {
-      "propext": 14,
       "Classical.choice": 14,
-      "Quot.sound": 14
+      "Quot.sound": 14,
+      "propext": 14
     },
     "targets_with_sorryAx": {},
     "targets_outside_standard_axioms": {},
@@ -85,10 +85,10 @@
   "open_after": 6,
   "discharges_archived_manuscript_gaps": false,
   "tip_pin": {
-    "subject": "21862d9bdd94bfa15e5da39079538b5eb30ff235",
-    "run_id": 40274167574,
-    "job_id": 121413235107,
+    "subject": "15a0fa0ef14936bb6358f67e45896991c27167c3",
+    "run_id": 50809565091,
+    "job_id": 156803928739,
     "axiom_audit": "PASS_REEXTRACTED_STANDARD_AXIOMS_ONLY",
-    "verification": "evidence/ci-tip-21862d9b/verification.json"
+    "verification": "evidence/ci-tip-15a0fa0e/verification.json"
   }
 }

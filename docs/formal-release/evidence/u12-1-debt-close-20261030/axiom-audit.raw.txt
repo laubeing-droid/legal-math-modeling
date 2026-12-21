@@ -459,3 +459,36 @@ JurisLean.Candidates.U12_1OriginalInstances20261030.original12_6_proxy_gain_true
 'JurisLean.Candidates.U12_1OriginalInstances20261030.original12_6_proxy_gain_true_loss' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.JointOutcome.{u_1} (Act : Type u_1) : Type u_1
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.jointObservation.{u_1, u_3} {Ω : Type u_1} {Act : Type u_3}
+  (actualA : Ω → Act) (potential : Act → Ω → ℝ) (ω : Ω) :
+  JurisLean.Candidates.U12_1CausalPolicyBridge20261030.JointOutcome Act
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.actualConditional.{u_1, u_2, u_3} {Ω : Type u_1}
+  {XSpace : Type u_2} {Act : Type u_3} [MeasurableSpace Ω] [MeasurableSpace XSpace] [Fintype Act] [MeasurableSpace Act]
+  [MeasurableSingletonClass Act] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Ω → XSpace)
+  (actualA : Ω → Act) (potential : Act → Ω → ℝ) :
+  ProbabilityTheory.Kernel XSpace (JurisLean.Candidates.U12_1CausalPolicyBridge20261030.JointOutcome Act)
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.loggingMass.{u_2, u_3} {XSpace : Type u_2} {Act : Type u_3}
+  [MeasurableSpace XSpace] [MeasurableSpace Act]
+  (K : ProbabilityTheory.Kernel XSpace (JurisLean.Candidates.U12_1CausalPolicyBridge20261030.JointOutcome Act))
+  (x : XSpace) (a : Act) : ℝ
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.causalPolicyValue.{u_1, u_2, u_3} {Ω : Type u_1}
+  {XSpace : Type u_2} {Act : Type u_3} [MeasurableSpace Ω] [Fintype Act] (P : MeasureTheory.Measure Ω) (X : Ω → XSpace)
+  (π : XSpace → Act → ℝ) (potential : Act → Ω → ℝ) : ℝ
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.actualLoggingScore.{u_1, u_2, u_3} {Ω : Type u_1}
+  {XSpace : Type u_2} {Act : Type u_3} [MeasurableSpace Ω] [MeasurableSpace XSpace] [Fintype Act] [MeasurableSpace Act]
+  [MeasurableSingletonClass Act] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Ω → XSpace)
+  (actualA : Ω → Act) (potential : Act → Ω → ℝ) (π : XSpace → Act → ℝ) (Y : Ω → ℝ) (ω : Ω) : ℝ
+
+JurisLean.Candidates.U12_1CausalPolicyBridge20261030.actualConditional_markov.{u_1, u_2, u_3} {Ω : Type u_1}
+  {XSpace : Type u_2} {Act : Type u_3} [MeasurableSpace Ω] [MeasurableSpace XSpace] [Fintype Act] [MeasurableSpace Act]
+  [MeasurableSingletonClass Act] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Ω → XSpace)
+  (actualA : Ω → Act) (potential : Act → Ω → ℝ) :
+  ProbabilityTheory.IsMarkovKernel
+    (JurisLean.Candidates.U12_1CausalPolicyBridge20261030.actualConditional P X actualA potential)

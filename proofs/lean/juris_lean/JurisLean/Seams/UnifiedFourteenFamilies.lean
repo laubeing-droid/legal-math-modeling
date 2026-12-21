@@ -566,33 +566,42 @@ inductive Atom where
   | adminFinalDisposition
 deriving DecidableEq
 
+private def atomAllList : List Atom :=
+  [ .matContractSigned, .matBankSettlementMatched, .matReconciliationUnpaid, .matGuaranteeByGOpen,
+    .matRegistryD, .matMortgageRegistered, .matOtherTitles, .matRealizationRecord,
+    .matWorkInstruction, .matDamageCorroboration, .matNotWorkInjury,
+    .matTreatmentAtM, .matRecordsWithheld, .matPreExistingChecks,
+    .matSamplingMatch, .matExceedance, .matPondTesting, .matEcoCostDocs, .matNoExculpation, .matInNewLawPeriod,
+    .matMarriageRegistered, .matNoSpousalJointBasis, .matCDeathRecord, .matHeirIdentityOnFile, .matHeirsNotYetJoined,
+    .matWageBasisOnFile, .matOvertimeUnsupported,
+    .matSeparateAccounts, .matInsolvencyShown, .matAcceptanceDecided,
+    .matCreationChain, .matLicenseExpired, .matPostTermUse, .matNoWillfulnessGravity,
+    .matLoanAcquisitionProven, .matIntentOnlyConfession, .matGenuineBusinessShown, .matCriminalTrialDone,
+    .matPenaltyServedWithBasis, .matFactualDisputes, .matHearingMissed, .matRecordContradictions,
+    .matDetentionX, .matReviewFiledInTime, .matReturnDamageRecords, .matRemoteProfitUnsupported, .matDifferentAct,
+    .matStayEventsKept, .matPriorCarJudgment, .matNamedErrorAlleged, .matDependentClaimFiled, .matPriorCaseUnconcluded,
+    .matMaritimeContractWithClause, .matCarrierCustody, .matCargoDamage, .matExemptionMaterials, .matNQualified,
+    .loanEntitlement, .guarantorStanding, .gEnforcementAfterExhaustion, .mortgageSecuredPriority,
+    .carDamageLiability, .medicalFaultPresumed, .publicInterestStanding, .ecoViolationEstablished,
+    .fishPrivateCompensation, .ecoRemediationCosts, .wageDueEstablished, .noComminglingProven,
+    .bankruptcyAccepted, .bankruptcyExecutionStay, .bankruptcyCivilStay, .arbitrationStayed,
+    .wageBankruptcyPriority, .ipOrdinaryInfringement, .stayForSuccession, .stayDecreeIssued,
+    .holdOnLoanFinal, .holdOnDependentClaim, .adminDefectsEstablished, .xReturnDue,
+    .xDamageCompensation, .retrialAdmitted, .executoryEffectKept, .maritimeCarrierLiability,
+    .exemptionBurdenOnCarrier,
+    .overtimeClaimEstablished, .medicalAddedDamageAward, .spousalJointDebt, .ipPunitiveDamages,
+    .fraudConviction, .remoteProfitAward, .corporateVeilPierced, .loanFinalDecree,
+    .dependentClaimFinalDecree, .adminFinalDisposition ]
+
+private def atomAllFinset : Finset Atom := atomAllList.toFinset
+
+private theorem mem_atomAllFinset (x : Atom) : x ∈ atomAllFinset := by
+  unfold atomAllFinset
+  rw [List.mem_toFinset]
+  cases x <;> simp only [atomAllList, List.mem_cons, eq_self_iff_true, true_or, or_true]
+
 instance : Fintype Atom :=
-  ⟨[ .matContractSigned, .matBankSettlementMatched, .matReconciliationUnpaid, .matGuaranteeByGOpen,
-     .matRegistryD, .matMortgageRegistered, .matOtherTitles, .matRealizationRecord,
-     .matWorkInstruction, .matDamageCorroboration, .matNotWorkInjury,
-     .matTreatmentAtM, .matRecordsWithheld, .matPreExistingChecks,
-     .matSamplingMatch, .matExceedance, .matPondTesting, .matEcoCostDocs, .matNoExculpation, .matInNewLawPeriod,
-     .matMarriageRegistered, .matNoSpousalJointBasis, .matCDeathRecord, .matHeirIdentityOnFile, .matHeirsNotYetJoined,
-     .matWageBasisOnFile, .matOvertimeUnsupported,
-     .matSeparateAccounts, .matInsolvencyShown, .matAcceptanceDecided,
-     .matCreationChain, .matLicenseExpired, .matPostTermUse, .matNoWillfulnessGravity,
-     .matLoanAcquisitionProven, .matIntentOnlyConfession, .matGenuineBusinessShown, .matCriminalTrialDone,
-     .matPenaltyServedWithBasis, .matFactualDisputes, .matHearingMissed, .matRecordContradictions,
-     .matDetentionX, .matReviewFiledInTime, .matReturnDamageRecords, .matRemoteProfitUnsupported, .matDifferentAct,
-     .matStayEventsKept, .matPriorCarJudgment, .matNamedErrorAlleged, .matDependentClaimFiled, .matPriorCaseUnconcluded,
-     .matMaritimeContractWithClause, .matCarrierCustody, .matCargoDamage, .matExemptionMaterials, .matNQualified,
-     .loanEntitlement, .guarantorStanding, .gEnforcementAfterExhaustion, .mortgageSecuredPriority,
-     .carDamageLiability, .medicalFaultPresumed, .publicInterestStanding, .ecoViolationEstablished,
-     .fishPrivateCompensation, .ecoRemediationCosts, .wageDueEstablished, .noComminglingProven,
-     .bankruptcyAccepted, .bankruptcyExecutionStay, .bankruptcyCivilStay, .arbitrationStayed,
-     .wageBankruptcyPriority, .ipOrdinaryInfringement, .stayForSuccession, .stayDecreeIssued,
-     .holdOnLoanFinal, .holdOnDependentClaim, .adminDefectsEstablished, .xReturnDue,
-     .xDamageCompensation, .retrialAdmitted, .executoryEffectKept, .maritimeCarrierLiability,
-     .exemptionBurdenOnCarrier,
-     .overtimeClaimEstablished, .medicalAddedDamageAward, .spousalJointDebt, .ipPunitiveDamages,
-     .fraudConviction, .remoteProfitAward, .corporateVeilPierced, .loanFinalDecree,
-     .dependentClaimFinalDecree, .adminFinalDisposition ].toFinset,
-   fun x => by cases x <;> simp only [List.mem_toFinset, List.mem_cons, eq_self_iff_true, true_or, or_true]⟩
+  ⟨atomAllFinset, mem_atomAllFinset⟩
 
 /- 裸构造子开箱：本件陈述与证明大量直接引用材料/状态原子。 -/
 open Atom
@@ -626,13 +635,22 @@ inductive LawSource where
   | maritimeLaw51
 deriving DecidableEq
 
+private def lawSourceAllList : List LawSource :=
+  [ .civilCode490_626, .civilCode681_687, .civilCode1165_1191, .civilCode1222,
+    .ecoCode147, .ecoCode1075_1081, .ecoCode1080, .laborContractLaw30, .companyLaw23,
+    .bankruptcyLaw2_13, .bankruptcyLaw19, .bankruptcyLaw20, .bankruptcyLaw109_110, .bankruptcyLaw113,
+    .copyrightLaw52_54, .civProcLaw153_1, .civProcLaw153_5, .civProcLaw210_217,
+    .adminPunishLaw63_64, .stateCompensationLaw36, .maritimeLaw43_57, .maritimeLaw51 ]
+
+private def lawSourceAllFinset : Finset LawSource := lawSourceAllList.toFinset
+
+private theorem mem_lawSourceAllFinset (x : LawSource) : x ∈ lawSourceAllFinset := by
+  unfold lawSourceAllFinset
+  rw [List.mem_toFinset]
+  cases x <;> simp only [lawSourceAllList, List.mem_cons, eq_self_iff_true, true_or, or_true]
+
 instance : Fintype LawSource :=
-  ⟨[ .civilCode490_626, .civilCode681_687, .civilCode1165_1191, .civilCode1222,
-     .ecoCode147, .ecoCode1075_1081, .ecoCode1080, .laborContractLaw30, .companyLaw23,
-     .bankruptcyLaw2_13, .bankruptcyLaw19, .bankruptcyLaw20, .bankruptcyLaw109_110, .bankruptcyLaw113,
-     .copyrightLaw52_54, .civProcLaw153_1, .civProcLaw153_5, .civProcLaw210_217,
-     .adminPunishLaw63_64, .stateCompensationLaw36, .maritimeLaw43_57, .maritimeLaw51 ].toFinset,
-   fun x => by cases x <;> simp only [List.mem_toFinset, List.mem_cons, eq_self_iff_true, true_or, or_true]⟩
+  ⟨lawSourceAllFinset, mem_lawSourceAllFinset⟩
 
 /-- 法源标签：法源 + 条款 + 版本 + 效力窗口（合成网络的固定版本登记）。 -/
 structure SourceTag where

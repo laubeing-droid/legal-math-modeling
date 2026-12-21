@@ -25,7 +25,10 @@ def orbit : ℕ → ProbabilityMeasure State
 
 lemma orbit_supported (n : ℕ) : orbit n ∈ supportedLaws := by
   induction n with
-  | zero => simp [orbit,supportedLaws,square]
+  | zero =>
+      change Measure.dirac ((0 : ℝ), (0 : ℝ)) square = 1
+      rw [Measure.dirac_apply' _ measurable_square]
+      simp [square, Prod.le_def]
   | succ n ih => exact P_supported (orbit n) ih
 
 theorem successive_distance (n : ℕ) :
@@ -39,7 +42,9 @@ theorem successive_distance (n : ℕ) :
         inferInstance inferInstance (orbit_supported (n+1)) (orbit_supported n)
       change distributionW1 (orbit (n+2):Measure State) (orbit (n+1):Measure State) ≤
         (3/4:ℝ≥0∞)*distributionW1 (orbit (n+1):Measure State) (orbit n:Measure State) at h
-      exact h.trans ((mul_le_mul_left' ih (3/4:ℝ≥0∞)).trans_eq (by rw [pow_succ]; ring))
+      have hmul : (3/4:ℝ≥0∞) * distributionW1 (orbit (n+1):Measure State) (orbit n:Measure State) ≤
+          (3/4:ℝ≥0∞) * ((5:ℝ≥0∞) * (3/4:ℝ≥0∞)^n) := by gcongr
+      exact h.trans (hmul.trans_eq (by rw [pow_succ]; ring))
 
 lemma test_gap (μ ν : ProbabilityMeasure State) (hμ : μ ∈ supportedLaws)
     (hν : ν ∈ supportedLaws) (f : State →ᵇ ℝ) (C : ℝ) (hC : 0 < C)
@@ -80,7 +85,8 @@ theorem invariant_exists : ∃ μ : ProbabilityMeasure State, μ ∈ supportedLa
       (lipschitz_dstar_bound f hL)).comp hφ.tendsto_atTop
     have ho := (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hsub) g
     have ht := hg.add ho
-    simpa only [Function.comp_def, orbit, sub_add_cancel, zero_add] using ht
+    have hgf : ∀ s, g s = f s := fun _ => rfl
+    simpa only [Function.comp_def, orbit, sub_add_cancel, zero_add, hgf] using ht
   have hP : Tendsto (fun n => P (orbit (φ n))) atTop (𝓝 (P μ)) :=
     (continuous_P.tendsto μ).comp hsub
   exact ⟨μ,hμ,tendsto_nhds_unique hP hshift⟩

@@ -360,8 +360,9 @@ private theorem mem_equiJoinRow_iff {Key F1 F2 : Type} [DecidableEq Key]
       rcases hd with ⟨k2, f2'⟩
       simp only [equiJoinRow]
       by_cases hEq : k0 = k2
-      · subst hEq
-        simp only [if_pos rfl, List.mem_cons, Prod.mk.injEq, ih]
+      · rw [if_pos hEq]
+        subst hEq
+        simp only [List.mem_cons, Prod.mk.injEq, ih]
         constructor
         · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, hIn⟩)
           · exact ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩
@@ -369,7 +370,8 @@ private theorem mem_equiJoinRow_iff {Key F1 F2 : Type} [DecidableEq Key]
         · rintro ⟨rfl, rfl, (⟨_, rfl⟩ | hIn)⟩
           · exact Or.inl ⟨rfl, rfl, rfl⟩
           · exact Or.inr ⟨rfl, rfl, hIn⟩
-      · simp only [if_neg hEq, ih, List.mem_cons, Prod.mk.injEq]
+      · rw [if_neg hEq]
+        simp only [ih, List.mem_cons, Prod.mk.injEq]
         constructor
         · rintro ⟨rfl, rfl, hIn⟩
           exact ⟨rfl, rfl, Or.inr hIn⟩
@@ -429,14 +431,16 @@ theorem lossless_quotient_iff_unique_factor {X Y Query Ans : Type}
       fun img => eval q (Classical.choose img.2)
     refine ⟨qBar, ?_, ?_⟩
     · intro x
-      exact hKer (Classical.choose ⟨x, rfl⟩) x (Classical.choose_spec ⟨x, rfl⟩) q hq
+      have hex : ∃ w : X, C w = C x := ⟨x, rfl⟩
+      exact hKer (Classical.choose hex) x (Classical.choose_spec hex) q hq
     · intro qBar' hEq'
       funext img
       rcases img with ⟨y, hx⟩
       rcases hx with ⟨x, rfl⟩
       have h1 := hEq' x
-      have h2 : qBar ⟨C x, ⟨x, rfl⟩⟩ = eval q x :=
-        hKer (Classical.choose ⟨x, rfl⟩) x (Classical.choose_spec ⟨x, rfl⟩) q hq
+      have hex : ∃ w : X, C w = C x := ⟨x, rfl⟩
+      have h2 : qBar ⟨C x, hex⟩ = eval q x :=
+        hKer (Classical.choose hex) x (Classical.choose_spec hex) q hq
       exact h1.trans h2.symm
   · intro hFact x y hC q hq
     rcases hFact q hq with ⟨qBar, hComp, _⟩
@@ -526,14 +530,19 @@ theorem bankruptcy_art93_sequential_additivity {n : Nat}
   by_cases hLe : lam1 ≤ lam2
   · refine ⟨lam2, ?_, ?_⟩
     · intro i
+      dsimp only
       have hMul := int_mul_nat_mono lam1 lam2 hLe (c i)
-      rw [ha2 i, ha1 i, add_posPart_eq_intMax]
+      rw [ha2 i]
+      dsimp only
+      rw [ha1 i, add_posPart_eq_intMax]
       exact posPart_add_sequential (p i) (lam1 * (c i : Int)) (lam2 * (c i : Int)) hMul
     · rw [sumFinInt_add, hSum1, hSum2]
   · have hZero2 : ∀ i, a2 i = 0 := by
       intro i
       have hMul := int_mul_nat_mono lam2 lam1 (by omega) (c i)
-      rw [ha2 i, ha1 i, add_posPart_eq_intMax]
+      rw [ha2 i]
+      dsimp only
+      rw [ha1 i, add_posPart_eq_intMax]
       simp only [posPart, intMax]
       by_cases hp : p i ≤ lam1 * (c i : Int)
       · by_cases hz : 0 ≤ lam2 * (c i : Int) - lam1 * (c i : Int)
@@ -546,6 +555,7 @@ theorem bankruptcy_art93_sequential_additivity {n : Nat}
       exact sumFinInt_zero a2 hZero2
     refine ⟨lam1, ?_, ?_⟩
     · intro i
+      dsimp only
       have hz := hZero2 i
       have h1i := ha1 i
       omega
@@ -560,7 +570,7 @@ def SingleRefRel {Doc EvR : Type} (ref : Doc → Option EvR)
     (x y : SingleRefDom ref) : Prop :=
   ref x.1 = ref y.1
 
-private def singleRefToImgVal {Doc EvR : Type} (ref : Doc → Option EvR)
+private noncomputable def singleRefToImgVal {Doc EvR : Type} (ref : Doc → Option EvR)
     (x : SingleRefDom ref) : {e : EvR // ∃ d, ref d = some e} :=
   ⟨Classical.choose x.2, ⟨x.1, Classical.choose_spec x.2⟩⟩
 
@@ -574,7 +584,7 @@ private theorem singleRefToImgVal_eq {Doc EvR : Type} (ref : Doc → Option EvR)
     hx.symm.trans (h.trans hy)
   injection hSome
 
-def singleRefQuotMap {Doc EvR : Type} (ref : Doc → Option EvR) :
+noncomputable def singleRefQuotMap {Doc EvR : Type} (ref : Doc → Option EvR) :
     Quot (SingleRefRel ref) → {e : EvR // ∃ d, ref d = some e} :=
   Quot.lift (singleRefToImgVal ref) (singleRefToImgVal_eq ref)
 
@@ -584,11 +594,15 @@ theorem singleRef_quotient_bijection {Doc EvR : Type} (ref : Doc → Option EvR)
     (∀ y, ∃ q, singleRefQuotMap ref q = y) := by
   constructor
   · intro q1 q2
-    refine Quot.ind (fun x => Quot.ind (fun y hEq => ?_) q2) q1
-    apply Quot.sound
-    show ref x.1 = ref y.1
-    have hVal : Classical.choose x.2 = Classical.choose y.2 := congrArg Subtype.val hEq
-    rw [Classical.choose_spec x.2, Classical.choose_spec y.2, hVal]
+    induction q1 using Quot.ind with
+    | _ x =>
+      induction q2 using Quot.ind with
+      | _ y =>
+        intro hEq
+        apply Quot.sound
+        show ref x.1 = ref y.1
+        have hVal : Classical.choose x.2 = Classical.choose y.2 := congrArg Subtype.val hEq
+        rw [Classical.choose_spec x.2, Classical.choose_spec y.2, hVal]
   · rintro ⟨e, ⟨d, hd⟩⟩
     let x : SingleRefDom ref := ⟨d, ⟨e, hd⟩⟩
     refine ⟨Quot.mk (SingleRefRel ref) x, ?_⟩
@@ -684,26 +698,39 @@ theorem partialEquiv_optionEquiv_roundtrip {α : Type}
       have hx := (P.dom_of_rel x y hxy).1
       exact ⟨fun hnx => hnx hx, Or.inr hxy⟩
   · intro a b
-    cases a <;> cases b <;> simp only [perToOptionEquiv, optionEquivToPer]
-    · exact ⟨fun _ => E.refl none, fun _ => trivial⟩
-    · constructor
-      · intro hnn; apply Classical.byContradiction; intro hne
-        exact hnn (fun hy => hne (E.symm _ _ hy))
-      · intro hny hyn; exact hyn (E.symm _ _ hny)
-    · constructor
-      · intro hnn; apply Classical.byContradiction; exact hnn
-      · intro hxn hnx; exact hnx hxn
-    · constructor
-      · rintro (⟨hx, hy⟩ | ⟨_, hxy⟩)
-        · have hx' : E.rel (some _) none := Classical.byContradiction hx
-          have hy' : E.rel (some _) none := Classical.byContradiction hy
-          exact E.trans _ none _ hx' (E.symm _ _ hy')
-        · exact hxy
-      · intro hxy
-        by_cases hx : E.rel (some _) none
-        · have hy : E.rel (some _) none := E.trans _ (some _) none (E.symm _ _ hxy) hx
-          exact Or.inl ⟨fun h => h hx, fun h => h hy⟩
-        · exact Or.inr ⟨hx, hxy⟩
+    cases a with
+    | none =>
+      cases b with
+      | none =>
+        simp only [perToOptionEquiv, optionEquivToPer]
+        exact ⟨fun _ => E.refl none, fun _ => trivial⟩
+      | some y =>
+        simp only [perToOptionEquiv, optionEquivToPer]
+        constructor
+        · intro hnn; apply Classical.byContradiction; intro hne
+          exact hnn (fun hy => hne (E.symm _ _ hy))
+        · intro hny hyn; exact hyn (E.symm _ _ hny)
+    | some x =>
+      cases b with
+      | none =>
+        simp only [perToOptionEquiv, optionEquivToPer]
+        constructor
+        · intro hnn; apply Classical.byContradiction; exact hnn
+        · intro hxn hnx; exact hnx hxn
+      | some y =>
+        simp only [perToOptionEquiv, optionEquivToPer]
+        constructor
+        · rintro (⟨hx, hy⟩ | ⟨_, hxy⟩)
+          · have hx' : E.rel (some x) none := Classical.byContradiction hx
+            have hy' : E.rel (some y) none := Classical.byContradiction hy
+            exact E.trans (some x) none (some y) hx' (E.symm (some y) none hy')
+          · exact hxy
+        · intro hxy
+          by_cases hx : E.rel (some x) none
+          · have hy : E.rel (some y) none :=
+              E.trans (some y) (some x) none (E.symm (some x) (some y) hxy) hx
+            exact Or.inl ⟨fun h => h hx, fun h => h hy⟩
+          · exact Or.inr ⟨hx, hxy⟩
 
 /-! ## 10. Results #10 & #11: Witnessed Transitions & Procedural Admission Invariance -/
 
@@ -833,17 +860,17 @@ private theorem sumBy_filter_add_compl {α : Type} [DecidableEq α]
   | x :: xs => by
       cases hx : decide (x ∈ F) with
       | true =>
-          simp only [List.filter_cons, hx, Bool.not_true, sumBy]
+          simp only [List.filter_cons, hx, Bool.not_true, ite_true, ite_false, Bool.false_eq_true, sumBy]
           have ih := sumBy_filter_add_compl A F xs
           omega
       | false =>
-          simp only [List.filter_cons, hx, Bool.not_false, sumBy]
+          simp only [List.filter_cons, hx, Bool.not_false, ite_true, ite_false, Bool.false_eq_true, sumBy]
           have ih := sumBy_filter_add_compl A F xs
           omega
 
 private theorem sumBy_eq_zero_iff {α : Type} (A : α → Nat) :
     ∀ (L : List α), sumBy A L = 0 ↔ ∀ e ∈ L, A e = 0
-  | [] => ⟨fun _ _ h => by cases h, fun _ => rfl⟩
+  | [] => ⟨fun _ _ h => (by cases h), fun _ => rfl⟩
   | x :: xs => by
       simp only [sumBy, List.mem_cons]
       constructor
@@ -936,7 +963,7 @@ theorem common_witness_implies_indep_agg {Ev : Type} (A V S : Ev → Prop)
 
 private def countIndepFalsePositives64 : Nat :=
   let bs : List Bool := [false, true]
-  let pairs := bs.foldl (fun acc a1 =>
+  bs.foldl (fun acc a1 =>
     bs.foldl (fun acc v1 =>
       bs.foldl (fun acc s1 =>
         bs.foldl (fun acc a2 =>
@@ -944,8 +971,7 @@ private def countIndepFalsePositives64 : Nat :=
             bs.foldl (fun acc s2 =>
               let common := (a1 && v1 && s1) || (a2 && v2 && s2)
               let indep := (a1 || a2) && (v1 || v2) && (s1 || s2)
-              if indep && !common then acc + 1 else acc) acc bs) acc bs) acc bs) acc bs) acc bs) 0
-  pairs
+              if indep && !common then acc + 1 else acc) acc) acc) acc) acc) acc) 0
 
 theorem common_witness_64_combos_12_indep_false_positives :
     countIndepFalsePositives64 = 12 := by

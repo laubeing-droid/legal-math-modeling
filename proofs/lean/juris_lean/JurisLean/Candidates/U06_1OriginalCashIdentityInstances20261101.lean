@@ -281,7 +281,7 @@ theorem q_ledger_cash_accounts_conserve (events : List CashEvent) :
     unfold qCashFlow
     rw [Finset.sum_sub_distrib, credit, debit]
     ring
-  simpa [Ledger.cashVector, Finset.univ_eq_attach] using
+  simpa [Ledger.cashVector, -Finset.univ_eq_attach] using
     (Ledger.u09_2_cash_by_account
       (events.map fun e => fun account : Account => qCashFlow e account.val) balanced)
 

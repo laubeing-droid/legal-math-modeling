@@ -185,29 +185,52 @@ def M0_eventsAt (t : Nat) : List EvID :=
   (if 9 ≤ t then [ev7_excl70] else []) ++
   (if 10 ≤ t then [ev8_judgment, ev9_termExec] else [])
 
+def M0_validityAtMortgage (ax : Axis10) (t : Nat) : Val5 :=
+  match ax with
+  | .actFormed => if 3 ≤ t then .on else .off
+  | .actContractEffective => if 3 ≤ t then .on else .off
+  | .actPropertyOrOpposable => if 6 ≤ t then .on else .off
+  | .normQualification => .unrecorded
+  | .normTimeEffective => .unrecorded
+  | .normCaseApplicable => .unrecorded
+  | .normUnexcluded => .unrecorded
+  | .decisionFormed => .unrecorded
+  | .decisionFinal => .unrecorded
+  | .decisionExecutable => .unrecorded
+  | .obligationRealized => .unrecorded
+
+def M0_validityAtLoan (ax : Axis10) (t : Nat) : Val5 :=
+  match ax with
+  | .decisionFormed => if 10 ≤ t then .on else .off
+  | .decisionFinal => if 10 ≤ t then .on else .off
+  | .decisionExecutable => if 10 ≤ t then .on else .off
+  | .obligationRealized => .off
+  | .normQualification => .unrecorded
+  | .normTimeEffective => .unrecorded
+  | .normCaseApplicable => .unrecorded
+  | .normUnexcluded => .unrecorded
+  | .actFormed => .unrecorded
+  | .actContractEffective => .unrecorded
+  | .actPropertyOrOpposable => .unrecorded
+
+def M0_validityAtUnsuedLoan (ax : Axis10) (t : Nat) : Val5 :=
+  match ax with
+  | .actFormed => if 1 ≤ t then .on else .off
+  | .actContractEffective => if 1 ≤ t then .on else .off
+  | .decisionFormed => .off
+  | .decisionFinal => .off
+  | .decisionExecutable => .off
+  | .obligationRealized => .off
+  | .normQualification => .unrecorded
+  | .normTimeEffective => .unrecorded
+  | .normCaseApplicable => .unrecorded
+  | .normUnexcluded => .unrecorded
+  | .actPropertyOrOpposable => .unrecorded
+
 def M0_validityAt (m : Mat) (ax : Axis10) (t : Nat) : Val5 :=
-  if m = matMortgage then
-    match ax with
-    | .actFormed => if 3 ≤ t then .on else .off
-    | .actContractEffective => if 3 ≤ t then .on else .off
-    | .actPropertyOrOpposable => if 6 ≤ t then .on else .off
-    | _ => .unrecorded
-  else if m = matLoan then
-    match ax with
-    | .decisionFormed => if 10 ≤ t then .on else .off
-    | .decisionFinal => if 10 ≤ t then .on else .off
-    | .decisionExecutable => if 10 ≤ t then .on else .off
-    | .obligationRealized => .off
-    | _ => .unrecorded
-  else if m = matUnsuedLoan then
-    match ax with
-    | .actFormed => if 1 ≤ t then .on else .off
-    | .actContractEffective => if 1 ≤ t then .on else .off
-    | .decisionFormed => .off
-    | .decisionFinal => .off
-    | .decisionExecutable => .off
-    | .obligationRealized => .off
-    | _ => .unrecorded
+  if m = matMortgage then M0_validityAtMortgage ax t
+  else if m = matLoan then M0_validityAtLoan ax t
+  else if m = matUnsuedLoan then M0_validityAtUnsuedLoan ax t
   else .unrecorded
 
 def M0_authorityAt (e : Ent) (r : Role) (m : Mat) (t : Nat) : Bool :=
@@ -242,39 +265,45 @@ private theorem mem_ite_list_mono {α : Type} {c1 c2 : Prop} [Decidable c1] [Dec
   · simp [hc, himp hc] at h ⊢; exact h
   · simp [hc] at h
 
+private theorem mem_append_mono {α : Type} {a1 b1 a2 b2 : List α} {e : α}
+    (ha : e ∈ a1 → e ∈ a2) (hb : e ∈ b1 → e ∈ b2) (h : e ∈ a1 ++ b1) : e ∈ a2 ++ b2 := by
+  rcases List.mem_append.mp h with h1 | h2
+  · exact List.mem_append.mpr (Or.inl (ha h1))
+  · exact List.mem_append.mpr (Or.inr (hb h2))
+
 theorem M0_satisfies_A1 : SatisfiesA1 M0 := by
   intro t1 t2 h12 _ e he
-  simp only [M0, M0_eventsAt, List.mem_append] at he ⊢
-  rcases he with h | h | h | h | h | h | h | h
-  · exact Or.inl (mem_ite_list_mono (by omega) h)
-  · exact Or.inr (Or.inl (mem_ite_list_mono (by omega) h))
-  · exact Or.inr (Or.inr (Or.inl (mem_ite_list_mono (by omega) h)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl (mem_ite_list_mono (by omega) h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (mem_ite_list_mono (by omega) h)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (mem_ite_list_mono (by omega) h))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (mem_ite_list_mono (by omega) h)))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (mem_ite_list_mono (by omega) h)))))))
+  dsimp only [M0, M0_eventsAt] at he ⊢
+  exact
+    (mem_append_mono (mem_append_mono (mem_append_mono (mem_append_mono
+      (mem_append_mono (mem_append_mono (mem_append_mono
+        (mem_ite_list_mono (by omega))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega)))
+        (mem_ite_list_mono (by omega))) he
 
 theorem M0_satisfies_A2 : SatisfiesA2 M0 := by
   constructor
   · intro m t _ h
-    simp only [M0, M0_validityAt] at h ⊢
     by_cases hm3 : m = matMortgage
-    · subst hm3; simp at h
+    · subst hm3; simp [M0, M0_validityAt, M0_validityAtMortgage] at h
     · by_cases hm1 : m = matLoan
-      · subst hm1; simp
+      · subst hm1; rfl
       · by_cases hm5 : m = matUnsuedLoan
-        · subst hm5; simp [hm3, hm1] at h
-        · simp [hm3, hm1, hm5] at h
+        · subst hm5; simp [M0, M0_validityAt, M0_validityAtUnsuedLoan, hm3, hm1] at h
+        · simp [M0, M0_validityAt, hm3, hm1, hm5] at h
   · intro m t _ h
-    simp only [M0, M0_validityAt] at h
     by_cases hm3 : m = matMortgage
-    · subst hm3; simp at h
+    · subst hm3; simp [M0, M0_validityAt, M0_validityAtMortgage] at h
     · by_cases hm1 : m = matLoan
-      · subst hm1; simp [hm3] at h
+      · subst hm1; simp [M0, M0_validityAt, M0_validityAtLoan, hm3] at h
       · by_cases hm5 : m = matUnsuedLoan
-        · subst hm5; simp [hm3, hm1] at h
-        · simp [hm3, hm1, hm5] at h
+        · subst hm5; simp [M0, M0_validityAt, M0_validityAtUnsuedLoan, hm3, hm1] at h
+        · simp [M0, M0_validityAt, hm3, hm1, hm5] at h
 
 theorem M0_satisfies_A3 : SatisfiesA3 M0 := by
   refine ⟨⟨matMortgage, 4, ?_, ?_, ?_⟩, ⟨matLoan, 10, ?_, ?_, ?_⟩⟩ <;> decide
@@ -301,7 +330,7 @@ theorem M0_satisfies_all : SatisfiesAllAxioms M0 :=
 
 theorem M0_nonempty_witnesses :
     M0.entities.length = 5 ∧ ev6_doc70 ∈ M0.eventsAt 10 := by
-  decide
+  simp [M0, M0_eventsAt]
 
 /-! ## 4. Eight Crosstalk-Free Single-Point Independence Countermodels `M1^-` .. `M8^-` -/
 
@@ -319,9 +348,12 @@ theorem A1_independent :
   refine ⟨?_, M0_satisfies_A2, M0_satisfies_A3, M0_satisfies_A4,
               M0_satisfies_A5, M0_satisfies_A6, M0_satisfies_A7, M0_satisfies_A8⟩
   intro hA1
-  have hmem8 : ev6_doc70 ∈ M1_minus.eventsAt 8 := by decide
+  have hmem8 : ev6_doc70 ∈ M1_minus.eventsAt 8 := by
+    simp [M1_minus, M0_eventsAt]
   have hmem10 : ev6_doc70 ∈ M1_minus.eventsAt 10 := hA1 8 10 (by omega) (by omega) ev6_doc70 hmem8
-  have hnot10 : ev6_doc70 ∉ M1_minus.eventsAt 10 := by decide
+  have hnot10 : ev6_doc70 ∉ M1_minus.eventsAt 10 := by
+    simp [M1_minus, M0_eventsAt, ev1_loan, ev2_guar, ev3_mortContract, ev4_mortReg,
+          ev5_revokeRep, ev6_doc70, ev7_excl70, ev8_judgment, ev9_termExec]
   exact hnot10 hmem10
 
 /-- `M2^-`: Auto-promotes `matUnsuedLoan` Axis 7 (`decisionFormed`) to `.on` without any
@@ -346,17 +378,26 @@ theorem A2_independent :
     cases hDec
   · refine ⟨⟨matMortgage, 4, ?_, ?_, ?_⟩, ⟨matLoan, 10, ?_, ?_, ?_⟩⟩ <;> decide
 
+def M3_validityAtMortgage (ax : Axis10) (t : Nat) : Val5 :=
+  match ax with
+  | .actFormed => if 6 ≤ t then .on else .off
+  | .actContractEffective => if 6 ≤ t then .on else .off
+  | .actPropertyOrOpposable => if 6 ≤ t then .on else .off
+  | .normQualification => .unrecorded
+  | .normTimeEffective => .unrecorded
+  | .normCaseApplicable => .unrecorded
+  | .normUnexcluded => .unrecorded
+  | .decisionFormed => .unrecorded
+  | .decisionFinal => .unrecorded
+  | .decisionExecutable => .unrecorded
+  | .obligationRealized => .unrecorded
+
 /-- `M3^-`: Collapses Axes 5/6a to match Axis 6b strictly INSIDE the normative-act track
     (zero cross-track promotion, so A2 holds strictly; breaks A3 only). -/
 def M3_minus : JurisModel :=
   { M0 with
     validityAt := fun m ax t =>
-      if m = matMortgage then
-        match ax with
-        | .actFormed => if 6 ≤ t then .on else .off
-        | .actContractEffective => if 6 ≤ t then .on else .off
-        | .actPropertyOrOpposable => if 6 ≤ t then .on else .off
-        | _ => .unrecorded
+      if m = matMortgage then M3_validityAtMortgage ax t
       else M0_validityAt m ax t }
 
 theorem A3_independent :
@@ -367,36 +408,33 @@ theorem A3_independent :
           M0_satisfies_A5, M0_satisfies_A6, M0_satisfies_A7, M0_satisfies_A8⟩
   · constructor
     · intro m t _ h
-      simp only [M3_minus, M0, M0_validityAt] at h ⊢
       by_cases hm3 : m = matMortgage
-      · subst hm3; simp at h
+      · subst hm3; simp [M3_minus, M3_validityAtMortgage] at h
       · by_cases hm1 : m = matLoan
-        · subst hm1; simp
+        · subst hm1; rfl
         · by_cases hm5 : m = matUnsuedLoan
-          · subst hm5; simp [hm3, hm1] at h
-          · simp [hm3, hm1, hm5] at h
+          · subst hm5; simp [M3_minus, M0_validityAt, M0_validityAtUnsuedLoan, hm3, hm1] at h
+          · simp [M3_minus, M0_validityAt, hm3, hm1, hm5] at h
     · intro m t _ h
-      simp only [M3_minus, M0, M0_validityAt] at h
       by_cases hm3 : m = matMortgage
-      · subst hm3; simp at h
+      · subst hm3; simp [M3_minus, M3_validityAtMortgage] at h
       · by_cases hm1 : m = matLoan
-        · subst hm1; simp [hm3] at h
+        · subst hm1; simp [M3_minus, M0_validityAt, M0_validityAtLoan, hm3] at h
         · by_cases hm5 : m = matUnsuedLoan
-          · subst hm5; simp [hm3, hm1] at h
-          · simp [hm3, hm1, hm5] at h
+          · subst hm5; simp [M3_minus, M0_validityAt, M0_validityAtUnsuedLoan, hm3, hm1] at h
+          · simp [M3_minus, M0_validityAt, hm3, hm1, hm5] at h
   · intro hA3
     rcases hA3.1 with ⟨m, t, h5, h6a, h6b⟩
-    simp only [M3_minus, M0_validityAt] at h5 h6a h6b
     by_cases hm3 : m = matMortgage
     · subst hm3
-      simp only [ite_true] at h5 h6b
+      simp only [M3_minus, M3_validityAtMortgage, ite_true] at h5 h6b
       rw [h5] at h6b
       cases h6b
     · by_cases hm1 : m = matLoan
-      · subst hm1; simp [hm3] at h5
+      · subst hm1; simp [M3_minus, M0_validityAt, M0_validityAtLoan, hm3] at h5
       · by_cases hm5 : m = matUnsuedLoan
-        · subst hm5; simp [hm3, hm1] at h6b
-        · simp [hm3, hm1, hm5] at h5
+        · subst hm5; simp [M3_minus, M0_validityAt, M0_validityAtUnsuedLoan, hm3, hm1] at h6b
+        · simp [M3_minus, M0_validityAt, hm3, hm1, hm5] at h5
 
 /-- `M4^-`: Revoking PersonZ's legal-rep role wipes ALL of PersonZ's roles across the board
     (breaks A4 only). -/
@@ -442,10 +480,8 @@ theorem A6_independent :
   refine ⟨M0_satisfies_A1, M0_satisfies_A2, M0_satisfies_A3, M0_satisfies_A4,
           M0_satisfies_A5, ?_, M0_satisfies_A7, M0_satisfies_A8⟩
   intro hA6
-  rcases hA6 with ⟨hEq, h50, _⟩
-  simp [M6_minus] at hEq
-  rw [h50] at hEq
-  cases hEq
+  rcases hA6 with ⟨hEq, _, _⟩
+  simp [M6_minus, M0] at hEq
 
 /-- `M7^-`: Averages/splices competing interpretations `100` and `0` into synthetic `50`
     while keeping A8's non-uniqueness clause separate (breaks A7 only). -/

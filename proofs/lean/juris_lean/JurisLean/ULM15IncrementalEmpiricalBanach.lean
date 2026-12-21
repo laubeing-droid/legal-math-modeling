@@ -92,7 +92,7 @@ theorem childFullRecompute_fixed
     HornSystem.TH (extendHorn sys delta)
       (childFullRecompute sys delta) =
       childFullRecompute sys delta := by
-  simpa [childFullRecompute] using
+  simpa [childFullRecompute, extendHorn] using
     HornSystem.horn_result_fixed_point (extendHorn sys delta)
 
 end HornAddOnly

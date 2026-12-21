@@ -179,15 +179,15 @@ theorem vecParity_flipAt :
         cases cv with
         | zero =>
             simp only [vecParity, flipAt]
-            have hSub : (fun i : Fin n => if i.succ = ⟨0, Nat.zero_lt_succ n⟩ then !(x i.succ) else x i.succ) =
+            have hSub : (fun i : Fin n => if i.succ = ⟨0, hcv⟩ then !(x i.succ) else x i.succ) =
                         (fun i : Fin n => x i.succ) := by
               funext i
-              have hne : i.succ ≠ ⟨0, Nat.zero_lt_succ n⟩ := by
+              have hne : i.succ ≠ ⟨0, hcv⟩ := by
                 intro heq
                 have hval := congrArg Fin.val heq
                 simp at hval
-              simp [hne]
-            rw [if_pos rfl, hSub, xor_not_left]
+              rw [if_neg hne]
+            simp only [ite_true, hSub, xor_not_left]
         | succ k =>
             simp only [vecParity, flipAt]
             have h0ne : (⟨0, Nat.zero_lt_succ n⟩ : Fin (n + 1)) ≠ ⟨k + 1, hcv⟩ := by

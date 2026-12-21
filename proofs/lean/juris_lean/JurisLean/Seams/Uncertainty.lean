@@ -160,7 +160,8 @@ theorem finite_positive_support_truth_bridge
     have h1 : evMass p (truthEvent w) = ∑ b : α, p b := by
       unfold evMass
       refine Finset.sum_congr rfl (fun b _ => ?_)
-      exact if_pos (show truthEvent w b = true from hA b)
+      have hAb : truthEvent w b = true := hA b
+      exact if_pos hAb
     rw [h1, htotal]
 
 /-- §法律语义：桥的另一半——"非零概率"对应"支撑上真的存在这样一个状态"。
@@ -192,8 +193,9 @@ theorem finite_positive_support_truth_mass_iff
         exact le_of_lt (hpos b)
       · rw [if_neg hb]
     have hle := Finset.single_le_sum (fun b _ => hnonneg b) (Finset.mem_univ a)
-    have h1 : (if truthEvent w a then p a else 0) = p a :=
-      if_pos (show truthEvent w a = true from ha)
+    have h1 : (if truthEvent w a then p a else 0) = p a := by
+      have hha : truthEvent w a = true := ha
+      exact if_pos hha
     rw [h1] at hle
     show 0 < ∑ b, (if truthEvent w b then p b else 0)
     exact lt_of_lt_of_le (hpos a) hle

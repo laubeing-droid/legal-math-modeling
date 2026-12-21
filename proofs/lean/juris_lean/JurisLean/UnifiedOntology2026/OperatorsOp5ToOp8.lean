@@ -135,6 +135,7 @@ def evalPeriodExpiry (kind : PeriodKind) (expired : Bool)
       | .criminalProsecutionLimit => .proceduralBarExOfficio
       | .appealOrReviewLimit => .proceduralBarExOfficio
       | .performanceTerm => .notExpired
+      | .guaranteePeriod => .notExpired
 
 /-- Theorem (V7 #3, 2026-12-21 erratum): Civil statute of limitation checks plea stage and
     post-expiry performance waiver (Civil Code Art. 192–193), and never collapses into
@@ -279,6 +280,7 @@ theorem serialApply_eq_combined_of_noCollision {α : Type} [DecidableEq α]
         exact hNoCol ⟨w, ⟨ka, List.mem_cons_of_mem k hka, hwa⟩,
                          ⟨kr, List.mem_cons_of_mem k hkr, hwr⟩⟩
       simp only [serialApply, List.foldl_cons]
+      change serialApply (reviseState v k) rest z = true ↔ Combined (fun x => v x = true) (k :: rest) z
       rw [ih (reviseState v k) hNoColRest]
       constructor
       · intro h

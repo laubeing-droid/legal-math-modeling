@@ -126,7 +126,8 @@ noncomputable def pmfCond (μ : PMF α) (E : α → Prop)
 @[simp] theorem pmfCond_apply (μ : PMF α) (E : α → Prop)
     (h : pmfMass (μ := μ) E ≠ 0) (a : α) :
     pmfCond (μ := μ) E h a = pmfMask (μ := μ) E a / pmfMass (μ := μ) E := by
-  simp [pmfCond, pmfMass, PMF.normalize_apply, div_eq_mul_inv]
+  simp only [pmfCond, pmfMass, div_eq_mul_inv]
+  rfl
 
 theorem pmfCond_ne_zero_implies
     (μ : PMF α) (E : α → Prop)

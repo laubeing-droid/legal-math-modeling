@@ -139,15 +139,16 @@ def RobustFunded : Nat → List (List Nat) → Prop
 private theorem le_listMax_of_mem : ∀ (F : List Nat) (f : Nat), f ∈ F → f ≤ listMax F
   | [], _, h => by cases h
   | x :: xs, f, h => by
-      simp only [listMax, natMax]
+      change f ≤ natMax x (listMax xs)
+      unfold natMax
       rcases List.mem_cons.mp h with rfl | hTail
-      · by_cases hle : x ≤ listMax xs
-        · simp [hle]
-        · simp [hle]
+      · by_cases hle : f ≤ listMax xs
+        · rw [if_pos hle]; exact hle
+        · rw [if_neg hle]; exact Nat.le_refl f
       · have ih := le_listMax_of_mem xs f hTail
         by_cases hle : x ≤ listMax xs
-        · simp [hle]; exact ih
-        · simp [hle]; omega
+        · rw [if_pos hle]; exact ih
+        · rw [if_neg hle]; omega
 
 private theorem listMax_mem_of_ne_nil : ∀ (F : List Nat), F ≠ [] → listMax F ∈ F
   | [], h => False.elim (h rfl)
@@ -160,11 +161,12 @@ private theorem listMax_mem_of_ne_nil : ∀ (F : List Nat), F ≠ [] → listMax
       · simp [hx]
   | x :: y :: rest, _ => by
       have ih := listMax_mem_of_ne_nil (y :: rest) (by simp)
-      simp only [listMax, natMax]
+      change natMax x (listMax (y :: rest)) ∈ x :: y :: rest
+      unfold natMax
       by_cases hle : x ≤ listMax (y :: rest)
-      · simp only [if_pos hle]
+      · rw [if_pos hle]
         exact List.mem_cons_of_mem x ih
-      · simp only [if_neg hle]
+      · rw [if_neg hle]
         exact List.mem_cons_self
 
 /-- Result #16 (`TerminalBudget.debited`): For independent fixed non-empty finite fee sets,

@@ -40,6 +40,7 @@ theorem conditional_correct_score_is_calibrated
 
 /-- L91: discharge the original binary/bounded L2 premises, then reuse the
 conditional decomposition and minimum; integral_condExp gives the population objective. -/
+set_option maxHeartbeats 1600000 in
 theorem bounded_binary_brier_contract
     {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ]

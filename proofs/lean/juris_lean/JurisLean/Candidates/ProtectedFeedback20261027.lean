@@ -262,8 +262,9 @@ theorem bounds_gate_checks_every_actual_domain {m : Nat}
     (List.mem_map.mpr ⟨block, member, rfl⟩)
   have valid := checked block member
   simp only [blockValid, Bool.and_eq_true] at valid
-  exact ⟨of_decide_eq_true (by simpa [domainStatistics, DomainStatistics.acceptable] using metric),
-    valid.2⟩
+  have hacc : (domainStatistics parent candidate loss block).acceptable = true := metric
+  unfold domainStatistics DomainStatistics.acceptable at hacc
+  exact ⟨of_decide_eq_true hacc, valid.2⟩
 
 -- This is a consequence of the actual executable gate on a common confidence
 -- event. The two population bounds are not supplied as acceptance decisions.

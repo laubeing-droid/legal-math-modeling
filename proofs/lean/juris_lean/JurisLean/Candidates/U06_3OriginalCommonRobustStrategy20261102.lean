@@ -428,7 +428,7 @@ theorem demo_trajectory_law_is_pure (a : DemoAction) :
   rw [demo_trace_eq_terminal x]
   simp [U06_1FiniteBellman20261030.trajectoryLaw,
     U06_1FiniteBellman20261030.trajectoryWeight, demoControl, demoPolicy,
-    U06_1FiniteBellman20261030.terminalTrace]
+    U06_1FiniteBellman20261030.terminalTrace, PMF.ofFintype_apply, PMF.pure_apply]
 
 def fixedBranchLaw (j : DemoBranch) : PMF DemoWorld :=
   demoTrajectoryLaw.map (fun tr => (j, tr))

@@ -374,7 +374,7 @@
       },
       {
         "carrier": "External/runDist_eq_of_stepIndependence",
-        "line": 746,
+        "line": 730,
         "path": "External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean"
       }
     ],
@@ -830,7 +830,7 @@
     "{α : Type*} [Fintype α] (d : PMF α) (w : α → ENNReal) (hw : ∀ a, w a ≤ 1) : ∑ a, d a * w a ≠ ⊤": [
       {
         "carrier": "External/sum_mul_pmf_ne_top",
-        "line": 107,
+        "line": 93,
         "path": "External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean"
       },
       {
@@ -866,7 +866,7 @@
     "{α : Type} {P : α → Type} {a b : α} (h : a = b) (x : P a) : HEq x (h ▸ x : P b)": [
       {
         "carrier": "External/fwd_subst_heq",
-        "line": 183,
+        "line": 167,
         "path": "External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean"
       },
       {
@@ -890,7 +890,7 @@
     "{α β₁ β₂ : Type} (hβ : β₁ = β₂) (p : PMF α) (f₁ : α → PMF β₁) (f₂ : α → PMF β₂) (hf : ∀ a, HEq (f₁ a) (f₂ a)) : HEq (p.bind f₁) (p.bind f₂)": [
       {
         "carrier": "External/pmf_bind_heq",
-        "line": 197,
+        "line": 181,
         "path": "External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean"
       },
       {
@@ -902,7 +902,7 @@
     "{α β₁ β₂ : Type} (hβ : β₁ = β₂) (p₁ p₂ : PMF α) (hp : p₁ = p₂) (f₁ : α → PMF β₁) (f₂ : α → PMF β₂) (hf : ∀ a, HEq (f₁ a) (f₂ a)) : HEq (p₁.bind f₁) (p₂.bind f₂)": [
       {
         "carrier": "External/pmf_bind_heq'",
-        "line": 204,
+        "line": 188,
         "path": "External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean"
       },
       {

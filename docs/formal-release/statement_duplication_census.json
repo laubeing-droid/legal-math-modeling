@@ -39,7 +39,7 @@
     ]
   },
   "cross_family_statement_types": 3,
-  "distinct_statement_types": 7973,
+  "distinct_statement_types": 7976,
   "duplicated_statement_types": 71,
   "duplicates": {
     "(S : Finset Arg) (hS : F aaf S = S) : grounded aaf ⊆ S": [
@@ -410,12 +410,12 @@
     ": adminFinalDisposition ∉ closureAt familyHorn": [
       {
         "carrier": "root/other/adminFinalDisposition_not_closure",
-        "line": 1414,
+        "line": 1432,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       },
       {
         "carrier": "root/other/witness_admin_branch_open",
-        "line": 1742,
+        "line": 1760,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       }
     ],
@@ -506,12 +506,12 @@
     ": let noPlea : PleaContext": [
       {
         "carrier": "root/other/guarantee_period_separated_from_preclusive",
-        "line": 158,
+        "line": 159,
         "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
       },
       {
         "carrier": "root/other/period_kind_separates_limitation_from_preclusive",
-        "line": 142,
+        "line": 143,
         "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
       }
     ],
@@ -904,8 +904,8 @@
   "generated_by": "python scripts/ci/build_statement_duplication_census.py",
   "headers_missed_by_scanner": 161,
   "inventory_package_theorems": 7873,
-  "private_protected_headers_read": 333,
+  "private_protected_headers_read": 336,
   "scan_scope": "proofs/lean/juris_lean/JurisLean/**/*.lean (tracked tree), comments stripped",
   "schema_version": "statement-duplication-census-v1",
-  "statements_read": 8045
+  "statements_read": 8048
 }

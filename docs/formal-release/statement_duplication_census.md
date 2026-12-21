@@ -5,8 +5,8 @@
 Counts theorem/lemma headers whose normalised statement types are byte-identical across two declarations in the JurisLean package. A match is literal duplication only; the tool cannot see a restatement that unfolds a definition, so a zero is evidence about verbatim overlap, not about substantive overlap.
 
 - files scanned: 671
-- theorem/lemma headers read: 8045
-- distinct statement types: 7973
+- theorem/lemma headers read: 8048
+- distinct statement types: 7976
 - statement types declared more than once: 71
 - of those spanning module families: 3
 
@@ -48,7 +48,7 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `(ν : PMF (PureProfile O)) (b : BehavioralProfile O) (hStep : ∀ n, ν.bind (fun π => (O.runDistPure n π).bind (fun ss => pushforward (O.stepDist b ss) (fun t => s` — `External/GameTheory/Theorems/Kuhn/BehavioralToMixedCore.lean:599` (External/runDist_eq_of_stepIndependence), `External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean:746` (External/runDist_eq_of_stepIndependence)
 - `: (Finset.univ : Finset (Bool × Bool)) = {(false, false), (false, true), (true, false), (true, true)}` — `Candidates/ExchangeableRank20261031.lean:850` (root/other/boundary_pair_univ), `Candidates/U06_5FiniteObservationInstance20261031.lean:34` (root/other/pair_univ), `Candidates/U06_5OriginalModels20261031.lean:29` (root/other/pair_univ)
 - `: (Finset.univ : Finset Bool) = {false, true}` — `Candidates/U06_5OriginalModels20261031.lean:26` (root/other/bool_univ), `Candidates/ExchangeableRank20261031.lean:847` (root/other/boundary_bool_univ)
-- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1414` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1742` (root/other/witness_admin_branch_open)
+- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1432` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1760` (root/other/witness_admin_branch_open)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with caseId := "OTHER-CASE" } }) (writeCalcul` — `BusinessRoot/SevenAxisCases.lean:26` (root/other/reject_doc_caseId), `BusinessRoot/SevenAxis.lean:380` (root/other/wrong_case_rejected)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with debtor := "丙公司" } }) (writeCalculation e` — `BusinessRoot/SevenAxisCases.lean:53` (root/other/reject_doc_debtor), `BusinessRoot/SevenAxis.lean:351` (root/other/wrong_debtor_rejected)
 - `: collapsesToKernel instanceM.evalDom` — `Seams/StatuteChain.lean:339` (root/other/chain_collapse_from_the_109_tier), `Seams/UnifiedInstance.lean:650` (root/other/instanceM_collapse)
@@ -56,6 +56,6 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `: generalW1LiftTarget` — `RemainingClosure/CouplingLift.lean:94` (root/other/actual_feedback_lift), `RemainingClosure/W1Transport.lean:200` (root/other/generalW1Lift)
 - `: instanceM.caseBurden.2 = BurdenStatutes.ProductionStatus.produced ∧ chain_art90_gate_has_input` — `Seams/StatuteChain.lean:831` (root/other/case_data_does_not_imply_gate_input), `Seams/StatuteChain.lean:824` (root/other/chain_art90_two_readings_coherent)
 - `: jurisdiction ⟨true, true, false, false, false, false, true, true⟩ = none` — `CN/Revision20261101/Rights.lean:122` (root/other/appearance_cannot_override_exclusive), `CN/Completion20261105/InstitutionRules.lean:204` (root/other/twelve_appearance_cannot_override_exclusive)
-- `: let noPlea : PleaContext` — `UnifiedOntology2026/OperatorsOp5ToOp8.lean:158` (root/other/guarantee_period_separated_from_preclusive), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:142` (root/other/period_kind_separates_limitation_from_preclusive)
+- `: let noPlea : PleaContext` — `UnifiedOntology2026/OperatorsOp5ToOp8.lean:159` (root/other/guarantee_period_separated_from_preclusive), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:143` (root/other/period_kind_separates_limitation_from_preclusive)
 - `: pArg ∈ (DungAAF.labelling cycle2).2.2 ∧ FinalDerivable cycle2Policy pArg ∧ ¬ finalUndetermined cycle2Policy pArg ∧ qArg ∈ (DungAAF.labelling cycle2).2.2 ∧ Fin` — `Seams/AdjudicationBridge.lean:714` (root/other/argument_undec_not_final_undetermined), `Seams/UnifiedNeedlesS2.lean:114` (root/other/argument_undec_not_final_undetermined)
 - …31 more in the JSON

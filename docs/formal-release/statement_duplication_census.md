@@ -5,8 +5,8 @@
 Counts theorem/lemma headers whose normalised statement types are byte-identical across two declarations in the JurisLean package. A match is literal duplication only; the tool cannot see a restatement that unfolds a definition, so a zero is evidence about verbatim overlap, not about substantive overlap.
 
 - files scanned: 671
-- theorem/lemma headers read: 8051
-- distinct statement types: 7978
+- theorem/lemma headers read: 8052
+- distinct statement types: 7979
 - statement types declared more than once: 72
 - of those spanning module families: 3
 
@@ -48,8 +48,8 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `(ν : PMF (PureProfile O)) (b : BehavioralProfile O) (hStep : ∀ n, ν.bind (fun π => (O.runDistPure n π).bind (fun ss => pushforward (O.stepDist b ss) (fun t => s` — `External/GameTheory/Theorems/Kuhn/BehavioralToMixedCore.lean:599` (External/runDist_eq_of_stepIndependence), `External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean:746` (External/runDist_eq_of_stepIndependence)
 - `: (Finset.univ : Finset (Bool × Bool)) = {(false, false), (false, true), (true, false), (true, true)}` — `Candidates/ExchangeableRank20261031.lean:850` (root/other/boundary_pair_univ), `Candidates/U06_5FiniteObservationInstance20261031.lean:50` (root/other/pair_univ), `Candidates/U06_5OriginalModels20261031.lean:29` (root/other/pair_univ)
 - `: (Finset.univ : Finset Bool) = {false, true}` — `Candidates/U06_5OriginalModels20261031.lean:26` (root/other/bool_univ), `Candidates/ExchangeableRank20261031.lean:847` (root/other/boundary_bool_univ)
-- `: Fintype.card Atom = 96` — `Seams/UnifiedFourteenFamilies.lean:618` (root/other/card_atom_eq_96), `Seams/UnifiedNetTrajectory.lean:802` (root/other/net_atom_card)
-- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1448` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1776` (root/other/witness_admin_branch_open)
+- `: Fintype.card Atom = 96` — `Seams/UnifiedFourteenFamilies.lean:627` (root/other/card_atom_eq_96), `Seams/UnifiedNetTrajectory.lean:802` (root/other/net_atom_card)
+- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1457` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1785` (root/other/witness_admin_branch_open)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with caseId := "OTHER-CASE" } }) (writeCalcul` — `BusinessRoot/SevenAxisCases.lean:26` (root/other/reject_doc_caseId), `BusinessRoot/SevenAxis.lean:380` (root/other/wrong_case_rejected)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with debtor := "丙公司" } }) (writeCalculation e` — `BusinessRoot/SevenAxisCases.lean:53` (root/other/reject_doc_debtor), `BusinessRoot/SevenAxis.lean:351` (root/other/wrong_debtor_rejected)
 - `: collapsesToKernel instanceM.evalDom` — `Seams/StatuteChain.lean:339` (root/other/chain_collapse_from_the_109_tier), `Seams/UnifiedInstance.lean:650` (root/other/instanceM_collapse)

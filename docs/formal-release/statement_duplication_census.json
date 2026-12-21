@@ -39,7 +39,7 @@
     ]
   },
   "cross_family_statement_types": 3,
-  "distinct_statement_types": 7978,
+  "distinct_statement_types": 7979,
   "duplicated_statement_types": 72,
   "duplicates": {
     "(S : Finset Arg) (hS : F aaf S = S) : grounded aaf ⊆ S": [
@@ -410,7 +410,7 @@
     ": Fintype.card Atom = 96": [
       {
         "carrier": "root/other/card_atom_eq_96",
-        "line": 618,
+        "line": 627,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       },
       {
@@ -422,12 +422,12 @@
     ": adminFinalDisposition ∉ closureAt familyHorn": [
       {
         "carrier": "root/other/adminFinalDisposition_not_closure",
-        "line": 1448,
+        "line": 1457,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       },
       {
         "carrier": "root/other/witness_admin_branch_open",
-        "line": 1776,
+        "line": 1785,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       }
     ],
@@ -916,8 +916,8 @@
   "generated_by": "python scripts/ci/build_statement_duplication_census.py",
   "headers_missed_by_scanner": 161,
   "inventory_package_theorems": 7874,
-  "private_protected_headers_read": 338,
+  "private_protected_headers_read": 339,
   "scan_scope": "proofs/lean/juris_lean/JurisLean/**/*.lean (tracked tree), comments stripped",
   "schema_version": "statement-duplication-census-v1",
-  "statements_read": 8051
+  "statements_read": 8052
 }

@@ -663,6 +663,14 @@
     "JurisLean.Seams.UniformContinuous",
     "JurisLean.TaintNoninterference",
     "JurisLean.ULMAxiomAudit",
+    "JurisLean.UnifiedOntology2026.All",
+    "JurisLean.UnifiedOntology2026.AxiomsIndependence",
+    "JurisLean.UnifiedOntology2026.CoreCounterexamples",
+    "JurisLean.UnifiedOntology2026.InputDerived",
+    "JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4",
+    "JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8",
+    "JurisLean.UnifiedOntology2026.V16ProbabilisticAndCost",
+    "JurisLean.UnifiedOntology2026.V16UnifiedKernel",
     "JurisLean.WeightedSupNorm"
    ],
    "lemma_count": 0,
@@ -4270,6 +4278,153 @@
     "JurisLean.Seams.bridge_shared_legal_status_point",
     "JurisLean.Seams.unified_claim_is_not_general",
     "JurisLean.Seams.unified_model_is_not_vacuous",
+    "JurisLean.UnifiedOntology2026.A1_independent",
+    "JurisLean.UnifiedOntology2026.A2_independent",
+    "JurisLean.UnifiedOntology2026.A3_independent",
+    "JurisLean.UnifiedOntology2026.A4_independent",
+    "JurisLean.UnifiedOntology2026.A5_independent",
+    "JurisLean.UnifiedOntology2026.A6_independent",
+    "JurisLean.UnifiedOntology2026.A7_independent",
+    "JurisLean.UnifiedOntology2026.A8_independent",
+    "JurisLean.UnifiedOntology2026.M0_nonempty_witnesses",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A1",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A2",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A3",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A4",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A5",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A6",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A7",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_A8",
+    "JurisLean.UnifiedOntology2026.M0_satisfies_all",
+    "JurisLean.UnifiedOntology2026.activeDocs_no_retroactive_leakage",
+    "JurisLean.UnifiedOntology2026.admin_art74_separates_preserved_from_not_applicable",
+    "JurisLean.UnifiedOntology2026.admin_illegal_not_revoked_orthogonal",
+    "JurisLean.UnifiedOntology2026.all_lawful_policy_joint_reachable_iff",
+    "JurisLean.UnifiedOntology2026.art31_unread_does_not_rebut_and_trival_cases",
+    "JurisLean.UnifiedOntology2026.axes7_to_9_require_official_decision",
+    "JurisLean.UnifiedOntology2026.axioms_A1_A8_consistent_and_independent",
+    "JurisLean.UnifiedOntology2026.axis10_requires_performance_event",
+    "JurisLean.UnifiedOntology2026.backwardLeg_iff_exists_policy",
+    "JurisLean.UnifiedOntology2026.backwardRes_iff_exists_policy",
+    "JurisLean.UnifiedOntology2026.bankruptcy_art93_sequential_additivity",
+    "JurisLean.UnifiedOntology2026.bisim_antitone_refinement",
+    "JurisLean.UnifiedOntology2026.bisim_non_recovery",
+    "JurisLean.UnifiedOntology2026.causal_conditioning_and_jepa_noninterference",
+    "JurisLean.UnifiedOntology2026.cert_three_state_disjoint_exhaustive",
+    "JurisLean.UnifiedOntology2026.closed_total_5_55_vs_5_55_1",
+    "JurisLean.UnifiedOntology2026.closed_total_iff_complement_zero",
+    "JurisLean.UnifiedOntology2026.common_witness_64_combos_12_indep_false_positives",
+    "JurisLean.UnifiedOntology2026.common_witness_implies_indep_agg",
+    "JurisLean.UnifiedOntology2026.conservative_abstraction_sound",
+    "JurisLean.UnifiedOntology2026.constructInput_rejects_extra_field",
+    "JurisLean.UnifiedOntology2026.constructInput_rejects_forbidden_payload_key",
+    "JurisLean.UnifiedOntology2026.constructInput_rejects_nested_enforceable",
+    "JurisLean.UnifiedOntology2026.constructInput_rejects_targetFact_prefill",
+    "JurisLean.UnifiedOntology2026.criminal_acquit_independent_of_civil_and_discipline",
+    "JurisLean.UnifiedOntology2026.cross_track_offset_rejected",
+    "JurisLean.UnifiedOntology2026.definiteConclusion_unique",
+    "JurisLean.UnifiedOntology2026.derivTree_allLeaves_of_exogenous",
+    "JurisLean.UnifiedOntology2026.derivTree_height_le_rank",
+    "JurisLean.UnifiedOntology2026.deriv_rank_acyclic",
+    "JurisLean.UnifiedOntology2026.diachronic_day3_vs_day6_no_conflict",
+    "JurisLean.UnifiedOntology2026.directedOffset_preserves_direction",
+    "JurisLean.UnifiedOntology2026.dual_cap_auditQ13_bound",
+    "JurisLean.UnifiedOntology2026.effectiveExcl_triple_guard_sound",
+    "JurisLean.UnifiedOntology2026.empty_backward_vacuous_but_assures_false",
+    "JurisLean.UnifiedOntology2026.empty_cost_not_vacuous_in_leg",
+    "JurisLean.UnifiedOntology2026.epistemic_r_noninterference",
+    "JurisLean.UnifiedOntology2026.equiJoin_preserves_fibers",
+    "JurisLean.UnifiedOntology2026.escalation_only_has_no_stable_selection",
+    "JurisLean.UnifiedOntology2026.exception_defeats_general_trival",
+    "JurisLean.UnifiedOntology2026.exclusion_yields_blank_not_negOnly",
+    "JurisLean.UnifiedOntology2026.feas1_strong_implies_feas1_weak",
+    "JurisLean.UnifiedOntology2026.feas1_strong_not_implies_feas2_two_account",
+    "JurisLean.UnifiedOntology2026.feas2_implies_feas1_strong",
+    "JurisLean.UnifiedOntology2026.feas2_not_implies_feas3_liquidity_shortfall",
+    "JurisLean.UnifiedOntology2026.feas3_implies_feas2",
+    "JurisLean.UnifiedOntology2026.feas3_implies_feas2_under_H4_lift",
+    "JurisLean.UnifiedOntology2026.feas3_implies_feas2_under_H4_weak",
+    "JurisLean.UnifiedOntology2026.feas3_not_implies_feas2_without_H4_cost_leak",
+    "JurisLean.UnifiedOntology2026.feeUnit_exempt_and_reduction_balance",
+    "JurisLean.UnifiedOntology2026.finMax_le_of_forall",
+    "JurisLean.UnifiedOntology2026.fixed_policy_reachable_kernel_iff",
+    "JurisLean.UnifiedOntology2026.guarantee_period_separated_from_preclusive",
+    "JurisLean.UnifiedOntology2026.hearing1_common_result_divergent_basis",
+    "JurisLean.UnifiedOntology2026.hyperedge_irreducible_n_ge_3",
+    "JurisLean.UnifiedOntology2026.incomplete_world_blocks_definite",
+    "JurisLean.UnifiedOntology2026.info4Join_assoc",
+    "JurisLean.UnifiedOntology2026.info4Join_blank_left",
+    "JurisLean.UnifiedOntology2026.info4Join_comm",
+    "JurisLean.UnifiedOntology2026.info4Join_idem",
+    "JurisLean.UnifiedOntology2026.info4Join_pos_neg_contested",
+    "JurisLean.UnifiedOntology2026.isolated_in_every_stable_selection",
+    "JurisLean.UnifiedOntology2026.kleeneIter_le_any_prefixed",
+    "JurisLean.UnifiedOntology2026.kleeneIter_step_le",
+    "JurisLean.UnifiedOntology2026.kleene_finite_lfp_exists",
+    "JurisLean.UnifiedOntology2026.localPost_eq_fullPost_of_frame_preserved",
+    "JurisLean.UnifiedOntology2026.lossless_quotient_iff_unique_factor",
+    "JurisLean.UnifiedOntology2026.measure_zero_not_erased_from_law_domain",
+    "JurisLean.UnifiedOntology2026.merged_union_masks_empty_outcome",
+    "JurisLean.UnifiedOntology2026.new_merits_separated_from_existing_final_merits",
+    "JurisLean.UnifiedOntology2026.noSplicing_strict_separation",
+    "JurisLean.UnifiedOntology2026.no_dead_end_not_implies_reachable",
+    "JurisLean.UnifiedOntology2026.nonempty_finite_wit_iff_exists_minimal_wit",
+    "JurisLean.UnifiedOntology2026.o05_duplicate_signature_rejected",
+    "JurisLean.UnifiedOntology2026.o05_explicit_alternative_agreement_allows_solo",
+    "JurisLean.UnifiedOntology2026.o05_extra_participant_requires_audit",
+    "JurisLean.UnifiedOntology2026.o05_receipt_acknowledgement_not_consent",
+    "JurisLean.UnifiedOntology2026.o05_unclear_clause_stays_pending",
+    "JurisLean.UnifiedOntology2026.operative_deadline_guards_auto_withdraw",
+    "JurisLean.UnifiedOntology2026.pairwise_compat_not_global_compat_pool100",
+    "JurisLean.UnifiedOntology2026.partialEquiv_optionEquiv_roundtrip",
+    "JurisLean.UnifiedOntology2026.per_policy_ae_kernel_iff",
+    "JurisLean.UnifiedOntology2026.period_kind_separates_limitation_from_preclusive",
+    "JurisLean.UnifiedOntology2026.pluginMerge_assoc",
+    "JurisLean.UnifiedOntology2026.pluginMerge_comm",
+    "JurisLean.UnifiedOntology2026.pluginMerge_idem",
+    "JurisLean.UnifiedOntology2026.prefixLiquidity_implies_terminal_nonneg",
+    "JurisLean.UnifiedOntology2026.prefixLiquidity_strictly_stronger_than_terminal",
+    "JurisLean.UnifiedOntology2026.private_weak_allowed_requires_complete",
+    "JurisLean.UnifiedOntology2026.procedural_admission_preserves_reality",
+    "JurisLean.UnifiedOntology2026.protectedBisim_refl",
+    "JurisLean.UnifiedOntology2026.protectedBisim_symm",
+    "JurisLean.UnifiedOntology2026.protectedBisim_trans",
+    "JurisLean.UnifiedOntology2026.public_licensed_requires_explicit_grant",
+    "JurisLean.UnifiedOntology2026.public_no_ban_not_licensed",
+    "JurisLean.UnifiedOntology2026.robustFunded_iff_sumMax_le",
+    "JurisLean.UnifiedOntology2026.runsRes_implies_runsLeg_H4_lift",
+    "JurisLean.UnifiedOntology2026.seizure_not_lifted_separated_from_still_effective",
+    "JurisLean.UnifiedOntology2026.serialApply_eq_combined_of_noCollision",
+    "JurisLean.UnifiedOntology2026.singleRef_quotient_bijection",
+    "JurisLean.UnifiedOntology2026.single_basis_removal_preserves_disjunctive_validity",
+    "JurisLean.UnifiedOntology2026.slice_juris_mat_comm",
+    "JurisLean.UnifiedOntology2026.smallestObstruction",
+    "JurisLean.UnifiedOntology2026.stale_redelivery_separated_from_late_learned",
+    "JurisLean.UnifiedOntology2026.static_lossless_not_dynamic_lossless_stay_set",
+    "JurisLean.UnifiedOntology2026.sumFinInt_add",
+    "JurisLean.UnifiedOntology2026.sumFinInt_zero",
+    "JurisLean.UnifiedOntology2026.terminalBudget_10_fails_12_succeeds",
+    "JurisLean.UnifiedOntology2026.terminalLoan_balance50_not_executable",
+    "JurisLean.UnifiedOntology2026.terminalLoan_cannot_recover_from_day8_balance",
+    "JurisLean.UnifiedOntology2026.terminalLoan_day8_same_balance_50",
+    "JurisLean.UnifiedOntology2026.terminalLoan_day9_retro_diverges",
+    "JurisLean.UnifiedOntology2026.terminalLoan_exclusion_not_negates_repayment",
+    "JurisLean.UnifiedOntology2026.terminalLoan_no_leakage_to_day8",
+    "JurisLean.UnifiedOntology2026.three_cycle_no_stable_selection_without_escalation",
+    "JurisLean.UnifiedOntology2026.triLe_refl",
+    "JurisLean.UnifiedOntology2026.triLe_trans",
+    "JurisLean.UnifiedOntology2026.two_account_known_code01_feas2_true",
+    "JurisLean.UnifiedOntology2026.two_account_unknown_code_feas2_false",
+    "JurisLean.UnifiedOntology2026.uniformOK_implies_stepwiseOK",
+    "JurisLean.UnifiedOntology2026.updateSpec_iff_noCollision_and_combined",
+    "JurisLean.UnifiedOntology2026.vecParity_flipAt",
+    "JurisLean.UnifiedOntology2026.viewAudit_extended_recovery",
+    "JurisLean.UnifiedOntology2026.viewAudit_noRecovery",
+    "JurisLean.UnifiedOntology2026.viewAudit_same32",
+    "JurisLean.UnifiedOntology2026.waterfall_conservation",
+    "JurisLean.UnifiedOntology2026.waterfall_prefix_full_head",
+    "JurisLean.UnifiedOntology2026.whole_relation_necessary_not_sufficient",
+    "JurisLean.UnifiedOntology2026.witnessedTrace_preserves_prefix",
     "JurisLean.all_clean_inputs_clean_output",
     "JurisLean.authority_strictly_ordered",
     "JurisLean.consensus_does_not_escalate",
@@ -5293,8 +5448,8 @@
     "weightedSupDist_separates_points",
     "zero_ne_last"
    ],
-   "sha256": "c02a19e636d37c5194d1d90f41027bb47ec194d37bd288e12018f4292a2d0558",
-   "size_bytes": 367811,
+   "sha256": "f7d62d873f293df9f56610a0d7be1cf1bfdbed0db9c7b7070141e128c91c6dfb",
+   "size_bytes": 379598,
    "theorem_count": 0,
    "theorem_count_bol_convention": 0
   },
@@ -75383,6 +75538,1818 @@
   {
    "declarations": [],
    "imports": [
+    "JurisLean.UnifiedOntology2026.AxiomsIndependence",
+    "JurisLean.UnifiedOntology2026.CoreCounterexamples",
+    "JurisLean.UnifiedOntology2026.InputDerived",
+    "JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4",
+    "JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8",
+    "JurisLean.UnifiedOntology2026.V16ProbabilisticAndCost",
+    "JurisLean.UnifiedOntology2026.V16UnifiedKernel"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/All.lean",
+   "print_axioms_targets": [],
+   "sha256": "09e3d2fd50ef5fb294769657de70fcc4476c0f86890137081bf869b3f58b134f",
+   "size_bytes": 709,
+   "theorem_count": 0,
+   "theorem_count_bol_convention": 0
+  },
+  {
+   "declarations": [
+    {
+     "kind": "inductive",
+     "name": "EvalOutcome"
+    },
+    {
+     "kind": "structure",
+     "name": "JurisModel"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA1"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA2"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA3"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA4"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA5"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA6"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA7"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesA8"
+    },
+    {
+     "kind": "def",
+     "name": "SatisfiesAllAxioms"
+    },
+    {
+     "kind": "def",
+     "name": "entPartyA"
+    },
+    {
+     "kind": "def",
+     "name": "entPartyB"
+    },
+    {
+     "kind": "def",
+     "name": "entPersonZ"
+    },
+    {
+     "kind": "def",
+     "name": "entBasicCourt"
+    },
+    {
+     "kind": "def",
+     "name": "entRegistry"
+    },
+    {
+     "kind": "def",
+     "name": "roleLegalRep"
+    },
+    {
+     "kind": "def",
+     "name": "roleShareholder"
+    },
+    {
+     "kind": "def",
+     "name": "roleGuarantor"
+    },
+    {
+     "kind": "def",
+     "name": "matLoan"
+    },
+    {
+     "kind": "def",
+     "name": "matGuarantee"
+    },
+    {
+     "kind": "def",
+     "name": "matMortgage"
+    },
+    {
+     "kind": "def",
+     "name": "matDamages"
+    },
+    {
+     "kind": "def",
+     "name": "matUnsuedLoan"
+    },
+    {
+     "kind": "def",
+     "name": "ev1_loan"
+    },
+    {
+     "kind": "def",
+     "name": "ev2_guar"
+    },
+    {
+     "kind": "def",
+     "name": "ev3_mortContract"
+    },
+    {
+     "kind": "def",
+     "name": "ev4_mortReg"
+    },
+    {
+     "kind": "def",
+     "name": "ev5_revokeRep"
+    },
+    {
+     "kind": "def",
+     "name": "ev6_doc70"
+    },
+    {
+     "kind": "def",
+     "name": "ev7_excl70"
+    },
+    {
+     "kind": "def",
+     "name": "ev8_judgment"
+    },
+    {
+     "kind": "def",
+     "name": "ev9_termExec"
+    },
+    {
+     "kind": "def",
+     "name": "M0_eventsAt"
+    },
+    {
+     "kind": "def",
+     "name": "M0_validityAt"
+    },
+    {
+     "kind": "def",
+     "name": "M0_authorityAt"
+    },
+    {
+     "kind": "def",
+     "name": "M0"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A1"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A2"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A3"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A4"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A5"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A6"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A7"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_A8"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_satisfies_all"
+    },
+    {
+     "kind": "theorem",
+     "name": "M0_nonempty_witnesses"
+    },
+    {
+     "kind": "def",
+     "name": "M1_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A1_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M2_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A2_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M3_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A3_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M4_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A4_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M5_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A5_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M6_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A6_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M7_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A7_independent"
+    },
+    {
+     "kind": "def",
+     "name": "M8_minus"
+    },
+    {
+     "kind": "theorem",
+     "name": "A8_independent"
+    },
+    {
+     "kind": "theorem",
+     "name": "axioms_A1_A8_consistent_and_independent"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.InputDerived"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/AxiomsIndependence.lean",
+   "print_axioms_targets": [],
+   "sha256": "3d78a27d6335ebbd4d840e0b2013dc0a3617057b7e0ef65c2d40f4e02ddb3941",
+   "size_bytes": 24239,
+   "theorem_count": 19,
+   "theorem_count_bol_convention": 19
+  },
+  {
+   "declarations": [
+    {
+     "kind": "structure",
+     "name": "ViewState"
+    },
+    {
+     "kind": "def",
+     "name": "viewVest"
+    },
+    {
+     "kind": "def",
+     "name": "viewDischarge"
+    },
+    {
+     "kind": "def",
+     "name": "legacyQ32"
+    },
+    {
+     "kind": "def",
+     "name": "queryCurrentClaim"
+    },
+    {
+     "kind": "inductive",
+     "name": "ExtendedViewQuery"
+    },
+    {
+     "kind": "def",
+     "name": "evalExtendedView"
+    },
+    {
+     "kind": "theorem",
+     "name": "viewAudit_same32"
+    },
+    {
+     "kind": "theorem",
+     "name": "viewAudit_noRecovery"
+    },
+    {
+     "kind": "theorem",
+     "name": "viewAudit_extended_recovery"
+    },
+    {
+     "kind": "def",
+     "name": "obsParty"
+    },
+    {
+     "kind": "def",
+     "name": "courtAuth"
+    },
+    {
+     "kind": "def",
+     "name": "matTermLoan"
+    },
+    {
+     "kind": "def",
+     "name": "doc70"
+    },
+    {
+     "kind": "def",
+     "name": "doc71"
+    },
+    {
+     "kind": "def",
+     "name": "excl70Day9"
+    },
+    {
+     "kind": "def",
+     "name": "roll70"
+    },
+    {
+     "kind": "def",
+     "name": "roll71"
+    },
+    {
+     "kind": "def",
+     "name": "roll70After"
+    },
+    {
+     "kind": "def",
+     "name": "roll71After"
+    },
+    {
+     "kind": "def",
+     "name": "evalLoanBalance"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_day8_same_balance_50"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_no_leakage_to_day8"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_day9_retro_diverges"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_cannot_recover_from_day8_balance"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_exclusion_not_negates_repayment"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalLoan_balance50_not_executable"
+    },
+    {
+     "kind": "structure",
+     "name": "PlanningSystem"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.ReadyLeg"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.ReadyRes"
+    },
+    {
+     "kind": "inductive",
+     "name": "Policy"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.RunsLeg"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.RunsRes"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.ObsLeg"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.ObsRes"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.BackwardLeg"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.BackwardRes"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.AssuresLeg"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.AssuresRes"
+    },
+    {
+     "kind": "theorem",
+     "name": "backwardLeg_iff_exists_policy"
+    },
+    {
+     "kind": "theorem",
+     "name": "backwardRes_iff_exists_policy"
+    },
+    {
+     "kind": "theorem",
+     "name": "empty_backward_vacuous_but_assures_false"
+    },
+    {
+     "kind": "def",
+     "name": "emptyCostFailSystem"
+    },
+    {
+     "kind": "theorem",
+     "name": "empty_cost_not_vacuous_in_leg"
+    },
+    {
+     "kind": "inductive",
+     "name": "LoopState"
+    },
+    {
+     "kind": "def",
+     "name": "loopStep"
+    },
+    {
+     "kind": "def",
+     "name": "loopReachable"
+    },
+    {
+     "kind": "theorem",
+     "name": "no_dead_end_not_implies_reachable"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.Feas3"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.Feas2"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.Feas1Strong"
+    },
+    {
+     "kind": "def",
+     "name": "PlanningSystem.Feas1Weak"
+    },
+    {
+     "kind": "def",
+     "name": "translatePolicy"
+    },
+    {
+     "kind": "theorem",
+     "name": "runsRes_implies_runsLeg_H4_lift"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas3_implies_feas2_under_H4_lift"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas3_implies_feas2"
+    },
+    {
+     "kind": "def",
+     "name": "policyHead"
+    },
+    {
+     "kind": "inductive",
+     "name": "ReachPair"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas3_implies_feas2_under_H4_weak"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas2_implies_feas1_strong"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas1_strong_implies_feas1_weak"
+    },
+    {
+     "kind": "inductive",
+     "name": "AcctTruth"
+    },
+    {
+     "kind": "inductive",
+     "name": "TwoAcctState"
+    },
+    {
+     "kind": "inductive",
+     "name": "TwoAcctAct"
+    },
+    {
+     "kind": "structure",
+     "name": "TwoAcctScene"
+    },
+    {
+     "kind": "def",
+     "name": "twoAcctMove"
+    },
+    {
+     "kind": "def",
+     "name": "twoAcctSystem"
+    },
+    {
+     "kind": "def",
+     "name": "S_blind00"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas1_strong_not_implies_feas2_two_account"
+    },
+    {
+     "kind": "def",
+     "name": "S_sep01"
+    },
+    {
+     "kind": "theorem",
+     "name": "two_account_known_code01_feas2_true"
+    },
+    {
+     "kind": "def",
+     "name": "S_unknownCode"
+    },
+    {
+     "kind": "theorem",
+     "name": "two_account_unknown_code_feas2_false"
+    },
+    {
+     "kind": "def",
+     "name": "costLeakSystem"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas3_not_implies_feas2_without_H4_cost_leak"
+    },
+    {
+     "kind": "structure",
+     "name": "CashScene"
+    },
+    {
+     "kind": "def",
+     "name": "cashSystem"
+    },
+    {
+     "kind": "def",
+     "name": "S_cash10"
+    },
+    {
+     "kind": "theorem",
+     "name": "feas2_not_implies_feas3_liquidity_shortfall"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.OperatorsOp1ToOp4",
+    "JurisLean.UnifiedOntology2026.OperatorsOp5ToOp8"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/CoreCounterexamples.lean",
+   "print_axioms_targets": [],
+   "sha256": "9f0ca5a566ca809c31da2604f89d0e22530e48cd9b5d7b71ea6d473a45ca9c00",
+   "size_bytes": 41854,
+   "theorem_count": 25,
+   "theorem_count_bol_convention": 25
+  },
+  {
+   "declarations": [
+    {
+     "kind": "structure",
+     "name": "Ent"
+    },
+    {
+     "kind": "structure",
+     "name": "Role"
+    },
+    {
+     "kind": "structure",
+     "name": "Obj"
+    },
+    {
+     "kind": "structure",
+     "name": "Mat"
+    },
+    {
+     "kind": "inductive",
+     "name": "NormRoleTier"
+    },
+    {
+     "kind": "structure",
+     "name": "NormKey"
+    },
+    {
+     "kind": "structure",
+     "name": "Juris"
+    },
+    {
+     "kind": "inductive",
+     "name": "ActType"
+    },
+    {
+     "kind": "structure",
+     "name": "EvID"
+    },
+    {
+     "kind": "structure",
+     "name": "DocID"
+    },
+    {
+     "kind": "structure",
+     "name": "Clock6"
+    },
+    {
+     "kind": "inductive",
+     "name": "Axis10"
+    },
+    {
+     "kind": "inductive",
+     "name": "Track5"
+    },
+    {
+     "kind": "inductive",
+     "name": "PeriodKind"
+    },
+    {
+     "kind": "structure",
+     "name": "BranchID"
+    },
+    {
+     "kind": "inductive",
+     "name": "Info4"
+    },
+    {
+     "kind": "inductive",
+     "name": "Val5"
+    },
+    {
+     "kind": "inductive",
+     "name": "ActorKind"
+    },
+    {
+     "kind": "inductive",
+     "name": "ExclStatus"
+    },
+    {
+     "kind": "inductive",
+     "name": "RealEventKind"
+    },
+    {
+     "kind": "inductive",
+     "name": "PayloadVal"
+    },
+    {
+     "kind": "def",
+     "name": "forbiddenPrefillKeys"
+    },
+    {
+     "kind": "def",
+     "name": "isForbiddenKey"
+    },
+    {
+     "kind": "def",
+     "name": "payloadBlacklistFree"
+    },
+    {
+     "kind": "inductive",
+     "name": "InputError"
+    },
+    {
+     "kind": "structure",
+     "name": "RealEvent"
+    },
+    {
+     "kind": "structure",
+     "name": "DocRecord"
+    },
+    {
+     "kind": "structure",
+     "name": "ExclRecord"
+    },
+    {
+     "kind": "structure",
+     "name": "HumanJudgment"
+    },
+    {
+     "kind": "structure",
+     "name": "InstSpec"
+    },
+    {
+     "kind": "structure",
+     "name": "ExogenousInput"
+    },
+    {
+     "kind": "def",
+     "name": "docRecordClean"
+    },
+    {
+     "kind": "def",
+     "name": "allDocsClean"
+    },
+    {
+     "kind": "def",
+     "name": "allJudgmentsClean"
+    },
+    {
+     "kind": "def",
+     "name": "wellFormedInput"
+    },
+    {
+     "kind": "structure",
+     "name": "ValidatedInput"
+    },
+    {
+     "kind": "def",
+     "name": "constructInput"
+    },
+    {
+     "kind": "theorem",
+     "name": "constructInput_rejects_extra_field"
+    },
+    {
+     "kind": "theorem",
+     "name": "constructInput_rejects_forbidden_payload_key"
+    },
+    {
+     "kind": "theorem",
+     "name": "constructInput_rejects_nested_enforceable"
+    },
+    {
+     "kind": "theorem",
+     "name": "constructInput_rejects_targetFact_prefill"
+    },
+    {
+     "kind": "inductive",
+     "name": "DerivRank"
+    },
+    {
+     "kind": "def",
+     "name": "DerivRank.toNat"
+    },
+    {
+     "kind": "def",
+     "name": "finMax"
+    },
+    {
+     "kind": "theorem",
+     "name": "finMax_le_of_forall"
+    },
+    {
+     "kind": "inductive",
+     "name": "DerivTree"
+    },
+    {
+     "kind": "def",
+     "name": "DerivTree.height"
+    },
+    {
+     "kind": "def",
+     "name": "DerivTree.leaves"
+    },
+    {
+     "kind": "def",
+     "name": "DerivTree.allLeaves"
+    },
+    {
+     "kind": "theorem",
+     "name": "derivTree_height_le_rank"
+    },
+    {
+     "kind": "theorem",
+     "name": "derivTree_allLeaves_of_exogenous"
+    },
+    {
+     "kind": "theorem",
+     "name": "deriv_rank_acyclic"
+    },
+    {
+     "kind": "def",
+     "name": "axisWitnessedOn"
+    },
+    {
+     "kind": "theorem",
+     "name": "axes7_to_9_require_official_decision"
+    },
+    {
+     "kind": "theorem",
+     "name": "axis10_requires_performance_event"
+    },
+    {
+     "kind": "structure",
+     "name": "VisibleProjection"
+    },
+    {
+     "kind": "def",
+     "name": "isVisibleAt"
+    },
+    {
+     "kind": "def",
+     "name": "visibleSlice"
+    },
+    {
+     "kind": "theorem",
+     "name": "epistemic_r_noninterference"
+    }
+   ],
+   "imports": [],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/InputDerived.lean",
+   "print_axioms_targets": [],
+   "sha256": "d65c62cb28cefb08df5730a950c031923af4330600cbdf9980c761d5958e2af0",
+   "size_bytes": 16932,
+   "theorem_count": 11,
+   "theorem_count_bol_convention": 11
+  },
+  {
+   "declarations": [
+    {
+     "kind": "structure",
+     "name": "NormEntry"
+    },
+    {
+     "kind": "def",
+     "name": "sliceByJuris"
+    },
+    {
+     "kind": "def",
+     "name": "sliceByMat"
+    },
+    {
+     "kind": "theorem",
+     "name": "slice_juris_mat_comm"
+    },
+    {
+     "kind": "inductive",
+     "name": "PermitVerdict"
+    },
+    {
+     "kind": "def",
+     "name": "permitGate"
+    },
+    {
+     "kind": "theorem",
+     "name": "public_licensed_requires_explicit_grant"
+    },
+    {
+     "kind": "theorem",
+     "name": "public_no_ban_not_licensed"
+    },
+    {
+     "kind": "theorem",
+     "name": "private_weak_allowed_requires_complete"
+    },
+    {
+     "kind": "def",
+     "name": "StableSelection"
+    },
+    {
+     "kind": "theorem",
+     "name": "isolated_in_every_stable_selection"
+    },
+    {
+     "kind": "theorem",
+     "name": "escalation_only_has_no_stable_selection"
+    },
+    {
+     "kind": "theorem",
+     "name": "three_cycle_no_stable_selection_without_escalation"
+    },
+    {
+     "kind": "def",
+     "name": "vecParity"
+    },
+    {
+     "kind": "def",
+     "name": "flipAt"
+    },
+    {
+     "kind": "theorem",
+     "name": "vecParity_flipAt"
+    },
+    {
+     "kind": "def",
+     "name": "EvenHyperedge"
+    },
+    {
+     "kind": "def",
+     "name": "OddHyperedge"
+    },
+    {
+     "kind": "theorem",
+     "name": "hyperedge_irreducible_n_ge_3"
+    },
+    {
+     "kind": "structure",
+     "name": "AuthGrant"
+    },
+    {
+     "kind": "def",
+     "name": "grantValidDualTime"
+    },
+    {
+     "kind": "def",
+     "name": "validAuthChain"
+    },
+    {
+     "kind": "inductive",
+     "name": "ClauseMode"
+    },
+    {
+     "kind": "structure",
+     "name": "ExpressionEvent"
+    },
+    {
+     "kind": "inductive",
+     "name": "WholeRelationVerdict"
+    },
+    {
+     "kind": "def",
+     "name": "dedupEnts"
+    },
+    {
+     "kind": "def",
+     "name": "consentingEnts"
+    },
+    {
+     "kind": "def",
+     "name": "checkWholeRelation"
+    },
+    {
+     "kind": "def",
+     "name": "entAlice"
+    },
+    {
+     "kind": "def",
+     "name": "entBob"
+    },
+    {
+     "kind": "def",
+     "name": "entCarol"
+    },
+    {
+     "kind": "theorem",
+     "name": "o05_duplicate_signature_rejected"
+    },
+    {
+     "kind": "theorem",
+     "name": "o05_extra_participant_requires_audit"
+    },
+    {
+     "kind": "theorem",
+     "name": "o05_receipt_acknowledgement_not_consent"
+    },
+    {
+     "kind": "theorem",
+     "name": "o05_explicit_alternative_agreement_allows_solo"
+    },
+    {
+     "kind": "theorem",
+     "name": "o05_unclear_clause_stays_pending"
+    },
+    {
+     "kind": "structure",
+     "name": "TransactionValidity"
+    },
+    {
+     "kind": "def",
+     "name": "transactionFullyValid"
+    },
+    {
+     "kind": "theorem",
+     "name": "whole_relation_necessary_not_sufficient"
+    },
+    {
+     "kind": "def",
+     "name": "StepwiseOK"
+    },
+    {
+     "kind": "def",
+     "name": "UniformOK"
+    },
+    {
+     "kind": "theorem",
+     "name": "uniformOK_implies_stepwiseOK"
+    },
+    {
+     "kind": "theorem",
+     "name": "noSplicing_strict_separation"
+    },
+    {
+     "kind": "inductive",
+     "name": "EntryBasis"
+    },
+    {
+     "kind": "structure",
+     "name": "HearingOutcome"
+    },
+    {
+     "kind": "def",
+     "name": "evalSmallClaims"
+    },
+    {
+     "kind": "inductive",
+     "name": "CommonProjResult"
+    },
+    {
+     "kind": "def",
+     "name": "commonProj"
+    },
+    {
+     "kind": "theorem",
+     "name": "hearing1_common_result_divergent_basis"
+    },
+    {
+     "kind": "def",
+     "name": "info4Join"
+    },
+    {
+     "kind": "theorem",
+     "name": "info4Join_comm"
+    },
+    {
+     "kind": "theorem",
+     "name": "info4Join_assoc"
+    },
+    {
+     "kind": "theorem",
+     "name": "info4Join_idem"
+    },
+    {
+     "kind": "theorem",
+     "name": "info4Join_blank_left"
+    },
+    {
+     "kind": "theorem",
+     "name": "info4Join_pos_neg_contested"
+    },
+    {
+     "kind": "def",
+     "name": "info4OfCounts"
+    },
+    {
+     "kind": "theorem",
+     "name": "exclusion_yields_blank_not_negOnly"
+    },
+    {
+     "kind": "inductive",
+     "name": "IssueVerdict"
+    },
+    {
+     "kind": "def",
+     "name": "finalizeIssue"
+    },
+    {
+     "kind": "theorem",
+     "name": "criminal_acquit_independent_of_civil_and_discipline"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.InputDerived"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp1ToOp4.lean",
+   "print_axioms_targets": [],
+   "sha256": "0ccf87288dfd4ee4ba47c57fd6cba765e5cf18657db7fe868ef8ba639119d2e9",
+   "size_bytes": 23916,
+   "theorem_count": 25,
+   "theorem_count_bol_convention": 25
+  },
+  {
+   "declarations": [
+    {
+     "kind": "structure",
+     "name": "AdminActValidity"
+    },
+    {
+     "kind": "def",
+     "name": "adminConfirmIllegalNotRevoked"
+    },
+    {
+     "kind": "theorem",
+     "name": "admin_illegal_not_revoked_orthogonal"
+    },
+    {
+     "kind": "inductive",
+     "name": "AdminArt74Ground"
+    },
+    {
+     "kind": "def",
+     "name": "evalAdminArt74"
+    },
+    {
+     "kind": "theorem",
+     "name": "admin_art74_separates_preserved_from_not_applicable"
+    },
+    {
+     "kind": "inductive",
+     "name": "PleaStage"
+    },
+    {
+     "kind": "structure",
+     "name": "PleaContext"
+    },
+    {
+     "kind": "inductive",
+     "name": "GuaranteeType"
+    },
+    {
+     "kind": "structure",
+     "name": "GuaranteeExerciseCtx"
+    },
+    {
+     "kind": "inductive",
+     "name": "GuaranteeLimitationAnchor"
+    },
+    {
+     "kind": "inductive",
+     "name": "ExpiryEffect"
+    },
+    {
+     "kind": "def",
+     "name": "evalPeriodExpiry"
+    },
+    {
+     "kind": "theorem",
+     "name": "period_kind_separates_limitation_from_preclusive"
+    },
+    {
+     "kind": "theorem",
+     "name": "guarantee_period_separated_from_preclusive"
+    },
+    {
+     "kind": "def",
+     "name": "intervalsOverlap"
+    },
+    {
+     "kind": "theorem",
+     "name": "diachronic_day3_vs_day6_no_conflict"
+    },
+    {
+     "kind": "structure",
+     "name": "WritePatch"
+    },
+    {
+     "kind": "def",
+     "name": "hasCollision"
+    },
+    {
+     "kind": "def",
+     "name": "patchWellFormed"
+    },
+    {
+     "kind": "def",
+     "name": "Combined"
+    },
+    {
+     "kind": "def",
+     "name": "UpdateSpec"
+    },
+    {
+     "kind": "theorem",
+     "name": "updateSpec_iff_noCollision_and_combined"
+    },
+    {
+     "kind": "def",
+     "name": "memList"
+    },
+    {
+     "kind": "def",
+     "name": "reviseState"
+    },
+    {
+     "kind": "def",
+     "name": "serialApply"
+    },
+    {
+     "kind": "theorem",
+     "name": "serialApply_eq_combined_of_noCollision"
+    },
+    {
+     "kind": "theorem",
+     "name": "smallestObstruction"
+    },
+    {
+     "kind": "def",
+     "name": "EffectiveExcl"
+    },
+    {
+     "kind": "def",
+     "name": "PendingExcl"
+    },
+    {
+     "kind": "def",
+     "name": "activeDocs"
+    },
+    {
+     "kind": "def",
+     "name": "pendingReviewDocs"
+    },
+    {
+     "kind": "theorem",
+     "name": "activeDocs_no_retroactive_leakage"
+    },
+    {
+     "kind": "theorem",
+     "name": "effectiveExcl_triple_guard_sound"
+    },
+    {
+     "kind": "inductive",
+     "name": "ArrivalKind"
+    },
+    {
+     "kind": "def",
+     "name": "classifyArrival"
+    },
+    {
+     "kind": "theorem",
+     "name": "stale_redelivery_separated_from_late_learned"
+    },
+    {
+     "kind": "structure",
+     "name": "NetDebt"
+    },
+    {
+     "kind": "def",
+     "name": "directedOffset"
+    },
+    {
+     "kind": "theorem",
+     "name": "directedOffset_preserves_direction"
+    },
+    {
+     "kind": "def",
+     "name": "effectiveHeadroom"
+    },
+    {
+     "kind": "theorem",
+     "name": "dual_cap_auditQ13_bound"
+    },
+    {
+     "kind": "inductive",
+     "name": "SanctionMeasure"
+    },
+    {
+     "kind": "def",
+     "name": "allowedOffsetPair"
+    },
+    {
+     "kind": "theorem",
+     "name": "cross_track_offset_rejected"
+    },
+    {
+     "kind": "def",
+     "name": "prefixLiquidityOK"
+    },
+    {
+     "kind": "def",
+     "name": "terminalBalance"
+    },
+    {
+     "kind": "theorem",
+     "name": "prefixLiquidity_implies_terminal_nonneg"
+    },
+    {
+     "kind": "theorem",
+     "name": "prefixLiquidity_strictly_stronger_than_terminal"
+    },
+    {
+     "kind": "def",
+     "name": "allocWaterfall"
+    },
+    {
+     "kind": "def",
+     "name": "sumNat"
+    },
+    {
+     "kind": "theorem",
+     "name": "waterfall_conservation"
+    },
+    {
+     "kind": "theorem",
+     "name": "waterfall_prefix_full_head"
+    },
+    {
+     "kind": "def",
+     "name": "ProtectedBisim"
+    },
+    {
+     "kind": "theorem",
+     "name": "protectedBisim_refl"
+    },
+    {
+     "kind": "theorem",
+     "name": "protectedBisim_symm"
+    },
+    {
+     "kind": "theorem",
+     "name": "protectedBisim_trans"
+    },
+    {
+     "kind": "theorem",
+     "name": "bisim_antitone_refinement"
+    },
+    {
+     "kind": "theorem",
+     "name": "bisim_non_recovery"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.InputDerived"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp5ToOp8.lean",
+   "print_axioms_targets": [],
+   "sha256": "69eaa8d7dc2f1abfedb963296cdf94d47715973f9ebb9ad0bbba4fe838654d4a",
+   "size_bytes": 28909,
+   "theorem_count": 23,
+   "theorem_count_bol_convention": 23
+  },
+  {
+   "declarations": [
+    {
+     "kind": "structure",
+     "name": "ProbDomain"
+    },
+    {
+     "kind": "def",
+     "name": "trajProb"
+    },
+    {
+     "kind": "def",
+     "name": "ReachablePrefix"
+    },
+    {
+     "kind": "theorem",
+     "name": "fixed_policy_reachable_kernel_iff"
+    },
+    {
+     "kind": "theorem",
+     "name": "all_lawful_policy_joint_reachable_iff"
+    },
+    {
+     "kind": "theorem",
+     "name": "causal_conditioning_and_jepa_noninterference"
+    },
+    {
+     "kind": "def",
+     "name": "natMax"
+    },
+    {
+     "kind": "def",
+     "name": "listMax"
+    },
+    {
+     "kind": "def",
+     "name": "sumMax"
+    },
+    {
+     "kind": "def",
+     "name": "RobustFunded"
+    },
+    {
+     "kind": "theorem",
+     "name": "robustFunded_iff_sumMax_le"
+    },
+    {
+     "kind": "theorem",
+     "name": "terminalBudget_10_fails_12_succeeds"
+    },
+    {
+     "kind": "structure",
+     "name": "NullIdeal"
+    },
+    {
+     "kind": "def",
+     "name": "AeEq"
+    },
+    {
+     "kind": "theorem",
+     "name": "per_policy_ae_kernel_iff"
+    },
+    {
+     "kind": "theorem",
+     "name": "measure_zero_not_erased_from_law_domain"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.InputDerived"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16ProbabilisticAndCost.lean",
+   "print_axioms_targets": [],
+   "sha256": "c64d2610cc6cc316108f1823181ec1c72087080c2a9561a309584e7f66bb7719",
+   "size_bytes": 11318,
+   "theorem_count": 7,
+   "theorem_count_bol_convention": 7
+  },
+  {
+   "declarations": [
+    {
+     "kind": "def",
+     "name": "noDup"
+    },
+    {
+     "kind": "def",
+     "name": "sumBy"
+    },
+    {
+     "kind": "def",
+     "name": "posPart"
+    },
+    {
+     "kind": "def",
+     "name": "intMax"
+    },
+    {
+     "kind": "def",
+     "name": "sumFinInt"
+    },
+    {
+     "kind": "theorem",
+     "name": "sumFinInt_add"
+    },
+    {
+     "kind": "theorem",
+     "name": "sumFinInt_zero"
+    },
+    {
+     "kind": "structure",
+     "name": "ThreeTrackHistory"
+    },
+    {
+     "kind": "structure",
+     "name": "UnifiedFiveTuple"
+    },
+    {
+     "kind": "structure",
+     "name": "DeptPlugin"
+    },
+    {
+     "kind": "def",
+     "name": "pluginMerge"
+    },
+    {
+     "kind": "def",
+     "name": "pluginEquiv"
+    },
+    {
+     "kind": "theorem",
+     "name": "pluginMerge_comm"
+    },
+    {
+     "kind": "theorem",
+     "name": "pluginMerge_assoc"
+    },
+    {
+     "kind": "theorem",
+     "name": "pluginMerge_idem"
+    },
+    {
+     "kind": "inductive",
+     "name": "TriVal"
+    },
+    {
+     "kind": "def",
+     "name": "triNot"
+    },
+    {
+     "kind": "def",
+     "name": "triAnd"
+    },
+    {
+     "kind": "def",
+     "name": "TriLe"
+    },
+    {
+     "kind": "theorem",
+     "name": "triLe_refl"
+    },
+    {
+     "kind": "theorem",
+     "name": "triLe_trans"
+    },
+    {
+     "kind": "def",
+     "name": "TriLeFn"
+    },
+    {
+     "kind": "def",
+     "name": "MonotoneTri"
+    },
+    {
+     "kind": "def",
+     "name": "botTri"
+    },
+    {
+     "kind": "def",
+     "name": "kleeneIter"
+    },
+    {
+     "kind": "theorem",
+     "name": "kleeneIter_le_any_prefixed"
+    },
+    {
+     "kind": "theorem",
+     "name": "kleeneIter_step_le"
+    },
+    {
+     "kind": "theorem",
+     "name": "kleene_finite_lfp_exists"
+    },
+    {
+     "kind": "def",
+     "name": "evalGeneralWithException"
+    },
+    {
+     "kind": "theorem",
+     "name": "exception_defeats_general_trival"
+    },
+    {
+     "kind": "def",
+     "name": "DefiniteConclusion"
+    },
+    {
+     "kind": "theorem",
+     "name": "definiteConclusion_unique"
+    },
+    {
+     "kind": "theorem",
+     "name": "incomplete_world_blocks_definite"
+    },
+    {
+     "kind": "def",
+     "name": "equiJoinRow"
+    },
+    {
+     "kind": "def",
+     "name": "equiJoin"
+    },
+    {
+     "kind": "theorem",
+     "name": "equiJoin_preserves_fibers"
+    },
+    {
+     "kind": "theorem",
+     "name": "pairwise_compat_not_global_compat_pool100"
+    },
+    {
+     "kind": "theorem",
+     "name": "conservative_abstraction_sound"
+    },
+    {
+     "kind": "theorem",
+     "name": "lossless_quotient_iff_unique_factor"
+    },
+    {
+     "kind": "def",
+     "name": "AgreeOn"
+    },
+    {
+     "kind": "def",
+     "name": "LocalPost"
+    },
+    {
+     "kind": "theorem",
+     "name": "localPost_eq_fullPost_of_frame_preserved"
+    },
+    {
+     "kind": "def",
+     "name": "IsWaterFillAlloc"
+    },
+    {
+     "kind": "theorem",
+     "name": "bankruptcy_art93_sequential_additivity"
+    },
+    {
+     "kind": "def",
+     "name": "SingleRefDom"
+    },
+    {
+     "kind": "def",
+     "name": "SingleRefRel"
+    },
+    {
+     "kind": "def",
+     "name": "singleRefQuotMap"
+    },
+    {
+     "kind": "theorem",
+     "name": "singleRef_quotient_bijection"
+    },
+    {
+     "kind": "structure",
+     "name": "PartialEquivRel"
+    },
+    {
+     "kind": "structure",
+     "name": "TotalEquivRel"
+    },
+    {
+     "kind": "def",
+     "name": "perToOptionEquiv"
+    },
+    {
+     "kind": "def",
+     "name": "optionEquivToPer"
+    },
+    {
+     "kind": "theorem",
+     "name": "partialEquiv_optionEquiv_roundtrip"
+    },
+    {
+     "kind": "structure",
+     "name": "WitnessedStep"
+    },
+    {
+     "kind": "theorem",
+     "name": "witnessedTrace_preserves_prefix"
+    },
+    {
+     "kind": "def",
+     "name": "appendProceduralAdmission"
+    },
+    {
+     "kind": "theorem",
+     "name": "procedural_admission_preserves_reality"
+    },
+    {
+     "kind": "def",
+     "name": "IsMinLengthWit"
+    },
+    {
+     "kind": "theorem",
+     "name": "nonempty_finite_wit_iff_exists_minimal_wit"
+    },
+    {
+     "kind": "def",
+     "name": "PerOutcomeCertified"
+    },
+    {
+     "kind": "def",
+     "name": "unionPosts"
+    },
+    {
+     "kind": "theorem",
+     "name": "merged_union_masks_empty_outcome"
+    },
+    {
+     "kind": "def",
+     "name": "CertNotObtained"
+    },
+    {
+     "kind": "def",
+     "name": "CertObtainedNotVerified"
+    },
+    {
+     "kind": "def",
+     "name": "CertVerified"
+    },
+    {
+     "kind": "theorem",
+     "name": "cert_three_state_disjoint_exhaustive"
+    },
+    {
+     "kind": "theorem",
+     "name": "closed_total_iff_complement_zero"
+    },
+    {
+     "kind": "theorem",
+     "name": "closed_total_5_55_vs_5_55_1"
+    },
+    {
+     "kind": "inductive",
+     "name": "StayBasis"
+    },
+    {
+     "kind": "theorem",
+     "name": "single_basis_removal_preserves_disjunctive_validity"
+    },
+    {
+     "kind": "def",
+     "name": "isStayedBool"
+    },
+    {
+     "kind": "def",
+     "name": "liftRetrial"
+    },
+    {
+     "kind": "theorem",
+     "name": "static_lossless_not_dynamic_lossless_stay_set"
+    },
+    {
+     "kind": "theorem",
+     "name": "common_witness_implies_indep_agg"
+    },
+    {
+     "kind": "theorem",
+     "name": "common_witness_64_combos_12_indep_false_positives"
+    },
+    {
+     "kind": "def",
+     "name": "evalArt31SignedFor"
+    },
+    {
+     "kind": "theorem",
+     "name": "art31_unread_does_not_rebut_and_trival_cases"
+    },
+    {
+     "kind": "structure",
+     "name": "MeritsStatusPair"
+    },
+    {
+     "kind": "def",
+     "name": "evalDuplicateDismissal"
+    },
+    {
+     "kind": "theorem",
+     "name": "new_merits_separated_from_existing_final_merits"
+    },
+    {
+     "kind": "def",
+     "name": "autoWithdrawEligible"
+    },
+    {
+     "kind": "theorem",
+     "name": "operative_deadline_guards_auto_withdraw"
+    },
+    {
+     "kind": "structure",
+     "name": "SeizureQueries"
+    },
+    {
+     "kind": "def",
+     "name": "evalSeizureQueries"
+    },
+    {
+     "kind": "theorem",
+     "name": "seizure_not_lifted_separated_from_still_effective"
+    },
+    {
+     "kind": "def",
+     "name": "feeUnitSatisfied"
+    },
+    {
+     "kind": "theorem",
+     "name": "feeUnit_exempt_and_reduction_balance"
+    }
+   ],
+   "imports": [
+    "JurisLean.UnifiedOntology2026.InputDerived"
+   ],
+   "lemma_count": 0,
+   "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16UnifiedKernel.lean",
+   "print_axioms_targets": [],
+   "sha256": "3dd35141e413a9313cc1c95d206b98e7785d1215a27d0400383f7de292d4fa7f",
+   "size_bytes": 44073,
+   "theorem_count": 37,
+   "theorem_count_bol_convention": 37
+  },
+  {
+   "declarations": [],
+   "imports": [
     "JurisLean.UnifiedV2.Composition",
     "JurisLean.UnifiedV2.FiniteContract",
     "JurisLean.UnifiedV2.Quantified"
@@ -76415,13 +78382,14 @@
     "JurisLean.ULM15IncrementalEmpiricalBanach",
     "JurisLean.ULM16TheoryComposition",
     "JurisLean.UnifiedModel",
+    "JurisLean.UnifiedOntology2026.All",
     "JurisLean.UnifiedV21.Audit"
    ],
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean.lean",
    "print_axioms_targets": [],
-   "sha256": "ba0524a11ffc21ef6ebfab184346e4f933d8bde1ba0bc986f9690d2004741bc5",
-   "size_bytes": 17057,
+   "sha256": "3524472936a00fc4448d1e89ba6fa74fd3b0b8337d7eb477a7a4b3688f78ed5b",
+   "size_bytes": 17098,
    "theorem_count": 0,
    "theorem_count_bol_convention": 0
   },
@@ -76433,7 +78401,7 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/lakefile.lean",
    "print_axioms_targets": [],
-   "sha256": "e4a2ff06df9f45205cbd9096bd71328aa47a6da522a3a674985ed7a9494f83ec",
+   "sha256": "fa947826c53af5b3f17acda769e93c3bcfbaefd0410cadc4851cbfebfca15b2d",
    "size_bytes": 183,
    "theorem_count": 0,
    "theorem_count_bol_convention": 0
@@ -76593,22 +78561,22 @@
  },
  "scope_summary": {
   "all_tracked_lean": {
-   "counted_declaration_count": 7745,
-   "file_count": 678,
+   "counted_declaration_count": 7892,
+   "file_count": 686,
    "lemma_count": 302,
-   "print_axioms_command_count": 7601,
-   "print_axioms_distinct_targets": 6774,
-   "theorem_count": 7443,
-   "theorem_count_bol_convention": 7310
+   "print_axioms_command_count": 7748,
+   "print_axioms_distinct_targets": 6921,
+   "theorem_count": 7590,
+   "theorem_count_bol_convention": 7457
   },
   "juris_lean_package": {
-   "counted_declaration_count": 7726,
-   "file_count": 663,
+   "counted_declaration_count": 7873,
+   "file_count": 671,
    "lemma_count": 295,
-   "print_axioms_command_count": 7601,
-   "print_axioms_distinct_targets": 6774,
-   "theorem_count": 7431,
-   "theorem_count_bol_convention": 7298
+   "print_axioms_command_count": 7748,
+   "print_axioms_distinct_targets": 6921,
+   "theorem_count": 7578,
+   "theorem_count_bol_convention": 7445
   },
   "ulm_import_closure": {
    "counted_declaration_count": 52,
@@ -77284,6 +79252,14 @@
    "proofs/lean/juris_lean/JurisLean/UnifiedChainAudit.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedFeedbackBridge.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedModel.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/All.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/AxiomsIndependence.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/CoreCounterexamples.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/InputDerived.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp1ToOp4.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp5ToOp8.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16ProbabilisticAndCost.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16UnifiedKernel.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/All.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/Audit.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/Composition.lean",
@@ -77960,6 +79936,14 @@
    "proofs/lean/juris_lean/JurisLean/UnifiedChainAudit.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedFeedbackBridge.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedModel.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/All.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/AxiomsIndependence.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/CoreCounterexamples.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/InputDerived.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp1ToOp4.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/OperatorsOp5ToOp8.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16ProbabilisticAndCost.lean",
+   "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16UnifiedKernel.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/All.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/Audit.lean",
    "proofs/lean/juris_lean/JurisLean/UnifiedV2/Composition.lean",
@@ -78006,17 +79990,17 @@
    "proofs/lean/juris_lean/JurisLean/ULMCoreCompAxiomAudit.lean"
   ]
  },
- "source_inventory_digest": "d13f3e9ead30896347cad0e65b4d2f1f69d29cc2ea8a18951558150707c391f8",
+ "source_inventory_digest": "8160425059d21053c5ef29dea9167e9415cb2d051147ecdc3b670af55157feb7",
  "status": "static_source_inventory_not_release_certificate",
  "subject": {
-  "branch": "proof/remaining-math-closure-20261109",
-  "commit": "3dd3130df24f639b7f884fe1d4fcb796a7940162",
-  "tree": "a98692209e249b69577523a92c64b4243c087a73"
+  "branch": "feat/lean-4.36-unified-l1-l2",
+  "commit": "3c33debf19931e7a4a42f6cd99921e5ef79df3bb",
+  "tree": "e375dc553a5bf9353b3efb508c0945c0aef3f8ac"
  },
  "subject_binding": {
   "binding": "BOUND_TO_SUBJECT",
   "files_diverging_from_subject": [],
-  "files_total": 678,
+  "files_total": 686,
   "rule": "every recorded sha256 must equal git show <subject>:<path>",
   "worktree_dirty_under_proofs": false
  },

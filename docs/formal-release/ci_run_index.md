@@ -10,7 +10,7 @@ without guessing where it came from.
 
 | run | conclusion | head sha | branch | event | jobs ok/total | artifacts | quoted in |
 |---|---|---|---|---|---|---|---|
-| 33946211096 | success | `2a1d33d` | main | push | 97/97 | 95 | AGENTS.md, FINAL_FORMAL_RELEASE_REPORT.md, FORMAL_RELEASE_REPORT.md, INDEX.md, MEGA_GOAL.md, README.md, README_CN.md, SEVEN_AXIS_LANDING_REPORT_20260911.md, evidence.md, icail_full_paper.md, main.md, main_cn.md |
+| 33946211096 | success | `2a1d33d` | main | push | 97/97 | 95 | AGENTS.md, FINAL_FORMAL_RELEASE_REPORT.md, FORMAL_RELEASE_REPORT.md, INDEX.md, MEGA_GOAL.md, README.md, README_EN.md, SEVEN_AXIS_LANDING_REPORT_20260911.md, evidence.md, icail_full_paper.md, main.md, main_cn.md |
 | 34512426708 | failure | `7af4e7e` | codex/ulm-business-root-20260910 | pull_request | 2/4 | 3 | ROOT_CONSTRUCTION_RECORD.md |
 | 34514241309 | failure | `9dcc498` | codex/ulm-business-root-20260910 | pull_request | 2/4 | 3 | ROOT_CONSTRUCTION_RECORD.md |
 | 34516894406 | failure | `17c1ea3` | codex/ulm-business-root-20260910 | pull_request | 2/4 | 3 | ROOT_CONSTRUCTION_RECORD.md |
@@ -18,7 +18,7 @@ without guessing where it came from.
 | 34519378180 | success | `88644bc` | codex/ulm-business-root-20260910 | pull_request | 4/4 | 4 | ROOT_CONSTRUCTION_RECORD.md |
 | 34519379252 | cancelled | `88644bc` | codex/ulm-business-root-20260910 | pull_request | 8/9 | 9 | ROOT_CONSTRUCTION_RECORD.md |
 | 34648379461 | success | `013aadb` | ci/ulm-seven-axis-20260911 | push | 6/7 | 7 | SEVEN_AXIS_LANDING_REPORT_20260911.md |
-| 34669383636 | success | `013aadb` | main | push | 6/7 | 7 | AGENTS.md, ALLOWED_CLAIMS.md, INDEX.md, README.md, README_CN.md, SEVEN_AXIS_LANDING_REPORT_20260911.md, authority_map.md, certificate_checker_boundary.md |
+| 34669383636 | success | `013aadb` | main | push | 6/7 | 7 | AGENTS.md, ALLOWED_CLAIMS.md, INDEX.md, README.md, README_EN.md, SEVEN_AXIS_LANDING_REPORT_20260911.md, authority_map.md, certificate_checker_boundary.md |
 | 35124268367 | success | `5084f25` | main | push | 7/8 | 10 | PROGRESS.md, baseline.md, review-of-gpt-report.md, 法律统一数学模型_四报告与跨仓审查_20260923.md |
 | 35819869335 | failure | `2d06da6` | main | push | 2/8 | 5 | PROGRESS.md, baseline.md, 法律统一数学模型_四报告与跨仓审查_20260923.md |
 | 35832550717 | failure | `1e0875c` | main | push | 2/8 | 5 | PROGRESS.md, baseline.md, review-of-gpt-report.md, 法律统一数学模型_四报告与跨仓审查_20260923.md |

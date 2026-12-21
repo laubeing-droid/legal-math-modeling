@@ -57,15 +57,8 @@ theorem mediator_step_eq_condStep [Fintype (PureProfile O)]
     (O.mixedToMediator ν n ss).bind
       (fun a => O.step (O.lastState ss) (O.castJointAction ss a)) =
       condStep ν O.pureStep O.init n ss := by
-  letI : Fintype (O.toCore.PureProfile) := by
-    simpa [ObsModel.toCore, ObsModelCore.PureProfile, PureProfile,
-      ObsModelCore.LocalStrategy, LocalStrategy,
-      ObsModelCore.InfoState, InfoState,
-      ObsModelCore.currentObs, currentObs] using
-      (inferInstance : Fintype (PureProfile O))
-  simpa [ObsModel.mixedToMediator, ObsModel.pureStep, ObsModel.castJointAction,
-    ObsModel.stepDist, ObsModel.runDistPure, ObsModel.toCore] using
-    (ObsModelCore.mediator_step_eq_condStep (O := O.toCore) ν n ss)
+  letI : Fintype (O.toCore.PureProfile) := (inferInstance : Fintype (PureProfile O))
+  exact ObsModelCore.mediator_step_eq_condStep (O := O.toCore) ν n ss
 
 /-- **Correlated realization theorem**: for any joint distribution `ν` over
 pure profiles, there exists a mediator `m` — producing correlated action
@@ -83,15 +76,8 @@ theorem correlated_realization [Finite (PureProfile O)]
           O.step (O.lastState ss) (O.castJointAction ss a)))
         O.init k =
       ν.bind (pureRun O.pureStep O.init k) := by
-  letI : Fintype (O.toCore.PureProfile) := by
-    simpa [ObsModel.toCore, ObsModelCore.PureProfile, PureProfile,
-      ObsModelCore.LocalStrategy, LocalStrategy,
-      ObsModelCore.InfoState, InfoState,
-      ObsModelCore.currentObs, currentObs] using
-      (inferInstance : Fintype (PureProfile O))
-  simpa [ObsModel.mixedToMediator, ObsModel.pureStep, ObsModel.castJointAction,
-    ObsModel.stepDist, ObsModel.runDist, ObsModel.runDistPure, ObsModel.toCore] using
-    (ObsModelCore.correlated_realization (O := O.toCore) ν k)
+  letI : Fintype (O.toCore.PureProfile) := (inferInstance : Fintype (PureProfile O))
+  exact ObsModelCore.correlated_realization (O := O.toCore) ν k
 
 end
 
@@ -136,9 +122,7 @@ theorem pureStep_eq (π : PureProfile O) (ss : List σ) :
     O.pureStep π ss =
       O.step (O.lastState ss)
         (fun i => O.currentObs_projectStates i ss ▸ π i (O.projectStates i ss)) := by
-  simpa [ObsModel.pureStep, ObsModel.toCore, ObsModel.castJointAction,
-    ObsModel.stepDist, ObsModel.jointActionDist, ObsModel.pureToBehavioral] using
-    (ObsModelCore.pureStep_eq (O := O.toCore) π ss)
+  exact ObsModelCore.pureStep_eq (O := O.toCore) π ss
 
 /-- Under PSAR, if two profiles produce nonzero transition at the same state
 trace and target, their step distributions are equal. -/
@@ -755,9 +739,7 @@ theorem runDist_eq_of_stepIndependence
           pushforward (O.stepDist (O.pureToBehavioral π) ss)
             (fun t => ss ++ [t])))) (k : Nat) :
     O.runDist k b = ν.bind (fun π => O.runDistPure k π) := by
-  simpa [ObsModel.runDist, ObsModel.runDistPure, ObsModel.stepDist,
-    ObsModel.pureToBehavioral, ObsModel.toCore] using
-    (ObsModelCore.runDist_eq_of_correlatedStepIndependence (O := O.toCore) ν b hStep k)
+  exact ObsModelCore.runDist_eq_of_correlatedStepIndependence (O := O.toCore) ν b hStep k
 
 /-- Under `PerStepPlayerRecall`, the pure-step action component for player `i`
 depends only on player `i`'s observation at obs-equivalent traces. -/
@@ -899,8 +881,7 @@ theorem mediator_product_of_product
       unfold ObsModel.mixedToMediator ObsModelCore.mixedToMediator
       have hρ' :
           reweightPMF ν (fun π => pureRun O.toCore.pureStep O.toCore.init n π ss) =
-            pmfPi ρ := by
-        simpa [w, ObsModel.pureStep, ObsModel.init, ObsModel.toCore] using hρ
+            pmfPi ρ := hρ
       have hbind := congrArg (fun q =>
         q.bind (fun π => O.toCore.jointActionDist (O.toCore.pureToBehavioral π) ss)) hρ'
       calc
@@ -1441,16 +1422,12 @@ private theorem mixedToMediator_eq_pmfPi_factor
         (reweightPMF (μ i)
           (fun πᵢ => pureRun (O.pureStep) O.init n (Function.update π₀ i πᵢ) ss))
         (fun πᵢ => πᵢ (O.projectStates i ss))) := by
-  letI : ∀ i, Fintype (O.toCore.InfoState i) := by
-    intro i
-    simpa [ObsModel.toCore, ObsModelCore.InfoState] using
-      (inferInstance : Fintype (O.InfoState i))
+  letI : ∀ i, Fintype (O.toCore.InfoState i) := fun i => (inferInstance : Fintype (O.InfoState i))
   have hDet : ObsModelCore.StepActionDeterminism O.toCore := by
     intro s t a a' hs hs'
     exact funext fun i => hPSAR s s t t a a' hs hs' (fun _ => rfl) (fun _ => rfl) i
-  simpa [ObsModel.mixedToMediator, ObsModel.toCore] using
-    (ObsModelCore.mixedToMediator_eq_pmfPi_factor
-      (O := O.toCore) hDet.toMassInvariant hDet.toSupportFactorization μ n ss h₀ hν₀)
+  exact ObsModelCore.mixedToMediator_eq_pmfPi_factor
+    (O := O.toCore) hDet.toMassInvariant hDet.toSupportFactorization μ n ss h₀ hν₀
 
 end KuhnMtoB
 
@@ -1900,20 +1877,9 @@ theorem kuhn_mixed_to_behavioral_semantic [∀ i o, Nonempty (Act i o)]
     ∃ β : BehavioralProfile O,
       O.runDist k β = (pmfPi μ).bind (O.runDistPure k) := by
   have hDet : ObsModelCore.StepActionDeterminism O.toCore := hPSAR.toStepActionDeterminism
-  simpa [ObsModel.toCore, ObsModelCore.runDist, ObsModel.runDist,
-    ObsModelCore.runDistPure, ObsModel.runDistPure,
-    ObsModelCore.stepDist, ObsModel.stepDist,
-    ObsModelCore.jointActionDist, ObsModel.jointActionDist,
-    ObsModelCore.castJointAction, ObsModel.castJointAction,
-    ObsModelCore.projectStates, ObsModel.projectStates,
-    ObsModelCore.projectStatesFrom, ObsModel.projectStatesFrom,
-    ObsModelCore.currentObs, ObsModel.currentObs,
-    ObsModelCore.pureToBehavioral, ObsModel.pureToBehavioral,
-    ObsModelCore.pureStep, ObsModel.pureStep,
-    ObsModelCore.init, ObsModel.init] using
-    (ObsModelCore.kuhn_mixed_to_behavioral_semantic (O := O.toCore)
-      hDet.toMassInvariant hDet.toSupportFactorization
-      (fun i => by simpa [ObsModel.ActionPosteriorLocal] using hLocal i) μ k)
+  exact ObsModelCore.kuhn_mixed_to_behavioral_semantic (O := O.toCore)
+    hDet.toMassInvariant hDet.toSupportFactorization
+    (fun i => by simpa [ObsModel.ActionPosteriorLocal] using hLocal i) μ k
 
 omit [∀ i, Fintype (O.InfoState i)] in
 /-- **Kuhn M→B under the weakest current syntactic condition**:
@@ -1932,28 +1898,14 @@ theorem kuhn_mixed_to_behavioral_trace
       O.runDist k β = (pmfPi μ).bind (O.runDistPure k) := by
   let hMass : ObsModelCore.StepMassInvariant O.toCore :=
     (hPSAR.toStepActionDeterminism).toMassInvariant
-  letI : ∀ j, Fintype (O.toCore.InfoState j) := by
-    intro j
-    simpa [ObsModel.toCore, ObsModelCore.InfoState] using
-      Fintype.ofFinite (O.InfoState j)
-  simpa [ObsModel.toCore, ObsModelCore.runDist, ObsModel.runDist,
-    ObsModelCore.runDistPure, ObsModel.runDistPure,
-    ObsModelCore.stepDist, ObsModel.stepDist,
-    ObsModelCore.jointActionDist, ObsModel.jointActionDist,
-    ObsModelCore.castJointAction, ObsModel.castJointAction,
-    ObsModelCore.projectStates, ObsModel.projectStates,
-    ObsModelCore.projectStatesFrom, ObsModel.projectStatesFrom,
-    ObsModelCore.currentObs, ObsModel.currentObs,
-    ObsModelCore.pureToBehavioral, ObsModel.pureToBehavioral,
-    ObsModelCore.pureStep, ObsModel.pureStep,
-    ObsModelCore.init, ObsModel.init] using
-    (ObsModelCore.kuhn_mixed_to_behavioral_of_obsLocal
-      (O := O.toCore) hMass
-      (obsLocalFeasibilityFull_toCore
-        (O := O)
-        (fun i => obsLocalFeasibilityFull_of_tracePlayerStepRecall
-          hPSAR i (hTPSR i)))
-      μ k)
+  letI : ∀ j, Fintype (O.toCore.InfoState j) := fun j => Fintype.ofFinite (O.InfoState j)
+  exact ObsModelCore.kuhn_mixed_to_behavioral_of_obsLocal
+    (O := O.toCore) hMass
+    (obsLocalFeasibilityFull_toCore
+      (O := O)
+      (fun i => obsLocalFeasibilityFull_of_tracePlayerStepRecall
+        hPSAR i (hTPSR i)))
+    μ k
 
 omit [∀ i, Fintype (O.InfoState i)] in
 /-- **Generalized Kuhn (M→B) under PSPR**: For any product distribution over

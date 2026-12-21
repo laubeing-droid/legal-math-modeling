@@ -129,10 +129,8 @@ theorem kuhn_behavioral_to_mixed
     (β : BehavioralProfile O) (k : Nat) :
     O.runDist k β =
       (O.behavioralToMixedJoint β).bind (fun π => O.runDistPure k π) := by
-  simpa [ObsModel.runDist, ObsModel.runDistPure, ObsModel.behavioralToMixedJoint,
-    ObsModel.behavioralToMixed, ObsModel.toCore] using
-    (ObsModelCore.kuhn_behavioral_to_mixed (O := O.toCore)
-      (hNontriv := O.noNontrivialInfoStateRepeat_toCore) β k)
+  exact ObsModelCore.kuhn_behavioral_to_mixed (O := O.toCore)
+    (hNontriv := O.noNontrivialInfoStateRepeat_toCore) β k
 
 end MainTheorem
 

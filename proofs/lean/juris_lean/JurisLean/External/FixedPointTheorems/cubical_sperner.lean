@@ -788,13 +788,12 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       exact Eq.congr_right rfl
     }
+    let s2 : Finset (Fin (k + 1) → SC2.G) := Finset.univ.filter (fun I => complete_simplex SC2 k I)
+    change Finset.card s2 = Finset.card {I | complete_boundary_face SC1 I}
     apply Finset.card_nbij f2
     {
       intro I hI
-      change I ∈ ({I | complete_simplex SC2 SC2.n I} : Finset (Fin (SC2.n + 1) → SC2.G)) at hI
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hI
-      change f2 I ∈ ({I | complete_boundary_face SC1 I} : Finset (Fin (k + 1) → SC1.G))
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [s2, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hI ⊢
       exact (hcomp I).mpr hI
     }
     {
@@ -804,9 +803,9 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       exact congrFun h5 i
     }
     {
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and]
+      simp only [s2, Finset.coe_filter, Finset.mem_univ, true_and]
       intro J
-      simp only [Set.mem_setOf_eq, Set.mem_image]
+      simp only [Set.mem_ofPred_eq, Set.mem_image]
       intro h3
       have h4 : ∃ I, f2 I = J := by {
         suffices h6 : ∀ i, ∃ ii, f1 ii = J i by {
@@ -822,10 +821,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       obtain ⟨I, h4⟩ := h4
       use I
-      refine ⟨?_, h4⟩
-      change I ∈ ({I | complete_simplex SC2 SC2.n I} : Finset (Fin (SC2.n + 1) → SC2.G))
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      exact (hcomp I).mp (h4 ▸ h3)
+      exact ⟨(hcomp I).mp (h4 ▸ h3), h4⟩
     }
   }
 

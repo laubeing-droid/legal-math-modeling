@@ -107,8 +107,10 @@
       "upstream_sha256": "1fdcd001a7583a87a72cbc25a5d7bb9a734ea71dc77ce314ba5c24db3ab5e041"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: prove deviation-distribution equality explicitly in IsCorrelatedEq_iff_IsCorrelatedEqFor_eu and IsCoarseCorrelatedEq_iff_IsCoarseCorrelatedEqFor_eu proof bodies (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Concepts.SolutionConcepts",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Concepts/SolutionConcepts.lean",
       "source": "gametheory",
@@ -300,8 +302,10 @@
       "upstream_sha256": "fbac3d68db71b7ef2989084653273d9ff63800b603fb55637a7e533500e676ae"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: delegate kuhn_behavioral_to_mixed directly to ObsModelCore.kuhn_behavioral_to_mixed without unfolding ObsModel.toCore (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Kuhn.BehavioralToMixed",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Kuhn/BehavioralToMixed.lean",
       "source": "gametheory",
@@ -343,8 +347,10 @@
       "upstream_sha256": "aee003a1b79b599e756119c4b4d1a5b0c5f6ec9eb463284122290d40777c5238"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: delegate ObsModel wrappers directly to ObsModelCore theorems without unfolding ObsModel.toCore (statements unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Theorems.Kuhn.CorrelatedRealization",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean",
       "source": "gametheory",

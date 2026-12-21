@@ -152,9 +152,8 @@ theorem step_environment (h : History T ι State Action) (ht : h.val.length < T)
     (a : G.core.JointActionAt h) :
     (G.core.step h a).map G.current = G.transition h (G.rawAction h ht a) := by
   change (G.step h a).map G.current = _
-  simp only [step, dif_pos ht, PMF.map_comp]
-  simpa only [Function.comp_def, current_advance] using
-    (PMF.map_id (G.transition h (G.rawAction h ht a)))
+  simp only [step, dif_pos ht, PMF.map_comp, Function.comp_def, current_advance]
+  exact PMF.map_id (G.transition h (G.rawAction h ht a))
 
 section Runs
 

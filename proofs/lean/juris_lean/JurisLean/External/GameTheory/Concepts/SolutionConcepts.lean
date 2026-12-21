@@ -306,37 +306,59 @@ def IsCoarseCorrelatedEqFor (G : KernelGame ι)
 theorem IsCorrelatedEq_iff_IsCorrelatedEqFor_eu (G : KernelGame ι)
     (μ : PMF (Profile G)) :
     G.IsCorrelatedEq μ ↔ G.IsCorrelatedEqFor G.euPref μ := by
+  have hdev : ∀ (who : ι) (dev : G.Strategy who → G.Strategy who),
+      G.toGameForm.recommendationDeviationFamily.deviate μ who dev =
+        G.unilateralDeviationDistribution μ who dev := by
+    intro who dev
+    simp only [GameForm.recommendationDeviationFamily, GameForm.deviateDistributionFn,
+      GameForm.deviateProfileFn, KernelGame.unilateralDeviationDistribution,
+      KernelGame.deviationDistribution, KernelGame.unilateralDeviation, KernelGame.toGameForm]
+    congr 1; funext σ; congr 1; funext i
+    by_cases hi : i = who <;> simp [Function.update, hi]
   constructor
+  · intro h
+    unfold IsCorrelatedEqFor GameForm.IsCorrelatedEqFor GameForm.IsDeviationEqFamilyFor
+      GameForm.NoProfitableProfileDeviationFor GameForm.NoProfitableDeviationFor
+    intro who dev
+    change G.correlatedEu (G.toGameForm.recommendationDeviationFamily.deviate μ who dev) who ≤
+      G.correlatedEu μ who
+    rw [hdev who dev]
+    exact h who dev
   · intro h who dev
-    simpa [IsCorrelatedEq, IsCorrelatedEqFor, KernelGame.euPref, KernelGame.correlatedEu,
-      KernelGame.unilateralDeviationDistribution, KernelGame.deviationDistribution,
-      GameForm.IsCorrelatedEqFor,
-      GameForm.deviateDistributionFn, GameForm.deviateProfileFn]
-      using h who dev
-  · intro h who dev
-    simpa [IsCorrelatedEq, IsCorrelatedEqFor, KernelGame.euPref, KernelGame.correlatedEu,
-      KernelGame.unilateralDeviationDistribution, KernelGame.deviationDistribution,
-      GameForm.IsCorrelatedEqFor,
-      GameForm.deviateDistributionFn, GameForm.deviateProfileFn]
-      using h who dev
+    have h' := h who dev
+    change G.correlatedEu (G.toGameForm.recommendationDeviationFamily.deviate μ who dev) who ≤
+      G.correlatedEu μ who at h'
+    rw [hdev who dev] at h'
+    exact h'
 
 /-- EU CCE is exactly CCE with `euPref`. -/
 theorem IsCoarseCorrelatedEq_iff_IsCoarseCorrelatedEqFor_eu (G : KernelGame ι)
     (μ : PMF (Profile G)) :
     G.IsCoarseCorrelatedEq μ ↔ G.IsCoarseCorrelatedEqFor G.euPref μ := by
+  have hdev : ∀ (who : ι) (s' : G.Strategy who),
+      G.toGameForm.constantDeviationProfileFamily.deviate μ who s' =
+        G.constantDeviationDistribution μ who s' := by
+    intro who s'
+    simp only [GameForm.constantDeviationProfileFamily, GameForm.constDeviateDistributionFn,
+      KernelGame.constantDeviationDistribution, KernelGame.deviationDistribution,
+      KernelGame.constantDeviation, KernelGame.toGameForm]
+    congr 1; funext σ; congr 1; funext i
+    by_cases hi : i = who <;> simp [Function.update, hi]
   constructor
+  · intro h
+    unfold IsCoarseCorrelatedEqFor GameForm.IsCoarseCorrelatedEqFor GameForm.IsDeviationEqFamilyFor
+      GameForm.NoProfitableProfileDeviationFor GameForm.NoProfitableDeviationFor
+    intro who s'
+    change G.correlatedEu (G.toGameForm.constantDeviationProfileFamily.deviate μ who s') who ≤
+      G.correlatedEu μ who
+    rw [hdev who s']
+    exact h who s'
   · intro h who s'
-    simpa [IsCoarseCorrelatedEq, IsCoarseCorrelatedEqFor, KernelGame.euPref,
-      KernelGame.correlatedEu, KernelGame.constantDeviationDistribution,
-      KernelGame.deviationDistribution,
-      GameForm.IsCoarseCorrelatedEqFor, GameForm.constDeviateDistributionFn]
-      using h who s'
-  · intro h who s'
-    simpa [IsCoarseCorrelatedEq, IsCoarseCorrelatedEqFor, KernelGame.euPref,
-      KernelGame.correlatedEu, KernelGame.constantDeviationDistribution,
-      KernelGame.deviationDistribution,
-      GameForm.IsCoarseCorrelatedEqFor, GameForm.constDeviateDistributionFn]
-      using h who s'
+    have h' := h who s'
+    change G.correlatedEu (G.toGameForm.constantDeviationProfileFamily.deviate μ who s') who ≤
+      G.correlatedEu μ who at h'
+    rw [hdev who s'] at h'
+    exact h'
 
 end KernelGame
 

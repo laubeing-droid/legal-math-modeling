@@ -102,7 +102,7 @@ theorem valid_correction_has_fixed_target {m : Nat} (s : Store m) (now : Instant
       intro feature label same
       simp only [correctedCell, replacement, LabelState.active.injEq] at same
       rcases same with ⟨rfl, rfl⟩
-      simpa only [identity.1, identity.2] using truth
+      simpa only [correctedCell, identity.1, identity.2] using truth
 
 theorem corrections_preserve_target {m : Nat} (s : Store m) (now : Instant)
     (permits : List (CorrectionPermit m)) (edit : Correction m) (target : Target m)
@@ -242,7 +242,7 @@ theorem approved_correction_repairs_target {m : Nat} (s : Store m) (now : Instan
   intro feature label same
   simp only [correctedCell, replacement, LabelState.active.injEq] at same
   rcases same with ⟨rfl, rfl⟩
-  simpa only [details.2.2.1, details.2.2.2] using truth
+  simpa only [correctedCell, details.2.2.1, details.2.2.2] using truth
 
 def twoPointProtocol : LearningProtocol :=
   ⟨⟨1, 2, 3, 4, 5, ⟨10⟩, ⟨1⟩⟩, 6, 7, 8, 9, 10, 11, 12, 1/10⟩

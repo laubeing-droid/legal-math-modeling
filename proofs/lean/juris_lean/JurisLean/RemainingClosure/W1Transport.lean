@@ -158,10 +158,14 @@ lemma coupling_supported {μ ν : Measure State} [IsProbabilityMeasure μ]
   have hn : ∀ᵐ s ∂ν, s ∈ square := (mem_ae_iff_prob_eq_one measurable_square).mpr hν
   have hmf : ∀ᵐ z ∂ρ, z.1 ∈ square := by
     apply (ae_map_iff measurable_fst.aemeasurable measurable_square).mp
-    simpa [hρ.1, square] using hm
+    rw [hρ.1]
+    filter_upwards [hm] with s hs
+    exact Set.mem_prod.mp hs
   have hns : ∀ᵐ z ∂ρ, z.2 ∈ square := by
     apply (ae_map_iff measurable_snd.aemeasurable measurable_square).mp
-    simpa [hρ.2, square] using hn
+    rw [hρ.2]
+    filter_upwards [hn] with s hs
+    exact Set.mem_prod.mp hs
   exact hmf.and hns
 
 lemma transported_cost {μ ν : Measure State} [IsProbabilityMeasure μ]

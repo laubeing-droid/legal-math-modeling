@@ -141,15 +141,15 @@ theorem finite_positive_support_truth_bridge
     by_contra hna
     have hle : ∀ b, (if truthEvent w b then p b else 0) ≤ p b := by
       intro b
-      by_cases hb : (w b).truth = true
-      · simp only [truthEvent, if_pos hb]
-        exact le_rfl
-      · simp only [truthEvent, if_neg hb]
+      by_cases hb : truthEvent w b = true
+      · rw [if_pos hb]
+      · rw [if_neg hb]
         exact le_of_lt (hpos b)
     have hlt : ∃ b, b ∈ (Finset.univ : Finset α) ∧
         (if truthEvent w b then p b else 0) < p b :=
       ⟨a, Finset.mem_univ a, by
-        simp only [truthEvent, if_neg hna]
+        have hna' : ¬ truthEvent w a = true := hna
+        rw [if_neg hna']
         exact hpos a⟩
     have hsum : (∑ b, (if truthEvent w b then p b else 0)) < ∑ b, p b :=
       Finset.sum_lt_sum (fun b _ => hle b) hlt
@@ -160,8 +160,7 @@ theorem finite_positive_support_truth_bridge
     have h1 : evMass p (truthEvent w) = ∑ b : α, p b := by
       unfold evMass
       refine Finset.sum_congr rfl (fun b _ => ?_)
-      simp only [truthEvent]
-      rw [if_pos (hA b)]
+      exact if_pos (show truthEvent w b = true from hA b)
     rw [h1, htotal]
 
 /-- §法律语义：桥的另一半——"非零概率"对应"支撑上真的存在这样一个状态"。
@@ -176,9 +175,9 @@ theorem finite_positive_support_truth_mass_iff
     by_contra hne
     have hall : ∀ b, (if truthEvent w b then p b else 0) = 0 := by
       intro b
-      by_cases hb : (w b).truth = true
+      by_cases hb : truthEvent w b = true
       · exact absurd hb (fun h => hne (Exists.intro b h))
-      · simp only [truthEvent, if_neg hb]
+      · exact if_neg hb
     have hz : evMass p (truthEvent w) = 0 := by
       unfold evMass
       refine Finset.sum_eq_zero ?_
@@ -188,14 +187,13 @@ theorem finite_positive_support_truth_mass_iff
   · intro ⟨a, ha⟩
     have hnonneg : ∀ b, 0 ≤ (if truthEvent w b then p b else 0) := by
       intro b
-      by_cases hb : (w b).truth = true
-      · simp only [truthEvent, if_pos hb]
+      by_cases hb : truthEvent w b = true
+      · rw [if_pos hb]
         exact le_of_lt (hpos b)
-      · simp only [truthEvent, if_neg hb]
-        exact le_rfl
+      · rw [if_neg hb]
     have hle := Finset.single_le_sum (fun b _ => hnonneg b) (Finset.mem_univ a)
-    have h1 : (if truthEvent w a then p a else 0) = p a := by
-      simp only [truthEvent, if_pos ha]
+    have h1 : (if truthEvent w a then p a else 0) = p a :=
+      if_pos (show truthEvent w a = true from ha)
     rw [h1] at hle
     show 0 < ∑ b, (if truthEvent w b then p b else 0)
     exact lt_of_lt_of_le (hpos a) hle

@@ -193,14 +193,14 @@ theorem formsB_append_formed {Rel : Type} [DecidableEq Rel]
     (L : Ledger Rel) (eventId : String) (rel r : Rel) :
     formsB (L ++ [formedRecord eventId rel]) r = if r = rel then true else formsB L r := by
   rw [formsB_append_record]
-  simp [formsStep, formedRecord, recordIsFormation, recordMentions]
+  by_cases h : r = rel <;> simp [formsStep, formedRecord, recordIsFormation, recordMentions, h]
 
 /-- 中文说明：终止记录对 π 的展开式。 -/
 theorem formsB_append_terminated {Rel : Type} [DecidableEq Rel]
     (L : Ledger Rel) (eventId : String) (rel r : Rel) :
     formsB (L ++ [terminatedRecord eventId rel]) r = if r = rel then false else formsB L r := by
   rw [formsB_append_record]
-  simp [formsStep, terminatedRecord, recordIsFormation, recordMentions]
+  by_cases h : r = rel <;> simp [formsStep, terminatedRecord, recordIsFormation, recordMentions, h]
 
 /-- 中文说明：**追加即成立**：在任意账本后追加 `r` 的成立记录，`r` 在投影下有效。 -/
 theorem projection_append_form {Rel : Type} [DecidableEq Rel]

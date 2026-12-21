@@ -706,7 +706,7 @@ theorem recursion_ibp_nat (n m : ℕ) (x : ℝ) :
         - ((m : ℝ) + 1) * (t ^ (n + 1) * (1 - t) ^ m) := by
     rw [← hIA, ← hIB]
     exact (intervalIntegral.integral_sub hIIA hIIB).symm
-  have hf0 : ((fun y => y ^ (n + 1) * (1 - y) ^ (m + 1)) (0:ℝ)) = 0 := by simp
+  have hf0 : (0 : ℝ) ^ (n + 1) * (1 - 0) ^ (m + 1) = 0 := by simp
   rw [hL, hFT, hf0, sub_zero]
 
 /-- 半整数格：t^{n+1}√t 的导数（归纳，无 ℕ 减法）。 -/
@@ -1267,7 +1267,7 @@ theorem betaB_lower (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     exact hkey
   have hge0L : (0:ℝ) ≤ (∫ t in (0:ℝ)..(1 / 4), betaDens a b t) := by
     have h := intervalIntegral.integral_mono_on (by norm_num)
-      ((by exact intervalIntegral.intervalIntegrable_const :
+      ((by exact intervalIntegrable_const :
         IntervalIntegrable (fun _ : ℝ => (0:ℝ)) MeasureTheory.volume 0 (1 / 4))) hintL
       (by intro t ht
           exact mul_nonneg (Real.rpow_nonneg ht.1 (a - 1))
@@ -1275,7 +1275,7 @@ theorem betaB_lower (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     simpa using h
   have hge0R : (0:ℝ) ≤ (∫ t in (3 / 4:ℝ)..1, betaDens a b t) := by
     have h := intervalIntegral.integral_mono_on (by norm_num)
-      ((by exact intervalIntegral.intervalIntegrable_const :
+      ((by exact intervalIntegrable_const :
         IntervalIntegrable (fun _ : ℝ => (0:ℝ)) MeasureTheory.volume (3 / 4) 1)) hintR
       (by intro t ht
           exact mul_nonneg (Real.rpow_nonneg (le_trans (by norm_num) ht.1) (a - 1))
@@ -1290,7 +1290,7 @@ theorem betaB_lower (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       ring
     rw [← hc]
     exact intervalIntegral.integral_mono_on (by norm_num)
-      intervalIntegral.intervalIntegrable_const hintM hpt
+      intervalIntegrable_const hintM hpt
   have htotal : (∫ t in (0:ℝ)..1, betaDens a b t)
       = (∫ t in (0:ℝ)..(1 / 4), betaDens a b t)
         + ((∫ t in (1 / 4:ℝ)..(3 / 4), betaDens a b t)

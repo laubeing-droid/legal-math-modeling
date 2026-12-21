@@ -262,7 +262,7 @@ theorem bounds_gate_checks_every_actual_domain {m : Nat}
     (List.mem_map.mpr ⟨block, member, rfl⟩)
   have valid := checked block member
   simp only [blockValid, Bool.and_eq_true] at valid
-  exact ⟨by simpa [domainStatistics, DomainStatistics.acceptable] using metric,
+  exact ⟨of_decide_eq_true (by simpa [domainStatistics, DomainStatistics.acceptable] using metric),
     valid.2⟩
 
 -- This is a consequence of the actual executable gate on a common confidence

@@ -20,10 +20,6 @@ private theorem dependentPairPMF_apply
   simp only [dependentPairPMF, PMF.bind_apply, PMF.pure_apply, Prod.mk.injEq]
   rw [tsum_eq_single b]
   · simp [mul_ite]
-    rw [tsum_eq_single c]
-    · simp
-    · intro c' different
-      simp [Ne.symm different]
   · intro b' different
     simp [Ne.symm different]
 

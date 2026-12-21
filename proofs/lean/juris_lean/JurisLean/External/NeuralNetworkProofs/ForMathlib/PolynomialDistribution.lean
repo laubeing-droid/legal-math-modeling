@@ -102,16 +102,20 @@ private lemma integral_mul_poly_eq_sum {d : ℕ} (c : Fin (d + 1) → ℝ)
       = ∑ k : Fin (d + 1), c k * y ^ (k : ℕ)) :
     ∫ y, g y * (∑ k : Fin (d + 1), Polynomial.C (c k) * Polynomial.X ^ (k : ℕ)).eval y
       = ∑ k : Fin (d + 1), c k * ∫ y, y ^ (k : ℕ) * g y := by
-  calc ∫ y, g y * (∑ k : Fin (d + 1), Polynomial.C (c k) * Polynomial.X ^ (k : ℕ)).eval y
-      = ∫ y, ∑ k : Fin (d + 1), c k * (y ^ (k : ℕ) * g y) := by
-        congr 1; funext y; rw [hpeval]; rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl; intro k _; ring
-    _ = ∑ k : Fin (d + 1), ∫ y, c k * (y ^ (k : ℕ) * g y) := by
-        rw [MeasureTheory.integral_finsetSum]
-        intro k _
-        exact (integrable_pow_mul hg hgc k).const_mul (c k)
-    _ = ∑ k : Fin (d + 1), c k * ∫ y, y ^ (k : ℕ) * g y := by
-        apply Finset.sum_congr rfl; intro k _; rw [integral_const_mul]
+  have hfun :
+      (fun y => g y * (∑ k : Fin (d + 1), Polynomial.C (c k) * Polynomial.X ^ (k : ℕ)).eval y)
+      = fun y => ∑ k : Fin (d + 1), c k * (y ^ (k : ℕ) * g y) := by
+    funext y
+    rw [hpeval, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
+  rw [hfun, MeasureTheory.integral_finsetSum]
+  · apply Finset.sum_congr rfl
+    intro k _
+    rw [integral_const_mul]
+  · intro k _
+    exact (integrable_pow_mul hg hgc k).const_mul (c k)
 
 set_option maxHeartbeats 1600000 in
 /-- Distributional characterization of polynomials of degree `≤ d`: if a locally integrable

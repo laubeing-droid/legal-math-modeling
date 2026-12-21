@@ -186,7 +186,9 @@ theorem trajectory_weight_one (m : Control S A) (π : Policy m)
     ∑ x : Trace S n, trajectoryWeight m π n h s x = 1 := by
   classical
   induction n generalizing h s with
-  | zero => simp [trajectoryWeight, Trace]
+  | zero =>
+      change ∑ _ : PUnit, (1 : ℝ) = 1
+      simp
   | succ n ih =>
       by_cases hn : (m.legal (n + 1) s).Nonempty
       · change (∑ x : S × Trace S n, trajectoryWeight m π (n + 1) h s x) = 1
@@ -220,7 +222,9 @@ theorem trajectory_expectation_eq_policy_value (m : Control S A)
     trajectoryExpectation m r g π n h s = policyValue m r g π n h s := by
   classical
   induction n generalizing h s with
-  | zero => simp [trajectoryExpectation, trajectoryWeight, realizedReturn, policyValue, Trace]
+  | zero =>
+      change ∑ _ : PUnit, (1 : ℝ) * g s = g s
+      simp
   | succ n ih =>
       by_cases hn : (m.legal (n + 1) s).Nonempty
       · let a := (π n h s hn).val

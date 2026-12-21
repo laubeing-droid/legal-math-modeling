@@ -384,16 +384,14 @@ def DerivTree.height {Leaf : Type} : {r : Nat} → DerivTree Leaf r → Nat
   | _, .leaf _ => 0
   | _, .step _ _ k _ _ ch => 1 + finMax k (fun i => (ch i).height)
 
+/-- Concatenation of a finite indexed family of lists. -/
+def finConcat {α : Type} : (k : Nat) → (Fin k → List α) → List α
+  | 0, _ => []
+  | k + 1, f => f ⟨0, Nat.zero_lt_succ k⟩ ++ finConcat k (fun i => f i.succ)
+
 def DerivTree.leaves {Leaf : Type} : {r : Nat} → DerivTree Leaf r → List Leaf
   | _, .leaf item => [item]
-  | _, .step _ _ _ _ _ ch => collect ch
-where
-  collect {Leaf : Type} : {k : Nat} → {cr : Fin k → Nat} →
-      ((i : Fin k) → DerivTree Leaf (cr i)) → List Leaf
-    | 0, _, _ => []
-    | _ + 1, cr, ch =>
-        (ch ⟨0, Nat.zero_lt_succ _⟩).leaves ++
-          collect (cr := fun i => cr i.succ) (fun i => ch i.succ)
+  | _, .step _ _ k _ _ ch => finConcat k (fun i => (ch i).leaves)
 
 def DerivTree.allLeaves {Leaf : Type} (P : Leaf → Prop) : {r : Nat} → DerivTree Leaf r → Prop
   | _, .leaf item => P item

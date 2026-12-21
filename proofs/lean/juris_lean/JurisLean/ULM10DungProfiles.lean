@@ -52,8 +52,8 @@ theorem resolveToDefeatAF_wellFormed
   rcases (mem_resolveDefeat_iff.mp hp) with ⟨a, ha, _, hx, hy⟩
   have hendpoints := input.attackEndpoints a ha
   constructor
-  · simpa [← hx] using hendpoints.1
-  · simpa [← hy] using hendpoints.2
+  · simpa [resolveToDefeatAF, ← hx] using hendpoints.1
+  · simpa [resolveToDefeatAF, ← hy] using hendpoints.2
 
 def attackers (af : DefeatAF) (a : ArgId) : Finset ArgId :=
   af.args.filter (fun b => (b, a) ∈ af.defeats)

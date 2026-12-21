@@ -51,8 +51,8 @@ lemma measurable_gluePrefix (n : ℕ) : Measurable (gluePrefix (S := S) n) := by
   classical
   refine Measurable.of_eval (fun i => ?_)
   by_cases hi : (i : ℕ) ≤ n
-  · simpa only [gluePrefix,dif_pos hi] using
-      (measurable_pi_apply (⟨i,Finset.mem_Iic.mpr hi⟩ : Finset.Iic n)).comp measurable_fst
+  · simpa only [gluePrefix, dif_pos hi, Function.comp_def] using
+      (measurable_pi_apply (⟨i, Finset.mem_Iic.mpr hi⟩ : Finset.Iic n)).comp measurable_fst
   · simpa only [gluePrefix,dif_neg hi] using
       (measurable_snd : Measurable (Prod.snd : StatePrefix S n × S → S))
 
@@ -162,7 +162,6 @@ lemma prefixLaw_succ (μ : Measure (H × Θ)) [IsProbabilityMeasure μ] (n : ℕ
     (prefixLaw D μ n ⊗ₘ chain D n).map (gluePrefix n) = prefixLaw D μ (n+1) := by
   have h := congrArg (fun η : Measure (Prefix H Θ n × (H × Θ)) =>
     η.map (gluePrefix n)) (complete_prefix_joint D μ n)
-  dsimp only at h
   rw [Measure.map_map (measurable_gluePrefix n) (by fun_prop)] at h
   have glue : gluePrefix n ∘ (fun p : ℕ → H × Θ => (frestrictLe n p,p (n+1))) =
       frestrictLe (n+1) := funext (gluePrefix_restrict n)

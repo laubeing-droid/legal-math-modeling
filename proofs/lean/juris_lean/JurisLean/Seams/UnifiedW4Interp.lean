@@ -434,7 +434,6 @@ theorem resolved_omits_inferior (pairs : List PriorityPair)
   have hany : pool.any
       (fun s => decide (s ≠ y) && hasPriorityB pairs s.candId y.candId) = true := by
     refine List.any_eq_true.mpr ⟨x, hx, ?_⟩
-    dsimp only
     rw [decide_eq_true_iff.mpr hxy, h2]
     rfl
   rw [hany] at hpred

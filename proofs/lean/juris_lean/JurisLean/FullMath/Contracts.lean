@@ -2878,7 +2878,7 @@ def coversPoints (points : List String) (props : List (String × String)) : Prop
 checked by structural recursion over the name's characters (no opaque
 string-search primitives). -/
 def prefixDl (name : String) : Bool :=
-  match name.data with
+  match name.toList with
   | 'd' :: 'l' :: '-' :: _ => true
   | _ => false
 

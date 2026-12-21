@@ -75,7 +75,8 @@ theorem equicorrelated_mean_variance
     calc
       variance (empiricalMean X) μ =
           variance (fun ω => ∑ i, X i ω) μ * ((n : ℝ)⁻¹) ^ 2 := by
-        simpa only [empiricalMean, div_eq_mul_inv] using
+        change variance (fun ω => (∑ i, X i ω) / (n : ℝ)) μ = _
+        simpa only [div_eq_mul_inv] using
           variance_mul_const ((n : ℝ)⁻¹) (fun ω => ∑ i, X i ω) μ
       _ = v * (1 + ((n : ℝ) - 1) * r) / (n : ℝ) := by
         rw [variance_fun_sum (μ := μ) (X := X) hLp, hsum]

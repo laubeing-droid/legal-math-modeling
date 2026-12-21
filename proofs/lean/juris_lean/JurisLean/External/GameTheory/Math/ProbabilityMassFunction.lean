@@ -126,7 +126,7 @@ noncomputable def pmfCond (μ : PMF α) (E : α → Prop)
 @[simp] theorem pmfCond_apply (μ : PMF α) (E : α → Prop)
     (h : pmfMass (μ := μ) E ≠ 0) (a : α) :
     pmfCond (μ := μ) E h a = pmfMask (μ := μ) E a / pmfMass (μ := μ) E := by
-  simp [pmfCond, pmfMass, div_eq_mul_inv]
+  simp [pmfCond, pmfMass, PMF.normalize_apply, div_eq_mul_inv]
 
 theorem pmfCond_ne_zero_implies
     (μ : PMF α) (E : α → Prop)
@@ -499,7 +499,6 @@ theorem condOn_apply
     if proj a = b then μ a / pushforward μ proj b else 0
   rw [dif_pos hs]
   simp [pushforward, PMF.map_apply, Set.indicator, div_eq_mul_inv, eq_comm]
-  rfl
 
 theorem bind_pushforward_condOn
     {β : Type*} [Finite α] [Finite β]

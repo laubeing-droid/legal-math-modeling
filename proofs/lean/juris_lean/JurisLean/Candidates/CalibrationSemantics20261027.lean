@@ -37,7 +37,7 @@ theorem q05_1_conditional_brier_decomposition {Ω : Type*} [m₀ : MeasurableSpa
     have squareY : Integrable (Y ^ 2) μ := hY.integrable_sq
     have product : Integrable (2 * Y * p) μ := by
       rw [mul_assoc]
-      exact (memLp_one_iff_integrable.1 <| hp.mul hY).const_mul _
+      exact (memLp_one_iff_integrable.1 <| hY.mul hp).const_mul _
     have squareP : Integrable (p ^ 2) μ := hp.integrable_sq
     filter_upwards [condExp_add (m := m) (squareY.sub product) squareP,
       condExp_sub (m := m) squareY product,

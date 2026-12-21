@@ -520,6 +520,7 @@ lemma child_map_inj {hn1 : n1 + 1 = SC.n }: Function.Injective (@child_map SC n1
   rw [← child_map_applied SC v2]
   rwa [h1]
   exact hn1
+  exact hn1
 }
 
 lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
@@ -743,6 +744,8 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
             rw [← hk1]
             rfl
           }
+          change ↑(I (Fin.ofNat (k + 1) i) j) ≤ ↑(I (Fin.ofNat (k + 1) (i + 1)) j) ∧
+            ↑(I (Fin.last k) j) ≤ ↑(I 0 j) + 1
           rw [← h6, ← h6, ←h6, ← h6]
           exact h4 (Fin.ofNat _ j.1)
         }
@@ -789,10 +792,8 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
     apply Finset.card_nbij f2
     {
       intro I hI
-      have hI' : complete_simplex SC2 SC2.n I :=
-        (Finset.mem_filter.mp (Finset.mem_coe.mp hI)).2
-      exact Finset.mem_coe.mpr
-        (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hcomp I).mpr hI'⟩)
+      rw [Finset.mem_coe, Finset.mem_filter] at hI ⊢
+      exact ⟨Finset.mem_univ _, (hcomp I).mpr hI.2⟩
     }
     {
       intro I1 h41 I2 h42 h5
@@ -820,8 +821,8 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       obtain ⟨I, h4⟩ := h4
       use I
       simp only [h4, and_true]
-      exact Finset.mem_coe.mpr (Finset.mem_filter.mpr
-        ⟨Finset.mem_univ I, (hcomp I).mp (h4 ▸ h3)⟩)
+      rw [Finset.mem_coe, Finset.mem_filter]
+      exact ⟨Finset.mem_univ I, (hcomp I).mp (h4 ▸ h3)⟩
     }
   }
 

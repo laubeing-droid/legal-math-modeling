@@ -101,7 +101,7 @@ private instance volume_noAtoms : NoAtoms (volume : Measure ℝ) := by
       intro a b hab
       exact ENNReal.toReal_mono
         (ne_top_of_le_ne_top hu_ne_top (measure_mono Set.inter_subset_left))
-        (measure_mono (Set.inter_subset_inter_left u (Set.Iic_subset_Iic.mpr hab)))
+        (measure_mono (Set.inter_subset_inter_right u (Set.Iic_subset_Iic.mpr hab)))
     have hf_diff : ∀ {a b : ℝ}, a ≤ b → f b - f a ≤ b - a := by
       intro a b hab
       have hsub : u ∩ Iic b ⊆ (u ∩ Iic a) ∪ Ioc a b := by

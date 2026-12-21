@@ -97,8 +97,8 @@ private theorem continuous_loss (x : Fin d → ℚ) (y : Bool) :
 
 private theorem convexOn_loss (x : Fin d → ℚ) (y : Bool) :
     ConvexOn ℝ univ (loss x y) := by
-  simpa only [loss, Set.preimage_univ, Function.comp_def] using
-    strictConvexOn_softplus.convexOn.comp_linearMap (signedScore x y)
+  convert (strictConvexOn_softplus.convexOn.comp_linearMap (signedScore x y)) using 1
+  simp
 
 def empiricalLoss (X : Fin n → Fin d → ℚ) (Y : Fin n → Bool)
     (β : Parameter d) : ℝ :=
@@ -111,8 +111,14 @@ private theorem empiricalLoss_nonneg (X : Fin n → Fin d → ℚ)
 
 private theorem continuous_empiricalLoss (X : Fin n → Fin d → ℚ)
     (Y : Fin n → Bool) : Continuous (empiricalLoss X Y) := by
-  exact continuous_const.mul
-    (continuous_finset_sum _ fun i hi => continuous_loss (X i) (Y i))
+  have hsum : ∀ s : Finset (Fin n), Continuous (fun β => ∑ i ∈ s, loss (X i) (Y i) β) := by
+    intro s
+    classical
+    induction s using Finset.induction_on with
+    | empty => simpa using continuous_const
+    | @insert a s ha ih =>
+      simpa [Finset.sum_insert ha] using (continuous_loss (X a) (Y a)).add ih
+  exact continuous_const.mul (hsum Finset.univ)
 
 private theorem convexOn_empiricalLoss (X : Fin n → Fin d → ℚ)
     (Y : Fin n → Bool) : ConvexOn ℝ univ (empiricalLoss X Y) := by

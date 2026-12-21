@@ -17,15 +17,15 @@ namespace JurisLean.Candidates.U04_2OriginalObservationInstances20261101
 local instance : MeasurableSpace Bool := ⊤
 
 theorem fixed_bernoulli_true_mass (theta : ℝ) (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
-    bernoulliMeasure theta h0 h1 {true} = ENNReal.ofReal theta := by
-  unfold bernoulliMeasure
+    BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1 {true} = ENNReal.ofReal theta := by
+  unfold BernoulliMeanInstance20261031.bernoulliMeasure
   rw [PMF.toMeasure_apply_singleton _ true (by trivial), PMF.bernoulli_apply]
   rfl
 
 private theorem fixed_bernoulli_probability (theta : ℝ)
     (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
-    IsProbabilityMeasure (bernoulliMeasure theta h0 h1) := by
-  unfold bernoulliMeasure
+    IsProbabilityMeasure (BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1) := by
+  unfold BernoulliMeanInstance20261031.bernoulliMeasure
   infer_instance
 
 /-- L99: the declared Bernoulli success marginal, on the given observation space. -/
@@ -69,7 +69,7 @@ theorem ten_independent_of_declared_marginals {Ω : Type*} [MeasurableSpace Ω]
 
 def tenIndependentLaw (theta : ℝ) (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
     Measure (Fin 10 → Bool) :=
-  Measure.pi (fun _ : Fin 10 => bernoulliMeasure theta h0 h1)
+  Measure.pi (fun _ : Fin 10 => BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1)
 
 theorem ten_independent_law_probability (theta : ℝ)
     (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
@@ -80,18 +80,18 @@ theorem ten_independent_law_probability (theta : ℝ)
 
 theorem ten_copies_all_success_likelihood (theta : ℝ)
     (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
-    (bernoulliMeasure theta h0 h1).real
+    (BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1).real
       {w : Bool | ∀ _ : Fin 10, w = true} = theta := by
   letI := fixed_bernoulli_probability theta h0 h1
   exact ten_copies_of_declared_marginal theta h0 h1
-    (bernoulliMeasure theta h0 h1) id measurable_id
+    (BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1) id measurable_id
     (by simpa using fixed_bernoulli_true_mass theta h0 h1)
 
 theorem ten_independent_all_success_likelihood (theta : ℝ)
     (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
     (tenIndependentLaw theta h0 h1).real
       {w : Fin 10 → Bool | ∀ i, w i = true} = theta ^ 10 := by
-  let nu := bernoulliMeasure theta h0 h1
+  let nu := BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1
   letI : IsProbabilityMeasure nu := fixed_bernoulli_probability theta h0 h1
   have hind : iIndepFun (fun i : Fin 10 => fun w : Fin 10 → Bool => w i)
       (Measure.pi (fun _ : Fin 10 => nu)) :=
@@ -117,7 +117,7 @@ theorem ten_independent_all_success_likelihood (theta : ℝ)
 /-- L99/L131: the observation object is the same ten-coordinate tuple space. -/
 def tenCopiedObservationLaw (theta : ℝ) (h0 : 0 ≤ theta) (h1 : theta ≤ 1) :
     Measure (Fin 10 → Bool) :=
-  (bernoulliMeasure theta h0 h1).map (fun b : Bool => fun _ : Fin 10 => b)
+  (BernoulliMeanInstance20261031.bernoulliMeasure theta h0 h1).map (fun b : Bool => fun _ : Fin 10 => b)
 
 /-- L131: wrong copied/IID mechanisms give different actual observation laws;
 this is distinct from target ambiguity under one identical observation law. -/
@@ -137,7 +137,7 @@ theorem copied_and_independent_observation_laws_differ :
       (measurableSet_singleton true).preimage (measurable_pi_apply i))
   have hcopy :
       (tenCopiedObservationLaw (1 / 2) (by norm_num) (by norm_num)).real event = 1 / 2 := by
-    change (((bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)).map
+    change (((BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)).map
       (fun b : Bool => fun _ : Fin 10 => b)) event).toReal = 1 / 2
     rw [Measure.map_apply hrep hEvent]
     exact ten_copies_all_success_likelihood (1 / 2) (by norm_num) (by norm_num)
@@ -157,17 +157,17 @@ No claim that model labels certify the identity of real-world observations. -/
 theorem ten_distinct_labels_shared_cause :
     Function.Injective (fun i : Fin 10 => i) ∧
     ¬ iIndepFun (fun _ : Fin 10 => (id : Bool → Bool))
-      (bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) := by
+      (BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) (by norm_num) (by norm_num)) := by
   refine ⟨fun _ _ h => h, ?_⟩
   have h0 : 0 ≤ (1 / 2 : ℝ) := by norm_num
   have h1 : (1 / 2 : ℝ) ≤ 1 := by norm_num
   letI := fixed_bernoulli_probability (1 / 2) h0 h1
   intro hi
   have hp := ten_independent_of_declared_marginals (1 / 2) h0 h1
-    (bernoulliMeasure (1 / 2) h0 h1)
+    (BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) h0 h1)
     (fun _ : Fin 10 => (id : Bool → Bool)) (fun _ => measurable_id) hi
     (fun _ => by simpa using fixed_bernoulli_true_mass (1 / 2) h0 h1)
-  change (bernoulliMeasure (1 / 2) h0 h1).real
+  change (BernoulliMeanInstance20261031.bernoulliMeasure (1 / 2) h0 h1).real
     {w : Bool | ∀ _ : Fin 10, w = true} = (1 / 2 : ℝ) ^ 10 at hp
   rw [ten_copies_all_success_likelihood] at hp
   norm_num at hp

@@ -774,8 +774,10 @@
       "upstream_sha256": "77698da7a6ca8d915e97a3b91cd2fc836b9412ce1b28279dfcf8fe09616fe5c5"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Mathlib v4.36.0 PMF.normalize_apply simp attribute and condOn_apply redundant rfl cleanup in proof bodies (all theorem headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Math.ProbabilityMassFunction",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Math/ProbabilityMassFunction.lean",
       "source": "gametheory",
@@ -934,8 +936,10 @@
       "upstream_sha256": "c9ee9d5b6ce22a8d84d1b391f7a77de2e12a5a13c5cb12f723b61e287436269a"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 proof body compatibility in child_map_inj (discharge second hn1 side goal) and strong_cubical_sperner (explicit Fin (k + 1) change before rw and rw [Finset.mem_coe, Finset.mem_filter] to reuse ambient DecidablePred; all lemma/theorem headers unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.FixedPointTheorems.cubical_sperner",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/FixedPointTheorems/cubical_sperner.lean",
       "source": "fixedpoint",

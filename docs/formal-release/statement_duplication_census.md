@@ -5,9 +5,9 @@
 Counts theorem/lemma headers whose normalised statement types are byte-identical across two declarations in the JurisLean package. A match is literal duplication only; the tool cannot see a restatement that unfolds a definition, so a zero is evidence about verbatim overlap, not about substantive overlap.
 
 - files scanned: 671
-- theorem/lemma headers read: 8048
-- distinct statement types: 7976
-- statement types declared more than once: 71
+- theorem/lemma headers read: 8051
+- distinct statement types: 7978
+- statement types declared more than once: 72
 - of those spanning module families: 3
 
 ## Across module families (3)
@@ -16,7 +16,7 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `(r : ℚ) : max r 0 - max (-r) 0 = r` — `FullMath/GenericKernels.lean:94` (FullMath/clipped_conservation), `BusinessRelationsDelta.lean:21` (root/other/split_residual_identity)
 - `(α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (w l : ℕ) : (Real.Gamma (α + (w : ℝ)) * Real.Gamma (β + (l : ℝ))) / Real.Gamma (α + β + ((w + l : ℕ) : ℝ)) / ((Real.Gamma α ` — `FullMath/Probability/DirichletPosterior.lean:82` (FullMath/beta_ratio), `Candidates/Final20261021/Probability.lean:160` (root/other/u04_1_real_gamma_weight_ratio)
 
-## Within the package (71)
+## Within the package (72)
 
 - `(S : Finset Arg) (hS : F aaf S = S) : grounded aaf ⊆ S` — `DungFixedPoint.lean:96` (root/other/grounded_is_least_complete), `DungFixedPoint.lean:92` (root/other/grounded_is_least_fixed_point)
 - `(S : Finset α) : TH sys S ⊆ sys.univ` — `HornDefinitions.lean:55` (root/other/TH_subset_univ), `HornFixedPoint.lean:17` (root/other/horn_operator_subset_univ)
@@ -48,7 +48,8 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `(ν : PMF (PureProfile O)) (b : BehavioralProfile O) (hStep : ∀ n, ν.bind (fun π => (O.runDistPure n π).bind (fun ss => pushforward (O.stepDist b ss) (fun t => s` — `External/GameTheory/Theorems/Kuhn/BehavioralToMixedCore.lean:599` (External/runDist_eq_of_stepIndependence), `External/GameTheory/Theorems/Kuhn/CorrelatedRealization.lean:746` (External/runDist_eq_of_stepIndependence)
 - `: (Finset.univ : Finset (Bool × Bool)) = {(false, false), (false, true), (true, false), (true, true)}` — `Candidates/ExchangeableRank20261031.lean:850` (root/other/boundary_pair_univ), `Candidates/U06_5FiniteObservationInstance20261031.lean:50` (root/other/pair_univ), `Candidates/U06_5OriginalModels20261031.lean:29` (root/other/pair_univ)
 - `: (Finset.univ : Finset Bool) = {false, true}` — `Candidates/U06_5OriginalModels20261031.lean:26` (root/other/bool_univ), `Candidates/ExchangeableRank20261031.lean:847` (root/other/boundary_bool_univ)
-- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1436` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1764` (root/other/witness_admin_branch_open)
+- `: Fintype.card Atom = 96` — `Seams/UnifiedFourteenFamilies.lean:618` (root/other/card_atom_eq_96), `Seams/UnifiedNetTrajectory.lean:802` (root/other/net_atom_card)
+- `: adminFinalDisposition ∉ closureAt familyHorn` — `Seams/UnifiedFourteenFamilies.lean:1448` (root/other/adminFinalDisposition_not_closure), `Seams/UnifiedFourteenFamilies.lean:1776` (root/other/witness_admin_branch_open)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with caseId := "OTHER-CASE" } }) (writeCalcul` — `BusinessRoot/SevenAxisCases.lean:26` (root/other/reject_doc_caseId), `BusinessRoot/SevenAxis.lean:380` (root/other/wrong_case_rejected)
 - `: checkSevenAxisBundle selectedInput selectedInput (writeDoc { expectedDoc with metaData := { expectedDoc.metaData with debtor := "丙公司" } }) (writeCalculation e` — `BusinessRoot/SevenAxisCases.lean:53` (root/other/reject_doc_debtor), `BusinessRoot/SevenAxis.lean:351` (root/other/wrong_debtor_rejected)
 - `: collapsesToKernel instanceM.evalDom` — `Seams/StatuteChain.lean:339` (root/other/chain_collapse_from_the_109_tier), `Seams/UnifiedInstance.lean:650` (root/other/instanceM_collapse)
@@ -57,5 +58,4 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `: instanceM.caseBurden.2 = BurdenStatutes.ProductionStatus.produced ∧ chain_art90_gate_has_input` — `Seams/StatuteChain.lean:831` (root/other/case_data_does_not_imply_gate_input), `Seams/StatuteChain.lean:824` (root/other/chain_art90_two_readings_coherent)
 - `: jurisdiction ⟨true, true, false, false, false, false, true, true⟩ = none` — `CN/Revision20261101/Rights.lean:122` (root/other/appearance_cannot_override_exclusive), `CN/Completion20261105/InstitutionRules.lean:204` (root/other/twelve_appearance_cannot_override_exclusive)
 - `: let noPlea : PleaContext` — `UnifiedOntology2026/OperatorsOp5ToOp8.lean:159` (root/other/guarantee_period_separated_from_preclusive), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:143` (root/other/period_kind_separates_limitation_from_preclusive)
-- `: pArg ∈ (DungAAF.labelling cycle2).2.2 ∧ FinalDerivable cycle2Policy pArg ∧ ¬ finalUndetermined cycle2Policy pArg ∧ qArg ∈ (DungAAF.labelling cycle2).2.2 ∧ Fin` — `Seams/AdjudicationBridge.lean:714` (root/other/argument_undec_not_final_undetermined), `Seams/UnifiedNeedlesS2.lean:114` (root/other/argument_undec_not_final_undetermined)
-- …31 more in the JSON
+- …32 more in the JSON

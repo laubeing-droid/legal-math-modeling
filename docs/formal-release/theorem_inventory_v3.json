@@ -3204,6 +3204,7 @@
     "JurisLean.Seams.UnifiedFourteenFamilies.bankruptcyCivilStay_mem",
     "JurisLean.Seams.UnifiedFourteenFamilies.bankruptcyExecutionStay_mem",
     "JurisLean.Seams.UnifiedFourteenFamilies.carDamageLiability_mem",
+    "JurisLean.Seams.UnifiedFourteenFamilies.card_atom_eq_96",
     "JurisLean.Seams.UnifiedFourteenFamilies.civil_not_criminal",
     "JurisLean.Seams.UnifiedFourteenFamilies.corporateVeil_not_closure",
     "JurisLean.Seams.UnifiedFourteenFamilies.dependentClaimFinal_not_closure",
@@ -5448,8 +5449,8 @@
     "weightedSupDist_separates_points",
     "zero_ne_last"
    ],
-   "sha256": "f7d62d873f293df9f56610a0d7be1cf1bfdbed0db9c7b7070141e128c91c6dfb",
-   "size_bytes": 379598,
+   "sha256": "ebd0bc1ca763f4e841060a776494a4118b55d75170415788631616b4482cc208",
+   "size_bytes": 379668,
    "theorem_count": 0,
    "theorem_count_bol_convention": 0
   },
@@ -12178,8 +12179,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Candidates/Final20261021/Learning.lean",
    "print_axioms_targets": [],
-   "sha256": "9901d0bbf225dffec9f68419c8bef773911cb91182033b098c48cc95dd4bd2b8",
-   "size_bytes": 9296,
+   "sha256": "307cbe57b8f98eb5ede828663898a8d059a3433c5e205474493ad5897673f604",
+   "size_bytes": 9351,
    "theorem_count": 15,
    "theorem_count_bol_convention": 15
   },
@@ -20936,8 +20937,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Candidates/U00ActualStatisticalJoin20261031.lean",
    "print_axioms_targets": [],
-   "sha256": "befb4f7b95e56fdc69e10939a6be733671b0c4e2a3530782d105c92bbd008325",
-   "size_bytes": 14822,
+   "sha256": "12af480414996da7cfd07e1ef81dc796ee6ffab36874877eeaf5f543bcedf3ad",
+   "size_bytes": 14816,
    "theorem_count": 3,
    "theorem_count_bol_convention": 3
   },
@@ -21967,8 +21968,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Candidates/U05_1OriginalCalibrationInstances20261101.lean",
    "print_axioms_targets": [],
-   "sha256": "fe8d18face1db3376126b7674c1aab32c1a2c908fe44d8506bdd3f8b6944df8a",
-   "size_bytes": 7144,
+   "sha256": "965115b0f61e6738c46dfcbfa8cdae5da9c78cf931544373eac4758e4092b6e1",
+   "size_bytes": 8366,
    "theorem_count": 4,
    "theorem_count_bol_convention": 4
   },
@@ -32041,8 +32042,8 @@
    "lemma_count": 15,
    "path": "proofs/lean/juris_lean/JurisLean/External/FixedPointTheorems/cubical_sperner.lean",
    "print_axioms_targets": [],
-   "sha256": "c3e33e86570c860a602da93413961f5b94eb4a69cf8673ff409ef8f5cae8ee7f",
-   "size_bytes": 22002,
+   "sha256": "42fe4f5c59cbc5c527a389aead13d23ad96d38238b9ad641d25bd84c8cd14c55",
+   "size_bytes": 21669,
    "theorem_count": 2,
    "theorem_count_bol_convention": 2
   },
@@ -34333,8 +34334,8 @@
    "lemma_count": 44,
    "path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Math/PMFProduct.lean",
    "print_axioms_targets": [],
-   "sha256": "1c185538a1331a1929a5bef9433312755ca3880a4afced3dbd43cde0a9cd01bb",
-   "size_bytes": 79078,
+   "sha256": "f2492f4600782a9225f812d8cee83df1da20da8935252d0b4b6d74b59e88cd46",
+   "size_bytes": 79116,
    "theorem_count": 33,
    "theorem_count_bol_convention": 33
   },
@@ -52954,8 +52955,8 @@
     "replay_append",
     "representedReply_eq"
    ],
-   "sha256": "0c7818802107d1b0f364c280f4d41399d1ebebe048ff62cc2e89b2e16ed36391",
-   "size_bytes": 140025,
+   "sha256": "74d934ac7e481172f77dc193f789089cb83b191d52f9c2b62720caa4cc29ea3d",
+   "size_bytes": 140353,
    "theorem_count": 113,
    "theorem_count_bol_convention": 113
   },
@@ -64415,6 +64416,10 @@
      "name": "Atom"
     },
     {
+     "kind": "theorem",
+     "name": "card_atom_eq_96"
+    },
+    {
      "kind": "inductive",
      "name": "LawSource"
     },
@@ -64947,10 +64952,10 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Seams/UnifiedFourteenFamilies.lean",
    "print_axioms_targets": [],
-   "sha256": "e2ab6fda45ff1b763cac91d30cd48e3fbc3424b37a10f7db878447fcfcd1ff11",
-   "size_bytes": 86426,
-   "theorem_count": 81,
-   "theorem_count_bol_convention": 81
+   "sha256": "93ff71d918521beedc44b473c5e9bcd5ece1a1fe05d458b2edc3d04b2e8dc509",
+   "size_bytes": 86876,
+   "theorem_count": 82,
+   "theorem_count_bol_convention": 82
   },
   {
    "declarations": [
@@ -68723,8 +68728,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/Seams/UnifiedNetTrajectory.lean",
    "print_axioms_targets": [],
-   "sha256": "f7fbeb8f04d7a1feb8afb3fe1112758d71b4071476aed4e0f76ff3ab1ac3a694",
-   "size_bytes": 61962,
+   "sha256": "e4cccc67bb30f06e063339f22ba2c707085f5b59ba020601f8a19a778a2fc85e",
+   "size_bytes": 61971,
    "theorem_count": 62,
    "theorem_count_bol_convention": 62
   },
@@ -76166,8 +76171,8 @@
    "lemma_count": 0,
    "path": "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/CoreCounterexamples.lean",
    "print_axioms_targets": [],
-   "sha256": "e10a492088e8e280ebf51fa6638edbc836204e23689eebd807c66712fa7fe2d3",
-   "size_bytes": 41854,
+   "sha256": "afc5a2e81cb36cc3a70c772f04a6a5c7d186d10d7080a675ff3f4b2701f0cba1",
+   "size_bytes": 43224,
    "theorem_count": 25,
    "theorem_count_bol_convention": 25
   },
@@ -78581,22 +78586,22 @@
  },
  "scope_summary": {
   "all_tracked_lean": {
-   "counted_declaration_count": 7892,
+   "counted_declaration_count": 7893,
    "file_count": 686,
    "lemma_count": 302,
-   "print_axioms_command_count": 7748,
-   "print_axioms_distinct_targets": 6921,
-   "theorem_count": 7590,
-   "theorem_count_bol_convention": 7457
+   "print_axioms_command_count": 7749,
+   "print_axioms_distinct_targets": 6922,
+   "theorem_count": 7591,
+   "theorem_count_bol_convention": 7458
   },
   "juris_lean_package": {
-   "counted_declaration_count": 7873,
+   "counted_declaration_count": 7874,
    "file_count": 671,
    "lemma_count": 295,
-   "print_axioms_command_count": 7748,
-   "print_axioms_distinct_targets": 6921,
-   "theorem_count": 7578,
-   "theorem_count_bol_convention": 7445
+   "print_axioms_command_count": 7749,
+   "print_axioms_distinct_targets": 6922,
+   "theorem_count": 7579,
+   "theorem_count_bol_convention": 7446
   },
   "ulm_import_closure": {
    "counted_declaration_count": 52,
@@ -80010,12 +80015,12 @@
    "proofs/lean/juris_lean/JurisLean/ULMCoreCompAxiomAudit.lean"
   ]
  },
- "source_inventory_digest": "c0f5d70ba4728b6064021e8ba4d47649dbd2feb807cd3bf627ad27f73506dad4",
+ "source_inventory_digest": "bc1898b6642136880ad74be67c8408dcbd2bc83a756cfba06ddc0ebf6efc2abc",
  "status": "static_source_inventory_not_release_certificate",
  "subject": {
   "branch": "feat/lean-4.36-unified-l1-l2",
-  "commit": "4461504a040c4a1275cb3d9ae1cbbc1a2e48f854",
-  "tree": "1ad6bbbed5a8377bb68e632ccbc4450dca5567ce"
+  "commit": "518a8d97f80f6011b4bdb01a3574c5a26a832f23",
+  "tree": "87126d9f3ed75341504e8636155839bd8b74d32f"
  },
  "subject_binding": {
   "binding": "BOUND_TO_SUBJECT",

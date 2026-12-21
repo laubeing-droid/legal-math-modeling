@@ -39,8 +39,8 @@
     ]
   },
   "cross_family_statement_types": 3,
-  "distinct_statement_types": 7976,
-  "duplicated_statement_types": 71,
+  "distinct_statement_types": 7978,
+  "duplicated_statement_types": 72,
   "duplicates": {
     "(S : Finset Arg) (hS : F aaf S = S) : grounded aaf ⊆ S": [
       {
@@ -407,15 +407,27 @@
         "path": "Candidates/ExchangeableRank20261031.lean"
       }
     ],
+    ": Fintype.card Atom = 96": [
+      {
+        "carrier": "root/other/card_atom_eq_96",
+        "line": 618,
+        "path": "Seams/UnifiedFourteenFamilies.lean"
+      },
+      {
+        "carrier": "root/other/net_atom_card",
+        "line": 802,
+        "path": "Seams/UnifiedNetTrajectory.lean"
+      }
+    ],
     ": adminFinalDisposition ∉ closureAt familyHorn": [
       {
         "carrier": "root/other/adminFinalDisposition_not_closure",
-        "line": 1436,
+        "line": 1448,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       },
       {
         "carrier": "root/other/witness_admin_branch_open",
-        "line": 1764,
+        "line": 1776,
         "path": "Seams/UnifiedFourteenFamilies.lean"
       }
     ],
@@ -590,7 +602,7 @@
     "[∀ i, Finite (A i)] (σ : ∀ i, PMF (A i)) {j q : ι} (hq : q ≠ j) (E : A j → Prop) (hE : pmfMass (μ := σ j) E ≠ 0) : pushforward (pmfCond (μ := pmfPi (A := A) σ) (fun s => E (s j)) (by simpa [pmfMass_pmfPi_coord (A := A) (σ := σ) (j := j) (E := E)] using hE)) (fun s => s q) = σ q": [
       {
         "carrier": "External/pmfPi_cond_coord_other_marginal",
-        "line": 1193,
+        "line": 1195,
         "path": "External/GameTheory/Math/PMFProduct.lean"
       },
       {
@@ -903,9 +915,9 @@
   "files_scanned": 671,
   "generated_by": "python scripts/ci/build_statement_duplication_census.py",
   "headers_missed_by_scanner": 161,
-  "inventory_package_theorems": 7873,
-  "private_protected_headers_read": 336,
+  "inventory_package_theorems": 7874,
+  "private_protected_headers_read": 338,
   "scan_scope": "proofs/lean/juris_lean/JurisLean/**/*.lean (tracked tree), comments stripped",
   "schema_version": "statement-duplication-census-v1",
-  "statements_read": 8048
+  "statements_read": 8051
 }

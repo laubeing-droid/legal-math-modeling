@@ -313,8 +313,6 @@ theorem IsCorrelatedEq_iff_IsCorrelatedEqFor_eu (G : KernelGame ι)
     simp only [GameForm.recommendationDeviationFamily, GameForm.deviateDistributionFn,
       GameForm.deviateProfileFn, KernelGame.unilateralDeviationDistribution,
       KernelGame.deviationDistribution, KernelGame.unilateralDeviation, KernelGame.toGameForm]
-    congr 1; funext σ; congr 1; funext i
-    by_cases hi : i = who <;> simp [Function.update, hi]
   constructor
   · intro h
     unfold IsCorrelatedEqFor GameForm.IsCorrelatedEqFor GameForm.IsDeviationEqFamilyFor
@@ -342,8 +340,6 @@ theorem IsCoarseCorrelatedEq_iff_IsCoarseCorrelatedEqFor_eu (G : KernelGame ι)
     simp only [GameForm.constantDeviationProfileFamily, GameForm.constDeviateDistributionFn,
       KernelGame.constantDeviationDistribution, KernelGame.deviationDistribution,
       KernelGame.constantDeviation, KernelGame.toGameForm]
-    congr 1; funext σ; congr 1; funext i
-    by_cases hi : i = who <;> simp [Function.update, hi]
   constructor
   · intro h
     unfold IsCoarseCorrelatedEqFor GameForm.IsCoarseCorrelatedEqFor GameForm.IsDeviationEqFamilyFor

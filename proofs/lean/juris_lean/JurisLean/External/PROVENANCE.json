@@ -64,8 +64,10 @@
       "upstream_sha256": "4c2071ca40f3b7bd238c409765aa2042b2b68642ee21a6acc0cfcb31f6983e56"
     },
     {
-      "adaptations": [],
-      "adapted": false,
+      "adaptations": [
+        "Lean v4.36.0 compatibility: rewrite t n as S ∩ {b | ...} explicitly before IsClosed.inter in exists_fixedPoint_of_approx_on_compact proof body (statement unchanged)"
+      ],
+      "adapted": true,
       "module": "JurisLean.External.GameTheory.Concepts.ProductSimplexBrouwer",
       "repo_path": "proofs/lean/juris_lean/JurisLean/External/GameTheory/Concepts/ProductSimplexBrouwer.lean",
       "source": "gametheory",

@@ -22,14 +22,20 @@ theorem req_step (i : ι) (h t : History T ι State Action)
   by_cases ht : h.val.length < T
   · obtain ⟨s, _, rfl⟩ := (G.step_active_support h ht a t).mp hpos
     rw [G.observe_advance, Req_append]
-    simp only [rawAction, ofAction_toAction]
+    have hact (hp : stage (G.observe i h) < T) :
+        ofAction (G.observe i h) hp (G.rawAction h ht a i) = a i := by
+      unfold rawAction
+      exact ofAction_toAction (G.observe i h) hp (a i)
+    simp [hact]
   · rw [G.step_terminal h ht a] at hpos
     have heq : t = h := by
       by_contra hne
       exact hpos (by simp [PMF.pure_apply, hne])
     subst t
-    letI := terminal_action_subsingleton (G.observe i h) (by simpa using ht)
-    simp only [Subsingleton.elim (π (G.observe i h)) (a i), and_true]
+    have hact : π (G.observe i h) = a i :=
+      @Subsingleton.elim (ActionAt (G.observe i h))
+        (terminal_action_subsingleton (G.observe i h) (by simpa using ht)) _ _
+    simp [hact]
 
 section Runs
 
@@ -81,8 +87,10 @@ theorem support_iff_req (i : ι) (n : Nat) (π₀ : G.core.PureProfile)
       subst ss
       constructor
       · intro _
-        simpa [projectStates_eq, ObsModelCore.lastState, core, initialHistory,
-          observe, initialRecord] using Req_initial (T := T) (G.signal i [] G.initial) πᵢ
+        have hlast : G.core.lastState [G.core.init] = G.initialHistory :=
+          G.core.lastState_append_singleton [] G.core.init
+        rw [G.projectStates_eq, hlast, G.observe_initial]
+        exact Req_initial (T := T) (G.signal i [] G.initial) πᵢ
       · intro _
         simpa only [pureRun, Math.TraceRun.traceRun] using hpos
   | succ n ih =>

@@ -5245,8 +5245,13 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.M0_satisfies_all
 #print axioms JurisLean.UnifiedOntology2026.activeDocs_no_retroactive_leakage
 #print axioms JurisLean.UnifiedOntology2026.admin_art74_separates_preserved_from_not_applicable
+#print axioms JurisLean.UnifiedOntology2026.admin_filing_clock_void_misinformed_deducted_reopened
 #print axioms JurisLean.UnifiedOntology2026.admin_illegal_not_revoked_orthogonal
 #print axioms JurisLean.UnifiedOntology2026.all_lawful_policy_joint_reachable_iff
+#print axioms JurisLean.UnifiedOntology2026.allocStructuredPools_conservation
+#print axioms JurisLean.UnifiedOntology2026.allocStructuredPools_scarcity_and_subordination_guards
+#print axioms JurisLean.UnifiedOntology2026.allocStructuredPools_scarcity_blocks_subrogation_and_equity
+#print axioms JurisLean.UnifiedOntology2026.allocWaterfall_zero_pay
 #print axioms JurisLean.UnifiedOntology2026.art31_unread_does_not_rebut_and_trival_cases
 #print axioms JurisLean.UnifiedOntology2026.axes7_to_9_require_official_decision
 #print axioms JurisLean.UnifiedOntology2026.axioms_A1_A8_consistent_and_independent
@@ -5268,6 +5273,7 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_nested_enforceable
 #print axioms JurisLean.UnifiedOntology2026.constructInput_rejects_targetFact_prefill
 #print axioms JurisLean.UnifiedOntology2026.criminal_acquit_independent_of_civil_and_discipline
+#print axioms JurisLean.UnifiedOntology2026.crossTrack_deduction_no_double_recovery
 #print axioms JurisLean.UnifiedOntology2026.cross_track_offset_rejected
 #print axioms JurisLean.UnifiedOntology2026.definiteConclusion_unique
 #print axioms JurisLean.UnifiedOntology2026.derivTree_allLeaves_of_exogenous
@@ -5276,12 +5282,16 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.diachronic_day3_vs_day6_no_conflict
 #print axioms JurisLean.UnifiedOntology2026.directedOffset_preserves_direction
 #print axioms JurisLean.UnifiedOntology2026.dual_cap_auditQ13_bound
+#print axioms JurisLean.UnifiedOntology2026.eco_code_transition_penetration_and_dead_never_revives
+#print axioms JurisLean.UnifiedOntology2026.effectiveAdminLimitDays_ge_statutory
 #print axioms JurisLean.UnifiedOntology2026.effectiveExcl_triple_guard_sound
 #print axioms JurisLean.UnifiedOntology2026.empty_backward_vacuous_but_assures_false
 #print axioms JurisLean.UnifiedOntology2026.empty_cost_not_vacuous_in_leg
 #print axioms JurisLean.UnifiedOntology2026.epistemic_r_noninterference
 #print axioms JurisLean.UnifiedOntology2026.equiJoin_preserves_fibers
 #print axioms JurisLean.UnifiedOntology2026.escalation_only_has_no_stable_selection
+#print axioms JurisLean.UnifiedOntology2026.evalAuthorityAttribution_malicious_collusion_ratifiable
+#print axioms JurisLean.UnifiedOntology2026.evalAuthorityAttribution_seal_and_messenger_guards
 #print axioms JurisLean.UnifiedOntology2026.exception_defeats_general_trival
 #print axioms JurisLean.UnifiedOntology2026.exclusion_yields_blank_not_negOnly
 #print axioms JurisLean.UnifiedOntology2026.feas1_strong_implies_feas1_weak
@@ -5294,7 +5304,10 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.feas3_not_implies_feas2_without_H4_cost_leak
 #print axioms JurisLean.UnifiedOntology2026.feeUnit_exempt_and_reduction_balance
 #print axioms JurisLean.UnifiedOntology2026.finMax_le_of_forall
+#print axioms JurisLean.UnifiedOntology2026.finalizeIssue_impeachment_only_never_pos
+#print axioms JurisLean.UnifiedOntology2026.finalizeIssue_positive_fiction_civil_vs_criminal_guard
 #print axioms JurisLean.UnifiedOntology2026.fixed_policy_reachable_kernel_iff
+#print axioms JurisLean.UnifiedOntology2026.grantValidDualTimeBool_eq_true_iff
 #print axioms JurisLean.UnifiedOntology2026.guarantee_period_separated_from_preclusive
 #print axioms JurisLean.UnifiedOntology2026.hearing1_common_result_divergent_basis
 #print axioms JurisLean.UnifiedOntology2026.hyperedge_irreducible_n_ge_3
@@ -5312,6 +5325,7 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.lossless_quotient_iff_unique_factor
 #print axioms JurisLean.UnifiedOntology2026.measure_zero_not_erased_from_law_domain
 #print axioms JurisLean.UnifiedOntology2026.merged_union_masks_empty_outcome
+#print axioms JurisLean.UnifiedOntology2026.mortgage_coupled_to_principal_limitation_plea
 #print axioms JurisLean.UnifiedOntology2026.new_merits_separated_from_existing_final_merits
 #print axioms JurisLean.UnifiedOntology2026.noSplicing_strict_separation
 #print axioms JurisLean.UnifiedOntology2026.no_dead_end_not_implies_reachable
@@ -5364,6 +5378,7 @@ subject-bound axiom evidence. Keep this block above all generated surfaces. -/
 #print axioms JurisLean.UnifiedOntology2026.two_account_unknown_code_feas2_false
 #print axioms JurisLean.UnifiedOntology2026.uniformOK_implies_stepwiseOK
 #print axioms JurisLean.UnifiedOntology2026.updateSpec_iff_noCollision_and_combined
+#print axioms JurisLean.UnifiedOntology2026.validAuthChainBool_eq_true_iff
 #print axioms JurisLean.UnifiedOntology2026.vecParity_flipAt
 #print axioms JurisLean.UnifiedOntology2026.viewAudit_extended_recovery
 #print axioms JurisLean.UnifiedOntology2026.viewAudit_noRecovery

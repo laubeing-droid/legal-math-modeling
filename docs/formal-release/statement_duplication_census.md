@@ -5,8 +5,8 @@
 Counts theorem/lemma headers whose normalised statement types are byte-identical across two declarations in the JurisLean package. A match is literal duplication only; the tool cannot see a restatement that unfolds a definition, so a zero is evidence about verbatim overlap, not about substantive overlap.
 
 - files scanned: 671
-- theorem/lemma headers read: 8052
-- distinct statement types: 7979
+- theorem/lemma headers read: 8067
+- distinct statement types: 7992
 - statement types declared more than once: 72
 - of those spanning module families: 3
 
@@ -57,5 +57,5 @@ Counts theorem/lemma headers whose normalised statement types are byte-identical
 - `: generalW1LiftTarget` — `RemainingClosure/CouplingLift.lean:94` (root/other/actual_feedback_lift), `RemainingClosure/W1Transport.lean:200` (root/other/generalW1Lift)
 - `: instanceM.caseBurden.2 = BurdenStatutes.ProductionStatus.produced ∧ chain_art90_gate_has_input` — `Seams/StatuteChain.lean:831` (root/other/case_data_does_not_imply_gate_input), `Seams/StatuteChain.lean:824` (root/other/chain_art90_two_readings_coherent)
 - `: jurisdiction ⟨true, true, false, false, false, false, true, true⟩ = none` — `CN/Revision20261101/Rights.lean:122` (root/other/appearance_cannot_override_exclusive), `CN/Completion20261105/InstitutionRules.lean:204` (root/other/twelve_appearance_cannot_override_exclusive)
-- `: let noPlea : PleaContext` — `UnifiedOntology2026/OperatorsOp5ToOp8.lean:159` (root/other/guarantee_period_separated_from_preclusive), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:143` (root/other/period_kind_separates_limitation_from_preclusive)
+- `: let noPlea : PleaContext` — `UnifiedOntology2026/OperatorsOp5ToOp8.lean:219` (root/other/admin_filing_clock_void_misinformed_deducted_reopened), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:203` (root/other/guarantee_period_separated_from_preclusive), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:279` (root/other/mortgage_coupled_to_principal_limitation_plea), `UnifiedOntology2026/OperatorsOp5ToOp8.lean:187` (root/other/period_kind_separates_limitation_from_preclusive)
 - …32 more in the JSON

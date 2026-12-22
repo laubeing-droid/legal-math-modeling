@@ -39,7 +39,7 @@
     ]
   },
   "cross_family_statement_types": 3,
-  "distinct_statement_types": 7979,
+  "distinct_statement_types": 7992,
   "duplicated_statement_types": 72,
   "duplicates": {
     "(S : Finset Arg) (hS : F aaf S = S) : grounded aaf ⊆ S": [
@@ -517,13 +517,23 @@
     ],
     ": let noPlea : PleaContext": [
       {
+        "carrier": "root/other/admin_filing_clock_void_misinformed_deducted_reopened",
+        "line": 219,
+        "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
+      },
+      {
         "carrier": "root/other/guarantee_period_separated_from_preclusive",
-        "line": 159,
+        "line": 203,
+        "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
+      },
+      {
+        "carrier": "root/other/mortgage_coupled_to_principal_limitation_plea",
+        "line": 279,
         "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
       },
       {
         "carrier": "root/other/period_kind_separates_limitation_from_preclusive",
-        "line": 143,
+        "line": 187,
         "path": "UnifiedOntology2026/OperatorsOp5ToOp8.lean"
       }
     ],
@@ -915,9 +925,9 @@
   "files_scanned": 671,
   "generated_by": "python scripts/ci/build_statement_duplication_census.py",
   "headers_missed_by_scanner": 161,
-  "inventory_package_theorems": 7874,
+  "inventory_package_theorems": 7889,
   "private_protected_headers_read": 339,
   "scan_scope": "proofs/lean/juris_lean/JurisLean/**/*.lean (tracked tree), comments stripped",
   "schema_version": "statement-duplication-census-v1",
-  "statements_read": 8052
+  "statements_read": 8067
 }

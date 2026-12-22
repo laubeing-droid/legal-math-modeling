@@ -97,8 +97,39 @@ inductive GuaranteeLimitationAnchor where
   | demandDay
   deriving DecidableEq, Repr
 
-/-- Tagged period-expiry outcomes (2026-12-21 erratum: separates civil limitation plea context,
-    preclusive period, and guarantee period with timely-exercise transition). -/
+/-- Administrative litigation filing context (Admin Lit Law Art. 75 `E09` +
+    SPC Interp `法释〔2026〕3号` `O06`): unlocks rigid ex-officio bar for void acts,
+    dual-knowledge start, mediation deductions, asymmetric misinformed-deadline reliance
+    (`max(statutory, told)`), emergency inaction bypass, and identity-error refusal reopen. -/
+structure AdminFilingCtx where
+  isVoidAdminAct : Bool := false
+  dualKnowledgeComplete : Bool := true
+  statutoryLimitDays : Nat := 180
+  toldLimitDays : Option Nat := none
+  elapsedDays : Nat := 0
+  deductedDays : Nat := 0
+  emergencyInactionBypass : Bool := false
+  identityErrorRefusalReopened : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Asymmetric reliance limit (`法释〔2026〕3号` Art. 5): misinformed deadline extends
+    protection when longer than statutory limit and NEVER shortens statutory limit. -/
+def effectiveAdminLimitDays (ctx : AdminFilingCtx) : Nat :=
+  match ctx.toldLimitDays with
+  | none => ctx.statutoryLimitDays
+  | some told => max ctx.statutoryLimitDays told
+
+theorem effectiveAdminLimitDays_ge_statutory (ctx : AdminFilingCtx) :
+    ctx.statutoryLimitDays ≤ effectiveAdminLimitDays ctx := by
+  unfold effectiveAdminLimitDays
+  cases ctx.toldLimitDays <;> omega
+
+def adminDeadlineElapsed (ctx : AdminFilingCtx) : Bool :=
+  decide (effectiveAdminLimitDays ctx < ctx.elapsedDays - ctx.deductedDays)
+
+/-- Tagged period-expiry outcomes (2026-12-22 upgrade: separates civil limitation plea context,
+    preclusive period, guarantee period with timely-exercise transition, and fine-grained
+    administrative filing clock under Admin Lit Law Art. 75 & `法释〔2026〕3号`). -/
 inductive ExpiryEffect where
   | notExpired
   | rightAliveEnforceableCourtMayNotRaise
@@ -108,11 +139,16 @@ inductive ExpiryEffect where
   | formativeRightExtinguished
   | transitionedToGuaranteeLimitation (anchor : GuaranteeLimitationAnchor)
   | guaranteeLiabilityExtinguished
+  | voidAdminActNoTimeBar
+  | adminClockNotStartedMissingDualKnowledge
+  | adminReopenedByIdentityErrorRefusal
+  | adminEmergencyInactionImmediateFiling
   | proceduralBarExOfficio
   deriving DecidableEq, Repr
 
 def evalPeriodExpiry (kind : PeriodKind) (expired : Bool)
-    (plea : PleaContext) (guar : GuaranteeExerciseCtx) : ExpiryEffect :=
+    (plea : PleaContext) (guar : GuaranteeExerciseCtx)
+    (admin : AdminFilingCtx := {}) : ExpiryEffect :=
   match kind with
   | .guaranteePeriod =>
       if guar.exercisedInPeriod then
@@ -120,6 +156,14 @@ def evalPeriodExpiry (kind : PeriodKind) (expired : Bool)
         | .general => .transitionedToGuaranteeLimitation .refusalRightExtinguishedDay
         | .jointAndSeveral => .transitionedToGuaranteeLimitation .demandDay
       else if expired then .guaranteeLiabilityExtinguished
+      else .notExpired
+  | .adminLitigationLimit =>
+      if admin.isVoidAdminAct then .voidAdminActNoTimeBar
+      else if admin.emergencyInactionBypass then .adminEmergencyInactionImmediateFiling
+      else if admin.identityErrorRefusalReopened then .adminReopenedByIdentityErrorRefusal
+      else if !admin.dualKnowledgeComplete then .adminClockNotStartedMissingDualKnowledge
+      else if adminDeadlineElapsed admin || (admin.elapsedDays == 0 && expired) then
+        .proceduralBarExOfficio
       else .notExpired
   | _ =>
       if !expired then .notExpired
@@ -131,11 +175,11 @@ def evalPeriodExpiry (kind : PeriodKind) (expired : Bool)
             .rightAliveEnforceableLatePleaBarred
           else .rightAliveDefenseBarred
       | .preclusivePeriod => .formativeRightExtinguished
-      | .adminLitigationLimit => .proceduralBarExOfficio
       | .criminalProsecutionLimit => .proceduralBarExOfficio
       | .appealOrReviewLimit => .proceduralBarExOfficio
       | .performanceTerm => .notExpired
       | .guaranteePeriod => .notExpired
+      | .adminLitigationLimit => .notExpired
 
 /-- Theorem (V7 #3, 2026-12-21 erratum): Civil statute of limitation checks plea stage and
     post-expiry performance waiver (Civil Code Art. 192–193), and never collapses into
@@ -166,6 +210,78 @@ theorem guarantee_period_separated_from_preclusive :
       .guaranteeLiabilityExtinguished ∧
     evalPeriodExpiry .guaranteePeriod true noPlea ⟨.jointAndSeveral, true⟩ ≠
       .guaranteeLiabilityExtinguished := by
+  decide
+
+/-- `E09` + `O06` (`法释〔2026〕3号`) regression: void administrative acts bypass the 6-month bar,
+    misinformed shorter/longer deadlines protect citizen reliance, mediation days are deducted,
+    missing dual knowledge pauses start, emergency inaction bypasses waiting, and identity-error
+    correction refusal reopens the clock. -/
+theorem admin_filing_clock_void_misinformed_deducted_reopened :
+    let noPlea : PleaContext := ⟨false, .firstInstance, false, false⟩
+    let unusedGuar : GuaranteeExerciseCtx := ⟨.jointAndSeveral, false⟩
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { isVoidAdminAct := true, elapsedDays := 5000 } = .voidAdminActNoTimeBar ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { statutoryLimitDays := 180, toldLimitDays := some 15, elapsedDays := 60 } = .notExpired ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { statutoryLimitDays := 180, toldLimitDays := some 365, elapsedDays := 250 } = .notExpired ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { statutoryLimitDays := 180, elapsedDays := 240, deductedDays := 90 } = .notExpired ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { dualKnowledgeComplete := false, elapsedDays := 300 } = .adminClockNotStartedMissingDualKnowledge ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { emergencyInactionBypass := true } = .adminEmergencyInactionImmediateFiling ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { identityErrorRefusalReopened := true, elapsedDays := 3650 } = .adminReopenedByIdentityErrorRefusal ∧
+    evalPeriodExpiry .adminLitigationLimit true noPlea unusedGuar
+      { statutoryLimitDays := 180, elapsedDays := 200 } = .proceduralBarExOfficio := by
+  decide
+
+/-- Cross-effective-date rule-pack routing (`Q01`, `法释〔2026〕15号` Art. 4–5):
+    handles `t_act < t_eff ≤ t_harm` penetration into the new Ecological Code and
+    3-to-5-year limitation upgrade ("live claims upgrade, dead claims NEVER revive"). -/
+inductive TransitionRulePack where
+  | oldLawPack
+  | newCodePackPenetrated
+  | newCodePackNormal
+  deriving DecidableEq, Repr
+
+def resolveCrossEffectivePack (tEff tAct tHarm : Nat) (inPenetrationList : Bool) :
+    TransitionRulePack :=
+  if tEff ≤ tAct then .newCodePackNormal
+  else if inPenetrationList && decide (tEff ≤ tHarm) then .newCodePackPenetrated
+  else .oldLawPack
+
+inductive UpgradedLimitationStatus where
+  | deadNeverRevived
+  | upgradedToExtendedLimit (newLimitDays : Nat)
+  deriving DecidableEq, Repr
+
+def evalLimitationUpgrade (elapsedBeforeEff oldLimitDays newLimitDays : Nat) :
+    UpgradedLimitationStatus :=
+  if oldLimitDays ≤ elapsedBeforeEff then .deadNeverRevived
+  else .upgradedToExtendedLimit newLimitDays
+
+theorem eco_code_transition_penetration_and_dead_never_revives :
+    resolveCrossEffectivePack 20260815 20240501 20260910 true = .newCodePackPenetrated ∧
+    resolveCrossEffectivePack 20260815 20240501 20260910 false = .oldLawPack ∧
+    evalLimitationUpgrade 900 1095 1825 = .upgradedToExtendedLimit 1825 ∧
+    evalLimitationUpgrade 1100 1095 1825 = .deadNeverRevived := by
+  decide
+
+/-- Coupled mortgage-enforcement protection (`D13`, Civil Code Art. 419):
+    tracks the principal debt's valid limitation defense status rather than an isolated clock. -/
+def mortgageProtectedByPrincipal (principalLimitationEffect : ExpiryEffect) : Bool :=
+  match principalLimitationEffect with
+  | .rightAliveDefenseBarred => false
+  | _ => true
+
+theorem mortgage_coupled_to_principal_limitation_plea :
+    let noPlea : PleaContext := ⟨false, .firstInstance, false, false⟩
+    let validPlea : PleaContext := ⟨true, .firstInstance, false, false⟩
+    let unusedGuar : GuaranteeExerciseCtx := ⟨.jointAndSeveral, false⟩
+    mortgageProtectedByPrincipal (evalPeriodExpiry .statuteOfLimitation true noPlea unusedGuar) = true ∧
+    mortgageProtectedByPrincipal (evalPeriodExpiry .statuteOfLimitation true validPlea unusedGuar) = false := by
   decide
 
 /-- Diachronic non-conflict: validity intervals `[a1, a2]` and `[b1, b2]` conflict only when
@@ -552,6 +668,142 @@ theorem waterfall_prefix_full_head (d : Nat) (ds : List Nat) (pay : Nat)
     rw [hzero] at hLater
     have hCons := waterfall_conservation ds 0
     omega
+
+/-- Zero-budget corollary of `waterfall_conservation`. -/
+theorem allocWaterfall_zero_pay (ds : List Nat) :
+    sumNat (allocWaterfall ds 0).1 = 0 ∧ (allocWaterfall ds 0).2 = 0 := by
+  have h := waterfall_conservation ds 0
+  omega
+
+/-- Source-preserving claim priority tier (`L06`, `M05`, `Q02` Art. 10/23, `U06`):
+    enforces scarcity protection for victims/original creditors, ecological repair over
+    punitive/fines, and unwashable subordination of equity-derived shareholder claims. -/
+inductive ClaimTier where
+  | victimOrOriginalCreditor
+  | civilCompAndEcoRepair
+  | externalGeneralCreditor
+  | civilPunitiveDamages
+  | subrogationOrPublicFund
+  | adminOrCriminalFine
+  | equityDerivedSubordinated
+  deriving DecidableEq, Repr
+
+structure TaggedClaim where
+  claimId : Nat
+  tier : ClaimTier
+  amount : Nat
+  deriving DecidableEq, Repr
+
+def tierAmounts (tier : ClaimTier) (claims : List TaggedClaim) : List Nat :=
+  (claims.filter (fun c => decide (c.tier = tier))).map (fun c => c.amount)
+
+structure TieredAllocResult where
+  victimOrOrig : List Nat
+  civilCompRepair : List Nat
+  externalGeneral : List Nat
+  civilPunitive : List Nat
+  subrogationFund : List Nat
+  adminCrimFine : List Nat
+  equitySubordinated : List Nat
+  remainder : Nat
+  deriving DecidableEq, Repr
+
+def TieredAllocResult.totalAllocated (r : TieredAllocResult) : Nat :=
+  sumNat r.victimOrOrig + sumNat r.civilCompRepair + sumNat r.externalGeneral +
+  sumNat r.civilPunitive + sumNat r.subrogationFund + sumNat r.adminCrimFine +
+  sumNat r.equitySubordinated
+
+/-- Structured multi-tier waterfall built directly on `allocWaterfall`. -/
+def allocStructuredPools (claims : List TaggedClaim) (pay : Nat) : TieredAllocResult :=
+  let p0 := allocWaterfall (tierAmounts .victimOrOriginalCreditor claims) pay
+  let p1 := allocWaterfall (tierAmounts .civilCompAndEcoRepair claims) p0.2
+  let p2 := allocWaterfall (tierAmounts .externalGeneralCreditor claims) p1.2
+  let p3 := allocWaterfall (tierAmounts .civilPunitiveDamages claims) p2.2
+  let p4 := allocWaterfall (tierAmounts .subrogationOrPublicFund claims) p3.2
+  let p5 := allocWaterfall (tierAmounts .adminOrCriminalFine claims) p4.2
+  let p6 := allocWaterfall (tierAmounts .equityDerivedSubordinated claims) p5.2
+  ⟨p0.1, p1.1, p2.1, p3.1, p4.1, p5.1, p6.1, p6.2⟩
+
+/-- Exact multi-tier conservation: total allocated across all 7 tiers plus remainder equals `pay`. -/
+theorem allocStructuredPools_conservation (claims : List TaggedClaim) (pay : Nat) :
+    (allocStructuredPools claims pay).totalAllocated +
+    (allocStructuredPools claims pay).remainder = pay := by
+  unfold allocStructuredPools TieredAllocResult.totalAllocated
+  dsimp only
+  set p0 := allocWaterfall (tierAmounts .victimOrOriginalCreditor claims) pay
+  have h0 : sumNat p0.1 + p0.2 = pay := waterfall_conservation _ _
+  set p1 := allocWaterfall (tierAmounts .civilCompAndEcoRepair claims) p0.2
+  have h1 : sumNat p1.1 + p1.2 = p0.2 := waterfall_conservation _ _
+  set p2 := allocWaterfall (tierAmounts .externalGeneralCreditor claims) p1.2
+  have h2 : sumNat p2.1 + p2.2 = p1.2 := waterfall_conservation _ _
+  set p3 := allocWaterfall (tierAmounts .civilPunitiveDamages claims) p2.2
+  have h3 : sumNat p3.1 + p3.2 = p2.2 := waterfall_conservation _ _
+  set p4 := allocWaterfall (tierAmounts .subrogationOrPublicFund claims) p3.2
+  have h4 : sumNat p4.1 + p4.2 = p3.2 := waterfall_conservation _ _
+  set p5 := allocWaterfall (tierAmounts .adminOrCriminalFine claims) p4.2
+  have h5 : sumNat p5.1 + p5.2 = p4.2 := waterfall_conservation _ _
+  set p6 := allocWaterfall (tierAmounts .equityDerivedSubordinated claims) p5.2
+  have h6 : sumNat p6.1 + p6.2 = p5.2 := waterfall_conservation _ _
+  omega
+
+/-- Universal scarcity non-inversion theorem (`M05`, `U06`, `L06`): whenever the
+    victim/original-creditor tier exhausts the available pool (`remainder = 0`),
+    both subrogated public funds/insurers and equity-derived shareholder claims receive `0`. -/
+theorem allocStructuredPools_scarcity_blocks_subrogation_and_equity
+    (claims : List TaggedClaim) (pay : Nat)
+    (hExhaust : (allocWaterfall (tierAmounts .victimOrOriginalCreditor claims) pay).2 = 0) :
+    sumNat (allocStructuredPools claims pay).subrogationFund = 0 ∧
+    sumNat (allocStructuredPools claims pay).equitySubordinated = 0 := by
+  unfold allocStructuredPools
+  dsimp only
+  rw [hExhaust]
+  have h1 := allocWaterfall_zero_pay (tierAmounts .civilCompAndEcoRepair claims)
+  rw [h1.2]
+  have h2 := allocWaterfall_zero_pay (tierAmounts .externalGeneralCreditor claims)
+  rw [h2.2]
+  have h3 := allocWaterfall_zero_pay (tierAmounts .civilPunitiveDamages claims)
+  rw [h3.2]
+  have h4 := allocWaterfall_zero_pay (tierAmounts .subrogationOrPublicFund claims)
+  rw [h4.2]
+  have h5 := allocWaterfall_zero_pay (tierAmounts .adminOrCriminalFine claims)
+  rw [h5.2]
+  have h6 := allocWaterfall_zero_pay (tierAmounts .equityDerivedSubordinated claims)
+  exact ⟨h4.1, h6.1⟩
+
+/-- Floating-collateral critical-period unsecured-exposure improvement (`P02`):
+    `U(t) = max(0, D(t) - V(t))` and avoidable gain `max(0, U(t0) - U(tAcc))`. -/
+def unsecuredExposure (debt collateralVal : Nat) : Nat :=
+  debt - collateralVal
+
+def floatingCollateralAvoidableGain (debt0 val0 debtAcc valAcc : Nat) : Nat :=
+  unsecuredExposure debt0 val0 - unsecuredExposure debtAcc valAcc
+
+/-- Bidirectional civil-criminal payment deduction preventing double recovery (`N01` Art. 9/14). -/
+def remainingAfterCrossTrackPay (totalLoss alreadyPaidOtherTrack : Nat) : Nat :=
+  totalLoss - alreadyPaidOtherTrack
+
+theorem crossTrack_deduction_no_double_recovery (totalLoss paidOther : Nat)
+    (hLe : paidOther ≤ totalLoss) :
+    paidOther + remainingAfterCrossTrackPay totalLoss paidOther = totalLoss := by
+  simp only [remainingAfterCrossTrackPay]
+  omega
+
+/-- Concrete multi-scenario regression across `U06`/`M05` scarcity victim priority,
+    `L06` equity-derived subordination, `Q02` ecological two-stage waterfall, and
+    `P02` floating-collateral critical-period gain. -/
+theorem allocStructuredPools_scarcity_and_subordination_guards :
+    let rScarcity := allocStructuredPools
+      [⟨1, .victimOrOriginalCreditor, 80⟩, ⟨2, .subrogationOrPublicFund, 60⟩] 100
+    let rEquity := allocStructuredPools
+      [⟨1, .externalGeneralCreditor, 90⟩, ⟨2, .equityDerivedSubordinated, 100⟩] 100
+    let rEco := allocStructuredPools
+      [⟨1, .civilCompAndEcoRepair, 70⟩, ⟨2, .civilPunitiveDamages, 50⟩, ⟨3, .adminOrCriminalFine, 40⟩] 100
+    rScarcity.victimOrOrig = [80] ∧ rScarcity.subrogationFund = [20] ∧
+    rEquity.externalGeneral = [90] ∧ rEquity.equitySubordinated = [10] ∧
+    rEco.civilCompRepair = [70] ∧ rEco.civilPunitive = [30] ∧ rEco.adminCrimFine = [0] ∧
+    floatingCollateralAvoidableGain 800 300 800 800 = 500 ∧
+    floatingCollateralAvoidableGain 800 500 800 500 = 0 := by
+  decide
 
 /-! ## Op8: Protected Bisimulation Quotient `ProtectedBisim Q A` -/
 

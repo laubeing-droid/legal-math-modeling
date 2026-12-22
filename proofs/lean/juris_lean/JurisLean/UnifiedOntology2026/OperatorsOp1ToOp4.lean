@@ -296,6 +296,140 @@ def validAuthChain (tAct : Nat) : List AuthGrant → Prop
       g1.allowsSubdelegate = true ∧
       validAuthChain tAct (g2 :: rest)
 
+/-- Decidable dual-time grant check matching `grantValidDualTime`. -/
+def grantValidDualTimeBool (g : AuthGrant) (tAct : Nat) : Bool :=
+  decide (g.tStart ≤ g.tIssue) &&
+  (decide (g.tIssue ≤ g.tEnd) &&
+   (decide (g.tStart ≤ tAct) &&
+    (decide (tAct ≤ g.tEnd) &&
+     (match g.revokedAt with | none => true | some tr => decide (tAct < tr)))))
+
+theorem grantValidDualTimeBool_eq_true_iff (g : AuthGrant) (tAct : Nat) :
+    grantValidDualTimeBool g tAct = true ↔ grantValidDualTime g tAct := by
+  unfold grantValidDualTimeBool grantValidDualTime
+  cases hrev : g.revokedAt with
+  | none =>
+      dsimp only
+      rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true,
+          decide_eq_true_eq, decide_eq_true_eq, decide_eq_true_eq, decide_eq_true_eq]
+      constructor
+      · rintro ⟨h1, h2, h3, h4, _⟩
+        exact ⟨h1, h2, h3, h4, trivial⟩
+      · rintro ⟨h1, h2, h3, h4, _⟩
+        exact ⟨h1, h2, h3, h4, rfl⟩
+  | some tr =>
+      dsimp only
+      rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true,
+          decide_eq_true_eq, decide_eq_true_eq, decide_eq_true_eq, decide_eq_true_eq,
+          decide_eq_true_eq]
+
+/-- Decidable multi-hop dual-time authorization chain matching `validAuthChain`. -/
+def validAuthChainBool (tAct : Nat) : List AuthGrant → Bool
+  | [] => false
+  | [g] => grantValidDualTimeBool g tAct
+  | g1 :: g2 :: rest =>
+      grantValidDualTimeBool g1 tAct &&
+      (decide (g1.grantee = g2.grantor) &&
+       (decide (g1.granteeRole = g2.grantorRole) &&
+        (decide (g1.mat = g2.mat) &&
+         (g1.allowsSubdelegate &&
+          validAuthChainBool tAct (g2 :: rest)))))
+
+theorem validAuthChainBool_eq_true_iff (tAct : Nat) :
+    ∀ (chain : List AuthGrant), validAuthChainBool tAct chain = true ↔ validAuthChain tAct chain
+  | [] => by simp [validAuthChainBool, validAuthChain]
+  | [g] => grantValidDualTimeBool_eq_true_iff g tAct
+  | g1 :: g2 :: rest => by
+      unfold validAuthChainBool validAuthChain
+      rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true,
+          grantValidDualTimeBool_eq_true_iff, decide_eq_true_eq, decide_eq_true_eq, decide_eq_true_eq,
+          validAuthChainBool_eq_true_iff tAct (g2 :: rest)]
+
+/-- Seal / revocation-notice metadata (`N04` three-stage seal tree). -/
+inductive SealStatus where
+  | genuineSeal (revocationNoticeAt : Option Nat)
+  | forgedSeal
+  | noSeal
+  deriving DecidableEq, Repr
+
+/-- Actor role guarding against messenger-to-apparent-agency collapse (`N04`) and
+    unauthenticated AI agent shells (`K07`, Civil Code Art. 165). -/
+inductive AgencyActorRole where
+  | legalRepresentative
+  | authorizedAgent
+  | messengerOnly
+  | digitalAgentShell (machineReadableGrant : Bool)
+  deriving DecidableEq, Repr
+
+/-- Tri-state authority attribution verdict (`D09`, `D10`, `N01` Art. 18, `N04`, `K07`):
+    separates actual authority, apparent authority pending human good-faith evaluation
+    (with explicit proof-burden direction `burdenOnOrg`), ratifiable ineffectiveness under
+    malicious collusion harming the org (Art. 164, NOT Art. 154 absolute voidness), and
+    blocked attribution. -/
+inductive AuthAttributionVerdict where
+  | actualAuth
+  | apparentAuthPendingHumanEval (burdenOnOrg : Bool)
+  | unauthorizedRatifiableByOrg
+  | unauthorizedBlocked
+  deriving DecidableEq, Repr
+
+structure AuthAttributionCtx where
+  tAct : Nat
+  chain : List AuthGrant
+  actorRole : AgencyActorRole
+  seal : SealStatus
+  hasPriorCourseAppearance : Bool
+  maliciousCollusionHarmingOrg : Bool
+  deriving DecidableEq, Repr
+
+def evalAuthorityAttribution (ctx : AuthAttributionCtx) : AuthAttributionVerdict :=
+  if ctx.maliciousCollusionHarmingOrg then
+    .unauthorizedRatifiableByOrg
+  else if validAuthChainBool ctx.tAct ctx.chain then
+    match ctx.actorRole with
+    | .digitalAgentShell false => .unauthorizedBlocked
+    | _ => .actualAuth
+  else
+    match ctx.actorRole with
+    | .messengerOnly => .unauthorizedBlocked
+    | .digitalAgentShell false => .unauthorizedBlocked
+    | _ =>
+        match ctx.seal with
+        | .genuineSeal none => .apparentAuthPendingHumanEval true
+        | .genuineSeal (some tRev) =>
+            if ctx.tAct < tRev then .apparentAuthPendingHumanEval true
+            else if ctx.hasPriorCourseAppearance then .apparentAuthPendingHumanEval false
+            else .unauthorizedBlocked
+        | .forgedSeal =>
+            if ctx.hasPriorCourseAppearance then .apparentAuthPendingHumanEval false
+            else .unauthorizedBlocked
+        | .noSeal =>
+            if ctx.hasPriorCourseAppearance then .apparentAuthPendingHumanEval false
+            else .unauthorizedBlocked
+
+/-- `法释〔2026〕19号` Art. 18 (`N01`): Malicious collusion harming an organization routes to
+    ratifiable ineffectiveness (preserving the org's ratification option), never flat voidness. -/
+theorem evalAuthorityAttribution_malicious_collusion_ratifiable
+    (ctx : AuthAttributionCtx) (hCol : ctx.maliciousCollusionHarmingOrg = true) :
+    evalAuthorityAttribution ctx = .unauthorizedRatifiableByOrg := by
+  simp [evalAuthorityAttribution, hCol]
+
+/-- `D09`/`N04`/`K07` regression: genuine unrevoked seal places rebuttal burden on org;
+    revoked/forged seal flips burden to counterparty with stacked appearance;
+    messengers and unauthenticated AI agent shells are hard-blocked from apparent agency. -/
+theorem evalAuthorityAttribution_seal_and_messenger_guards :
+    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .genuineSeal none, false, false⟩ =
+      .apparentAuthPendingHumanEval true ∧
+    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .genuineSeal (some 8), false, false⟩ =
+      .unauthorizedBlocked ∧
+    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .forgedSeal, true, false⟩ =
+      .apparentAuthPendingHumanEval false ∧
+    evalAuthorityAttribution ⟨10, [], .messengerOnly, .forgedSeal, true, false⟩ =
+      .unauthorizedBlocked ∧
+    evalAuthorityAttribution ⟨10, [], .digitalAgentShell false, .genuineSeal none, true, false⟩ =
+      .unauthorizedBlocked := by
+  decide
+
 /-- Multi-party whole-relation checking (O05: dedup by entity, intent filter, extra audit,
     statutory/contractual alternative agreement mode). -/
 inductive ClauseMode where
@@ -518,46 +652,107 @@ theorem exclusion_yields_blank_not_negOnly :
     (∃ realityRepaid : Bool, realityRepaid = true ∧ info4OfCounts 0 0 = .blank) := by
   refine ⟨rfl, rfl, by decide, ⟨true, rfl, rfl⟩⟩
 
+/-- Statutory default direction when evidence is `.blank` (`E02`: Civil Code Art. 311
+    good-faith presumption yields `.fictPresent` rather than `.negBurden`). -/
+inductive StatutoryDefault where
+  | burdenAgainstProponent
+  | positiveFiction
+  deriving DecidableEq, Repr
+
+/-- Functional use mode of surviving positive evidence (`N03`: unfinalized unexamined
+    criminal witness transcripts serve only for impeachment, never substantive civil proof). -/
+inductive EvidenceUseMode where
+  | substantive
+  | impeachmentOnly
+  deriving DecidableEq, Repr
+
+/-- Discrete human-conviction assessment against the track's statutory proof standard (`HJH-05`):
+    replaces forbidden numeric score thresholds (`95/75/70/65`) with explicit human evaluation. -/
+inductive StandardAssessment where
+  | standardMet
+  | standardUnmet
+  | awaitingHumanConviction
+  deriving DecidableEq, Repr
+
 /-- Track-parameterized proof-standard verdict (prevents criminal acquittal from
-    automatically overwriting civil or party-discipline outcomes). -/
+    automatically overwriting civil or party-discipline outcomes, and carries
+    positive statutory fiction and impeachment-only guards). -/
 inductive IssueVerdict where
   | pos
+  | fictPresent
+  | impeachmentOnlyNoSubstantiveProof
   | negBlocked
   | negBurden
   | crimAcquitInsufficient
+  | awaitingHumanConviction
   | legallyUndetermined
   | notReady
   deriving DecidableEq, Repr
 
-/-- Proof-strength scale 0..100 (e.g., 75 meets civil preponderance 70 and discipline 65,
-    but falls short of criminal beyond-reasonable-doubt 95). -/
-def finalizeIssue (track : Track5) (info : Info4) (supportScore : Nat)
+/-- Track-parameterized issue finalization without numeric conviction scores (`HJH-05` compliant):
+    respects cross-track independence, supports positive statutory fiction (`.fictPresent`, `E02`),
+    and blocks impeachment-only evidence from establishing substantive proof (`N03`). -/
+def finalizeIssue (track : Track5) (info : Info4)
+    (assess : Track5 → StandardAssessment)
+    (useMode : EvidenceUseMode) (defaultDir : StatutoryDefault)
     (missingCited : Bool) : IssueVerdict :=
   if missingCited then .notReady
   else match info with
   | .blank =>
-      match track with
-      | .criminal => .crimAcquitInsufficient
-      | _ => .negBurden
+      match track, defaultDir with
+      | .criminal, _ => .crimAcquitInsufficient
+      | _, .positiveFiction => .fictPresent
+      | _, .burdenAgainstProponent => .negBurden
   | .negOnly => .negBlocked
   | .contested =>
       match track with
       | .criminal => .crimAcquitInsufficient
       | _ => .legallyUndetermined
   | .posOnly =>
-      match track with
-      | .criminal => if 95 ≤ supportScore then .pos else .crimAcquitInsufficient
-      | .civil => if 70 ≤ supportScore then .pos else .negBurden
-      | .partyDiscipline => if 65 ≤ supportScore then .pos else .negBurden
-      | .supervisionService => if 65 ≤ supportScore then .pos else .negBurden
-      | .administrative => if 75 ≤ supportScore then .pos else .negBurden
+      match useMode with
+      | .impeachmentOnly =>
+          match track with
+          | .criminal => .crimAcquitInsufficient
+          | _ => .impeachmentOnlyNoSubstantiveProof
+      | .substantive =>
+          match assess track with
+          | .standardMet => .pos
+          | .awaitingHumanConviction => .awaitingHumanConviction
+          | .standardUnmet =>
+              match track with
+              | .criminal => .crimAcquitInsufficient
+              | _ => .negBurden
 
-/-- Theorem 2.4(2) & Cross-Track Independence (V7 #2): At score 80, criminal track acquits
-    for insufficient proof while civil and party-discipline tracks independently find `.pos`. -/
+/-- Theorem 2.4(2) & Cross-Track Independence (V7 #2, upgraded 2026-12-22):
+    without numeric score thresholds, criminal track acquits for insufficient proof while civil
+    and party-discipline tracks independently satisfy their own statutory standards. -/
 theorem criminal_acquit_independent_of_civil_and_discipline :
-    finalizeIssue .criminal .posOnly 80 false = .crimAcquitInsufficient ∧
-    finalizeIssue .civil .posOnly 80 false = .pos ∧
-    finalizeIssue .partyDiscipline .posOnly 80 false = .pos := by
+    let assess : Track5 → StandardAssessment := fun
+      | .criminal => .standardUnmet
+      | .civil => .standardMet
+      | .partyDiscipline => .standardMet
+      | .supervisionService => .awaitingHumanConviction
+      | .administrative => .awaitingHumanConviction
+    finalizeIssue .criminal .posOnly assess .substantive .burdenAgainstProponent false =
+      .crimAcquitInsufficient ∧
+    finalizeIssue .civil .posOnly assess .substantive .burdenAgainstProponent false = .pos ∧
+    finalizeIssue .partyDiscipline .posOnly assess .substantive .burdenAgainstProponent false = .pos := by
   decide
+
+/-- `E02` guard: positive statutory fiction yields `.fictPresent` on `.blank` in civil track,
+    while criminal track preserves *in dubio pro reo* (`.crimAcquitInsufficient`). -/
+theorem finalizeIssue_positive_fiction_civil_vs_criminal_guard
+    (assess : Track5 → StandardAssessment) :
+    finalizeIssue .civil .blank assess .substantive .positiveFiction false = .fictPresent ∧
+    finalizeIssue .criminal .blank assess .substantive .positiveFiction false = .crimAcquitInsufficient ∧
+    finalizeIssue .civil .blank assess .substantive .burdenAgainstProponent false = .negBurden := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- `N03` guard: impeachment-only evidence can NEVER yield `.pos` on any responsibility track. -/
+theorem finalizeIssue_impeachment_only_never_pos
+    (track : Track5) (assess : Track5 → StandardAssessment)
+    (defaultDir : StatutoryDefault) (missingCited : Bool) :
+    finalizeIssue track .posOnly assess .impeachmentOnly defaultDir missingCited ≠ .pos := by
+  cases missingCited <;> cases track <;> simp [finalizeIssue]
 
 end JurisLean.UnifiedOntology2026

@@ -117,12 +117,20 @@ structure AdminFilingCtx where
 def effectiveAdminLimitDays (ctx : AdminFilingCtx) : Nat :=
   match ctx.toldLimitDays with
   | none => ctx.statutoryLimitDays
-  | some told => max ctx.statutoryLimitDays told
+  | some told => if ctx.statutoryLimitDays ≤ told then told else ctx.statutoryLimitDays
 
 theorem effectiveAdminLimitDays_ge_statutory (ctx : AdminFilingCtx) :
     ctx.statutoryLimitDays ≤ effectiveAdminLimitDays ctx := by
   unfold effectiveAdminLimitDays
-  cases ctx.toldLimitDays <;> omega
+  cases h : ctx.toldLimitDays with
+  | none =>
+      simp only [h]
+      exact Nat.le_refl _
+  | some told =>
+      simp only [h]
+      by_cases hle : ctx.statutoryLimitDays ≤ told
+      · simp [hle]
+      · simp [hle]
 
 def adminDeadlineElapsed (ctx : AdminFilingCtx) : Bool :=
   decide (effectiveAdminLimitDays ctx < ctx.elapsedDays - ctx.deductedDays)
@@ -730,21 +738,26 @@ theorem allocStructuredPools_conservation (claims : List TaggedClaim) (pay : Nat
     (allocStructuredPools claims pay).remainder = pay := by
   unfold allocStructuredPools TieredAllocResult.totalAllocated
   dsimp only
-  set p0 := allocWaterfall (tierAmounts .victimOrOriginalCreditor claims) pay
-  have h0 : sumNat p0.1 + p0.2 = pay := waterfall_conservation _ _
-  set p1 := allocWaterfall (tierAmounts .civilCompAndEcoRepair claims) p0.2
-  have h1 : sumNat p1.1 + p1.2 = p0.2 := waterfall_conservation _ _
-  set p2 := allocWaterfall (tierAmounts .externalGeneralCreditor claims) p1.2
-  have h2 : sumNat p2.1 + p2.2 = p1.2 := waterfall_conservation _ _
-  set p3 := allocWaterfall (tierAmounts .civilPunitiveDamages claims) p2.2
-  have h3 : sumNat p3.1 + p3.2 = p2.2 := waterfall_conservation _ _
-  set p4 := allocWaterfall (tierAmounts .subrogationOrPublicFund claims) p3.2
-  have h4 : sumNat p4.1 + p4.2 = p3.2 := waterfall_conservation _ _
-  set p5 := allocWaterfall (tierAmounts .adminOrCriminalFine claims) p4.2
-  have h5 : sumNat p5.1 + p5.2 = p4.2 := waterfall_conservation _ _
-  set p6 := allocWaterfall (tierAmounts .equityDerivedSubordinated claims) p5.2
-  have h6 : sumNat p6.1 + p6.2 = p5.2 := waterfall_conservation _ _
-  omega
+  have step : ∀ {a b c d e f g r0 r1 r2 r3 r4 r5 r6 p : Nat},
+      a + r0 = p → b + r1 = r0 → c + r2 = r1 → d + r3 = r2 →
+      e + r4 = r3 → f + r5 = r4 → g + r6 = r5 →
+      a + b + c + d + e + f + g + r6 = p := by
+    intro a b c d e f g r0 r1 r2 r3 r4 r5 r6 p h0 h1 h2 h3 h4 h5 h6
+    omega
+  let p0 := allocWaterfall (tierAmounts .victimOrOriginalCreditor claims) pay
+  let p1 := allocWaterfall (tierAmounts .civilCompAndEcoRepair claims) p0.2
+  let p2 := allocWaterfall (tierAmounts .externalGeneralCreditor claims) p1.2
+  let p3 := allocWaterfall (tierAmounts .civilPunitiveDamages claims) p2.2
+  let p4 := allocWaterfall (tierAmounts .subrogationOrPublicFund claims) p3.2
+  let p5 := allocWaterfall (tierAmounts .adminOrCriminalFine claims) p4.2
+  exact step
+    (waterfall_conservation (tierAmounts .victimOrOriginalCreditor claims) pay)
+    (waterfall_conservation (tierAmounts .civilCompAndEcoRepair claims) p0.2)
+    (waterfall_conservation (tierAmounts .externalGeneralCreditor claims) p1.2)
+    (waterfall_conservation (tierAmounts .civilPunitiveDamages claims) p2.2)
+    (waterfall_conservation (tierAmounts .subrogationOrPublicFund claims) p3.2)
+    (waterfall_conservation (tierAmounts .adminOrCriminalFine claims) p4.2)
+    (waterfall_conservation (tierAmounts .equityDerivedSubordinated claims) p5.2)
 
 /-- Universal scarcity non-inversion theorem (`M05`, `U06`, `L06`): whenever the
     victim/original-creditor tier exhausts the available pool (`remainder = 0`),

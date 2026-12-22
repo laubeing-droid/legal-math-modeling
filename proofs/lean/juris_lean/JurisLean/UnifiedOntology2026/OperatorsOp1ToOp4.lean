@@ -377,7 +377,7 @@ structure AuthAttributionCtx where
   tAct : Nat
   chain : List AuthGrant
   actorRole : AgencyActorRole
-  seal : SealStatus
+  sealStatus : SealStatus
   hasPriorCourseAppearance : Bool
   maliciousCollusionHarmingOrg : Bool
   deriving DecidableEq, Repr
@@ -394,7 +394,7 @@ def evalAuthorityAttribution (ctx : AuthAttributionCtx) : AuthAttributionVerdict
     | .messengerOnly => .unauthorizedBlocked
     | .digitalAgentShell false => .unauthorizedBlocked
     | _ =>
-        match ctx.seal with
+        match ctx.sealStatus with
         | .genuineSeal none => .apparentAuthPendingHumanEval true
         | .genuineSeal (some tRev) =>
             if ctx.tAct < tRev then .apparentAuthPendingHumanEval true
@@ -418,15 +418,30 @@ theorem evalAuthorityAttribution_malicious_collusion_ratifiable
     revoked/forged seal flips burden to counterparty with stacked appearance;
     messengers and unauthenticated AI agent shells are hard-blocked from apparent agency. -/
 theorem evalAuthorityAttribution_seal_and_messenger_guards :
-    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .genuineSeal none, false, false⟩ =
+    evalAuthorityAttribution
+      { tAct := 10, chain := [], actorRole := .authorizedAgent,
+        sealStatus := .genuineSeal none, hasPriorCourseAppearance := false,
+        maliciousCollusionHarmingOrg := false } =
       .apparentAuthPendingHumanEval true ∧
-    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .genuineSeal (some 8), false, false⟩ =
+    evalAuthorityAttribution
+      { tAct := 10, chain := [], actorRole := .authorizedAgent,
+        sealStatus := .genuineSeal (some 8), hasPriorCourseAppearance := false,
+        maliciousCollusionHarmingOrg := false } =
       .unauthorizedBlocked ∧
-    evalAuthorityAttribution ⟨10, [], .authorizedAgent, .forgedSeal, true, false⟩ =
+    evalAuthorityAttribution
+      { tAct := 10, chain := [], actorRole := .authorizedAgent,
+        sealStatus := .forgedSeal, hasPriorCourseAppearance := true,
+        maliciousCollusionHarmingOrg := false } =
       .apparentAuthPendingHumanEval false ∧
-    evalAuthorityAttribution ⟨10, [], .messengerOnly, .forgedSeal, true, false⟩ =
+    evalAuthorityAttribution
+      { tAct := 10, chain := [], actorRole := .messengerOnly,
+        sealStatus := .forgedSeal, hasPriorCourseAppearance := true,
+        maliciousCollusionHarmingOrg := false } =
       .unauthorizedBlocked ∧
-    evalAuthorityAttribution ⟨10, [], .digitalAgentShell false, .genuineSeal none, true, false⟩ =
+    evalAuthorityAttribution
+      { tAct := 10, chain := [], actorRole := .digitalAgentShell false,
+        sealStatus := .genuineSeal none, hasPriorCourseAppearance := true,
+        maliciousCollusionHarmingOrg := false } =
       .unauthorizedBlocked := by
   decide
 

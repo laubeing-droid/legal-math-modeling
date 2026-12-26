@@ -90,7 +90,7 @@ theorem ratEq_refl (a : RatQ) : RatEq a a := rfl
 theorem ratLe_refl (a : RatQ) : RatLe a a := Int.le_refl _
 
 private theorem ofNat_den_nonneg (r : RatQ) : (0 : Int) ≤ Int.ofNat r.den :=
-  Int.ofNat_nonneg r.den
+  Int.natCast_nonneg r.den
 
 private theorem ratQ_nonneg_num {a : RatQ} (h : RatLe RatQ.zero a) : (0 : Int) ≤ a.num := by
   unfold RatLe RatQ.zero RatQ.ofNat at h
@@ -118,13 +118,10 @@ theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
     simp only [intOfNatMul, Int.add_mul]
     have e1 : a.num * Int.ofNat b.den * (Int.ofNat a.den * Int.ofNat c.den) =
               a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den := by
-      rw [← Int.mul_assoc, ← Int.mul_assoc, intMulRightComm a.num (Int.ofNat b.den) (Int.ofNat a.den)]
+      ac_rfl
     have e2 : b.num * Int.ofNat a.den * (Int.ofNat a.den * Int.ofNat c.den) =
               b.num * Int.ofNat c.den * (Int.ofNat a.den * Int.ofNat a.den) := by
-      rw [Int.mul_comm (Int.ofNat a.den) (Int.ofNat c.den),
-          ← Int.mul_assoc, ← Int.mul_assoc,
-          intMulRightComm b.num (Int.ofNat a.den) (Int.ofNat c.den),
-          Int.mul_assoc]
+      ac_rfl
     rw [e1, e2]
   have hR : (a.num * Int.ofNat c.den + c.num * Int.ofNat a.den) * Int.ofNat (a.den * b.den) =
             a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den +
@@ -132,17 +129,10 @@ theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
     simp only [intOfNatMul, Int.add_mul]
     have e1 : a.num * Int.ofNat c.den * (Int.ofNat a.den * Int.ofNat b.den) =
               a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den := by
-      rw [Int.mul_comm (Int.ofNat a.den) (Int.ofNat b.den),
-          ← Int.mul_assoc, ← Int.mul_assoc,
-          intMulRightComm a.num (Int.ofNat c.den) (Int.ofNat b.den),
-          intMulRightComm (a.num * Int.ofNat b.den) (Int.ofNat c.den) (Int.ofNat a.den),
-          intMulRightComm a.num (Int.ofNat b.den) (Int.ofNat a.den)]
+      ac_rfl
     have e2 : c.num * Int.ofNat a.den * (Int.ofNat a.den * Int.ofNat b.den) =
               c.num * Int.ofNat b.den * (Int.ofNat a.den * Int.ofNat a.den) := by
-      rw [Int.mul_comm (Int.ofNat a.den) (Int.ofNat b.den),
-          ← Int.mul_assoc, ← Int.mul_assoc,
-          intMulRightComm c.num (Int.ofNat a.den) (Int.ofNat b.den),
-          Int.mul_assoc]
+      ac_rfl
     rw [e1, e2]
   rw [hL, hR]
   exact Int.add_le_add_left h1 _

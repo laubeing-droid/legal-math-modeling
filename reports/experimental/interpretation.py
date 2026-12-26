@@ -10,7 +10,7 @@ import interpretation_ref as w
 # an entire proposition, its provenance, adopting body, matter, purpose and period.
 def permission(c,actor,case,purpose,t,register):
     if not c.authority_id or not c.reason_id:return 'missing-id'
-    entries=[g for g in register if g[0]==c.authority_id]
+    entries=[g for g in register if g[0]==c.authority_id and g[6].candidate_id==c.candidate_id]
     if len(entries)!=1:return 'unverified'
     _,who,matter,role,start,stop,reading,verified=entries[0]
     if not verified:return 'unverified'

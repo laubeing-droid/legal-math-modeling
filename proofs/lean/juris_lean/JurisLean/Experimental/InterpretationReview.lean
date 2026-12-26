@@ -33,7 +33,8 @@ structure Grant where
 
 def allowed (actor purpose atTime : Nat) (grants : List Grant) (c : InterpCandidate) : Bool :=
   adoptableB c &&
-  (match grants.filter (fun g => g.exactReading.authorityId == c.authorityId) with
+  (match grants.filter (fun g => g.exactReading.authorityId == c.authorityId &&
+      g.exactReading.candId == c.candId) with
   | [g] => decide (g.exactReading = c ∧ g.issuedTo = actor ∧ g.purpose = purpose ∧
       g.start ≤ atTime ∧ atTime < g.stop ∧ g.verified = true)
   | _ => false)
@@ -55,8 +56,10 @@ def base : InterpCandidate :=
 def aliasRule := { base with rule := ⟨10,[4],5⟩ }
 def contrary := { base with rule := ⟨10,[4],8⟩ }
 def grant : Grant := ⟨1,2,10,20,base,true⟩
+def second := { aliasRule with candId := 2 }
+def secondGrant := { grant with exactReading := second }
 
-theorem renaming :
+theorem same_result_despite_id :
     ConflictOn base aliasRule ∧ compareAt base aliasRule [4] [] = .equivalentHere := by
   unfold ConflictOn
   decide
@@ -78,10 +81,11 @@ theorem gate_tests :
     pool 1 2 10 [grant] [contrary] = [] ∧
     pool 1 2 10 [grant,grant] [base] = [] ∧
     pool 1 2 20 [grant] [base] = [] ∧
+    pool 1 2 10 [grant,secondGrant] [base,second] = [base.rule,second.rule] ∧
     pool 1 2 10 [grant] [base] = [base.rule] := by decide
 
 #print axioms pool_requires_authorization
-#print axioms renaming
+#print axioms same_result_despite_id
 #print axioms conflict_tests
 #print axioms gate_tests
 end JurisLean.Experimental.InterpretationReview

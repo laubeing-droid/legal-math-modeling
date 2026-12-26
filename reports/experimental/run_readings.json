@@ -1,0 +1,405 @@
+{
+  "renamed": {
+    "raw": {
+      "pool": [
+        "c1",
+        "c2"
+      ],
+      "applied": [
+        "c1",
+        "c2"
+      ],
+      "referrals": [
+        [
+          "c1",
+          "c2"
+        ]
+      ],
+      "pending": [
+        "interpretation conflict requires referral (§3.1): c1/c2"
+      ],
+      "branches": 1,
+      "rules": [
+        "R-1",
+        "new-number"
+      ]
+    },
+    "permission": [
+      "authorized",
+      "authorized"
+    ],
+    "isolated": [
+      {
+        "pool": [
+          "c1"
+        ],
+        "applied": [
+          "c1"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-1"
+        ]
+      },
+      {
+        "pool": [
+          "c2"
+        ],
+        "applied": [
+          "c2"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "new-number"
+        ]
+      }
+    ],
+    "comparison": "equivalent-in-this-fragment",
+    "commonEffect": "payment_due"
+  },
+  "exclusive": {
+    "raw": {
+      "pool": [
+        "c1",
+        "c2"
+      ],
+      "applied": [
+        "c1",
+        "c2"
+      ],
+      "referrals": [
+        [
+          "c1",
+          "c2"
+        ]
+      ],
+      "pending": [
+        "interpretation conflict requires referral (§3.1): c1/c2"
+      ],
+      "branches": 1,
+      "rules": [
+        "R-1",
+        "new-number"
+      ]
+    },
+    "permission": [
+      "authorized",
+      "authorized"
+    ],
+    "isolated": [
+      {
+        "pool": [
+          "c1"
+        ],
+        "applied": [
+          "c1"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-1"
+        ]
+      },
+      {
+        "pool": [
+          "c2"
+        ],
+        "applied": [
+          "c2"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "new-number"
+        ]
+      }
+    ],
+    "comparison": "inconsistent",
+    "commonEffect": null
+  },
+  "unresolved": {
+    "raw": {
+      "pool": [
+        "c1",
+        "c2"
+      ],
+      "applied": [
+        "c1",
+        "c2"
+      ],
+      "referrals": [
+        [
+          "c1",
+          "c2"
+        ]
+      ],
+      "pending": [
+        "interpretation conflict requires referral (§3.1): c1/c2"
+      ],
+      "branches": 1,
+      "rules": [
+        "R-1",
+        "new-number"
+      ]
+    },
+    "permission": [
+      "authorized",
+      "authorized"
+    ],
+    "isolated": [
+      {
+        "pool": [
+          "c1"
+        ],
+        "applied": [
+          "c1"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-1"
+        ]
+      },
+      {
+        "pool": [
+          "c2"
+        ],
+        "applied": [
+          "c2"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "new-number"
+        ]
+      }
+    ],
+    "comparison": "unresolved",
+    "commonEffect": null
+  },
+  "different_context": {
+    "raw": {
+      "pool": [
+        "c1",
+        "c2"
+      ],
+      "applied": [
+        "c1",
+        "c2"
+      ],
+      "referrals": [
+        [
+          "c1",
+          "c2"
+        ]
+      ],
+      "pending": [
+        "interpretation conflict requires referral (§3.1): c1/c2"
+      ],
+      "branches": 1,
+      "rules": [
+        "R-1",
+        "R-2"
+      ]
+    },
+    "permission": [
+      "authorized",
+      "authorized"
+    ],
+    "isolated": [
+      {
+        "pool": [
+          "c1"
+        ],
+        "applied": [
+          "c1"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-1"
+        ]
+      },
+      {
+        "pool": [
+          "c2"
+        ],
+        "applied": [
+          "c2"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-2"
+        ]
+      }
+    ],
+    "comparison": "unresolved",
+    "commonEffect": null
+  },
+  "missing": {
+    "raw": {
+      "pool": [],
+      "applied": [],
+      "referrals": [],
+      "pending": [],
+      "branches": 1,
+      "rules": []
+    },
+    "permission": [
+      "missing-id"
+    ],
+    "isolated": [
+      {
+        "pool": [],
+        "applied": [],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": []
+      }
+    ],
+    "comparison": "insufficient-authority",
+    "commonEffect": null
+  },
+  "id_only": {
+    "raw": {
+      "pool": [
+        "c1"
+      ],
+      "applied": [
+        "c1"
+      ],
+      "referrals": [],
+      "pending": [],
+      "branches": 1,
+      "rules": [
+        "R-1"
+      ]
+    },
+    "permission": [
+      "unverified"
+    ],
+    "isolated": [
+      {
+        "pool": [],
+        "applied": [],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": []
+      }
+    ],
+    "comparison": "insufficient-authority",
+    "commonEffect": null
+  },
+  "wrong_case": {
+    "raw": {
+      "pool": [
+        "c1"
+      ],
+      "applied": [
+        "c1"
+      ],
+      "referrals": [],
+      "pending": [],
+      "branches": 1,
+      "rules": [
+        "R-1"
+      ]
+    },
+    "permission": [
+      "out-of-scope"
+    ],
+    "isolated": [
+      {
+        "pool": [],
+        "applied": [],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": []
+      }
+    ],
+    "comparison": "insufficient-authority",
+    "commonEffect": null
+  },
+  "expired": {
+    "raw": {
+      "pool": [
+        "c1"
+      ],
+      "applied": [
+        "c1"
+      ],
+      "referrals": [],
+      "pending": [],
+      "branches": 1,
+      "rules": [
+        "R-1"
+      ]
+    },
+    "permission": [
+      "out-of-scope"
+    ],
+    "isolated": [
+      {
+        "pool": [],
+        "applied": [],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": []
+      }
+    ],
+    "comparison": "insufficient-authority",
+    "commonEffect": null
+  },
+  "authorized": {
+    "raw": {
+      "pool": [
+        "c1"
+      ],
+      "applied": [
+        "c1"
+      ],
+      "referrals": [],
+      "pending": [],
+      "branches": 1,
+      "rules": [
+        "R-1"
+      ]
+    },
+    "permission": [
+      "authorized"
+    ],
+    "isolated": [
+      {
+        "pool": [
+          "c1"
+        ],
+        "applied": [
+          "c1"
+        ],
+        "referrals": [],
+        "pending": [],
+        "branches": 1,
+        "rules": [
+          "R-1"
+        ]
+      }
+    ],
+    "comparison": "one-authorized",
+    "commonEffect": null
+  }
+}

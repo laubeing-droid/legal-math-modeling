@@ -12,7 +12,7 @@ inductive Layer where
   deriving DecidableEq, Repr
 
 inductive TextState where
-  | unmentioned | blankInContract | stated
+  | unknown | unmentioned | blankInContract | stated
   deriving DecidableEq, Repr
 
 inductive Participation where
@@ -20,7 +20,7 @@ inductive Participation where
   deriving DecidableEq, Repr
 
 inductive Reach where
-  | unknown | domestic | outside
+  | unknown | domestic | outsideTerritory
   deriving DecidableEq, Repr
 
 structure Observation where
@@ -31,7 +31,7 @@ structure Observation where
   support : Option Info4
   deriving DecidableEq, Repr
 
-def embed (i : Info4) : Observation := ⟨.unknown, none, .unmentioned, .unknown, some i⟩
+def embed (i : Info4) : Observation := ⟨.unknown, none, .unknown, .unknown, some i⟩
 def forget (o : Observation) : Option Info4 := o.support
 
 theorem recover (i : Info4) : forget (embed i) = some i := rfl
@@ -74,7 +74,7 @@ theorem keeps_channels (g e : Option Info4) (a : Bool) :
     (applyRule g e a).general = g ∧ (applyRule g e a).exception = e := ⟨rfl, rfl⟩
 
 inductive Mark where
-  | absentParty | unmentionedInText | contractualBlank | outOfJurisdiction
+  | absentParty | unmentionedInText | contractualBlank | foreignLocation
   | evidence (info : Info4) | defeatedByException
   deriving DecidableEq, Repr
 
@@ -83,25 +83,36 @@ def marks (o : Observation) (ex : Option Info4) (a : Bool) : List Mark :=
   (match o.textState with
     | .unmentioned => [Mark.unmentionedInText]
     | .blankInContract => [Mark.contractualBlank]
-    | .stated => []) ++
-  (if o.reach = .outside then [Mark.outOfJurisdiction] else []) ++
+    | .stated | .unknown => []) ++
+  (if o.reach = .outsideTerritory then [Mark.foreignLocation] else []) ++
   (match o.support with | none => [] | some i => [Mark.evidence i]) ++
   (if defeated (applyRule o.support ex a) then [Mark.defeatedByException] else [])
 
 theorem distinct_marks :
-    [Mark.absentParty, .unmentionedInText, .contractualBlank, .outOfJurisdiction,
+    [Mark.absentParty, .unmentionedInText, .contractualBlank, .foreignLocation,
      .evidence .negOnly, .evidence .posOnly, .evidence .contested, .defeatedByException,
      .evidence .blank].Nodup := by decide
+
+theorem no_new_observations (i : Info4) :
+    marks (embed i) none false = [.evidence i] := by
+  cases i <;> decide
+
+-- A foreign place is a geographic annotation only. Applicability and
+-- competence are separate legal findings not returned by marks.
+theorem no_new_location (i : Info4) :
+    (embed i).reach = .unknown ∧ (embed i).textState = .unknown ∧
+    (embed i).filedAnswer = none ∧ (embed i).attendance = .unknown :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 def fillCandidate (o : Observation) (conditionsEstablished : Bool) : Bool :=
   decide (o.textState = .blankInContract) && conditionsEstablished
 
 -- Synthetic projections of the visible issue conditions, not conclusions about any party.
 def case2 : Observation := ⟨.absent, some false, .blankInContract, .domestic, none⟩
-def wind : Observation := ⟨.unknown, none, .unmentioned, .outside, none⟩
+def wind : Observation := ⟨.unknown, none, .unmentioned, .outsideTerritory, none⟩
 theorem two_cases :
     marks case2 none false = [.absentParty, .contractualBlank] ∧
-    marks wind none false = [.unmentionedInText, .outOfJurisdiction] ∧
+    marks wind none false = [.unmentionedInText, .foreignLocation] ∧
     fillCandidate wind true = false ∧ fillCandidate case2 false = false ∧
     fillCandidate case2 true = true := by decide
 
@@ -133,7 +144,8 @@ structure Entry where
   requests : List String
   amounts : List Quantity
 
-def addKnown (p q : Quantity) : Option Quantity := do
+-- Unit arithmetic only. This function confers no permission to combine debts.
+private def addKnown (p q : Quantity) : Option Quantity := do
   let a ← p.minor
   let b ← q.minor
   let c ← p.currency
@@ -141,6 +153,25 @@ def addKnown (p q : Quantity) : Option Quantity := do
   if c = d ∧ p.layer = q.layer then
     return ⟨some (a+b), some c, p.layer⟩
   else none
+
+structure LedgerKey where
+  creditor : Nat
+  debtor : Nat
+  obligation : Nat
+  period : Nat
+  basis : String
+  deriving DecidableEq
+
+-- Given an already established additive basis and distinct verified line identities.
+-- This still does not adjudicate set-off, valuation or proof of payment.
+def subtotal (left right : LedgerKey) (i j : Nat) (p q : Quantity) : Option Quantity :=
+  if left = right ∧ i ≠ j then addKnown p q else none
+
+theorem subtotal_requires_identity (l r : LedgerKey) (i j : Nat) (p q : Quantity)
+    (h : subtotal l r i j p q ≠ none) : l = r ∧ i ≠ j := by
+  by_cases ok : l = r ∧ i ≠ j
+  · exact ok
+  · exact False.elim (h (if_neg ok))
 
 def visibleOnly : Quantity := ⟨none, none, .claim⟩
 def usd : Quantity := ⟨some 100, some "USD", .claim⟩
@@ -151,6 +182,25 @@ theorem quantity_variants :
     addKnown cny { cny with layer := .found } = none ∧
     addKnown usd usd = some ⟨some 200, some "USD", .claim⟩ := by decide
 
+theorem independent_amounts :
+    let k : LedgerKey := ⟨1,2,3,4,"principal"⟩
+    subtotal k k 7 8 usd usd = some ⟨some 200, some "USD", .claim⟩ ∧
+    subtotal k k 7 7 usd usd = none ∧
+    subtotal k { k with creditor := 3 } 7 8 usd usd = none ∧
+    subtotal k { k with debtor := 4 } 7 8 usd usd = none ∧
+    subtotal k { k with obligation := 9 } 7 8 usd usd = none ∧
+    subtotal k { k with period := 5 } 7 8 usd usd = none ∧
+    subtotal k k 7 8 usd cny = none := by decide
+
+theorem same_proposition_distinct_sources (first second : Entry)
+    (h : first.document ≠ second.document ∨ first.version ≠ second.version ∨
+      first.position ≠ second.position ∨ first.speaker ≠ second.speaker ∨
+      first.observedAt ≠ second.observedAt ∨ first.proposition ≠ second.proposition ∨
+      first.layer ≠ second.layer) : first ≠ second := by
+  intro e
+  subst second
+  simp at h
+
 inductive Update where
   | correctRecord (observedAt concerns : Nat)
   | newAct (occurredAt : Nat)
@@ -159,6 +209,11 @@ theorem correction_not_act (t u : Nat) : Update.correctRecord t u ≠ Update.new
   intro h
   cases h
 
+#print axioms no_new_observations
+#print axioms no_new_location
+#print axioms independent_amounts
+#print axioms subtotal_requires_identity
+#print axioms same_proposition_distinct_sources
 #print axioms recover
 #print axioms faithful
 #print axioms defeat_iff

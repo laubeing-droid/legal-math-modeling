@@ -108,7 +108,7 @@ def traceAnchors (book : Book) (p : ProvPoly) : List (List SourceAnchor) :=
   p.map (fun m => m.map (decode book))
 
 /-- Dictionary lookup uses the full observation. No row accepts an evidence ID.
-    Reject the entire derivation on a missing binding, never shorten a path. -/
+    Low-level algebra only. Use checkedRows at ingestion. -/
 def encode (book : Book) (as : List SourceAnchor) : Monomial :=
   as.map (fun a => book.findIdx (fun b => decide (b = a)))
 
@@ -123,7 +123,7 @@ def issue (book : Book) (e : Entry x α) : Option (α × ProvPoly) :=
   let m := encode book e.lineage
   if m.map (decode book) = e.lineage then some (e.key, [m]) else none
 
-def rows (book : Book) (es : List (Entry x α)) : PosRel α :=
+private def rows (book : Book) (es : List (Entry x α)) : PosRel α :=
   es.filterMap (issue book)
 
 def Grounded (x : ValidatedInput) (book : Book) (p : ProvPoly) : Prop :=
@@ -147,6 +147,64 @@ theorem rows_closed (book : Book) (es : List (Entry x α)) :
     rw [← ht]
     exact List.mem_map.mpr ⟨i, hi, rfl⟩
   · cases he
+
+/- The exported ingestion boundary. trusted is an independent annotation of
+the exact document fragment (or clause), not a function of a requested key.
+The annotation must cover every link, including the original under a copy.
+It may admit several complete keys per fragment. It cannot prove that the
+annotator's interpretation was right. -/
+structure Scope where
+  subject : Ent
+  event : String
+  eventTime : Nat
+  condition : String
+  deriving DecidableEq
+
+abbrev FactKey := Scope × String
+
+def permits (trusted : SourceAnchor → List FactKey) (k : FactKey) (a : SourceAnchor) : Bool :=
+  decide (k ∈ trusted a) && match a with
+    | .document _ _ _ fact _ _ _ _ => decide (k.2 = fact)
+    | .clause _ => true
+    | .unresolved => false
+
+def authorized (trusted : SourceAnchor → List FactKey) (e : Entry x FactKey) : Bool :=
+  e.lineage.all (permits trusted e.key)
+
+def complete (book : Book) (e : Entry x FactKey) : Bool :=
+  decide ((encode book e.lineage).map (decode book) = e.lineage)
+
+inductive Checked where
+  | missingBinding | unlicensed | ok (value : PosRel FactKey)
+  deriving DecidableEq
+
+def checkedRows (book : Book) (trusted : SourceAnchor → List FactKey)
+    (es : List (Entry x FactKey)) : Checked :=
+  if es.all (complete book) then
+    if es.all (authorized trusted) then .ok (rows book es) else .unlicensed
+  else .missingBinding
+
+theorem checked_exact (book : Book) (trusted : SourceAnchor → List FactKey)
+    (es : List (Entry x FactKey)) (r : PosRel FactKey)
+    (h : checkedRows book trusted es = .ok r) :
+    ClosedRows x book r ∧ ∀ e ∈ es,
+      (e.key, [encode book e.lineage]) ∈ r ∧
+      (encode book e.lineage).map (decode book) = e.lineage ∧
+      ∀ a ∈ e.lineage, permits trusted e.key a = true := by
+  unfold checkedRows at h
+  split at h
+  · rename_i hd
+    split at h
+    · rename_i ha
+      cases h
+      refine ⟨rows_closed _ _, ?_⟩
+      intro e he
+      have hc : (encode book e.lineage).map (decode book) = e.lineage :=
+        of_decide_eq_true (List.all_eq_true.mp hd e he)
+      have hp := List.all_eq_true.mp ha e he
+      exact ⟨List.mem_filterMap.mpr ⟨e, he, by simp [issue, hc]⟩, hc, List.all_eq_true.mp hp⟩
+    · cases h
+  · cases h
 
 theorem grounded_add {book : Book} {p q : ProvPoly}
     (hp : Grounded x book p) (hq : Grounded x book q) :
@@ -226,7 +284,7 @@ theorem lookup_witness [BEq α] (r : PosRel α) (k : α) (m : Monomial) :
       simp only [List.mem_cons, exists_eq_or_imp]
       by_cases h : (key == k) = true
       · simp only [PosRel.lookup, h, ↓reduceIte, true_and, ProvPoly.add, List.mem_append, ih]
-      · simp only [PosRel.lookup, h, ↓reduceIte, false_and, false_or, ih]
+      · simp [PosRel.lookup, h, ih]
 
 theorem lookup_grounded [BEq α] {book : Book} {r : PosRel α}
     (h : ClosedRows x book r) (k : α) :
@@ -277,7 +335,7 @@ theorem filterOut_exact (i : Nat) (p : ProvPoly) (m : Monomial) :
             exact False.elim (hw hn)
           · exact ⟨ht, hw⟩
       · have hc : ¬ (n.contains i = true) := fun h => hn (List.contains_iff_mem.mp h)
-        simp only [ProvPoly.filterOut, hc, ↓reduceIte, ih, List.mem_cons]
+        simp only [ProvPoly.filterOut, hc, Bool.false_eq_true, ↓reduceIte, ih, List.mem_cons]
         constructor
         · rintro (he | ⟨ht, hw⟩)
           · subst m
@@ -413,7 +471,27 @@ theorem same_line_distinct :
     claim ≠ reply ∧ a ≠ another ∧ a ≠ claim ∧ a ≠ a2 := by
   decide
 
+def scope : Scope := ⟨⟨3⟩, "gate-1", 9, "accepted"⟩
+def facts : Entry snapshot FactKey := ⟨(scope,"delivery"), [a], rootRow.valid⟩
+def attest (s : SourceAnchor) : List FactKey :=
+  if s = a then [(scope,"delivery")] else []
+
+theorem binding_tests :
+    checkedRows book attest ([] : List (Entry snapshot FactKey)) = .ok [] ∧
+    checkedRows book attest [facts] = .ok [((scope, "delivery"), [[0]])] ∧
+    checkedRows [] attest [facts] = .missingBinding ∧
+    checkedRows [a] attest [facts, ⟨facts.key,[a2],replacementRow.valid⟩] = .missingBinding ∧
+    checkedRows book attest [{ facts with key := (scope,"payment") }] = .unlicensed ∧
+    checkedRows book attest [{ facts with key := ({scope with subject := ⟨5⟩},"delivery") }] = .unlicensed ∧
+    checkedRows book attest [{ facts with key := ({scope with event := "other"},"delivery") }] = .unlicensed ∧
+    checkedRows book attest [{ facts with key := ({scope with eventTime := 8},"delivery") }] = .unlicensed ∧
+    checkedRows book attest [{ facts with key := ({scope with condition := "other"},"delivery") }] = .unlicensed := by
+  decide
+
 end Probe
+
+#print axioms checked_exact
+#print axioms Probe.binding_tests
 
 #print axioms poly_add_comm
 #print axioms poly_add_assoc

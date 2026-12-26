@@ -65,6 +65,8 @@ theorem corrected :
     atCut bill 20 20 (sample "unpaid-at-due") = .unmet ∧
     atCut bill 20 20 (sample "no-proof") = .unknown ∧
     atCut bill 20 19 (sample "unpaid-at-due") = .outside ∧
+    atCut {bill with active := false} 20 20 (sample "unpaid-at-due") = .outside ∧
+    atCut {bill with modality := .permission} 20 20 (sample "unpaid-at-due") = .outside ∧
     atCut bill 20 20 {sample "unpaid-at-due" with norm := "other"} = .unknown ∧
     atCut bill 20 20 {sample "unpaid-at-due" with actor := "other"} = .unknown ∧
     atCut bill 20 20 {sample "unpaid-at-due" with due := 10} = .unknown ∧

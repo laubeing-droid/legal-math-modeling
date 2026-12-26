@@ -29,7 +29,7 @@ def sub : Fragment := ⟨2,1,12,21,"EV_SUB_CONTRACT@SHGNZC1678094235:L21,L55","s
 def accept : Fragment := ⟨3,2,13,493,"EV_MUT_BRT_ACCEPTED@MUTATION_TEST_M1:BRT_ACCEPT","brt_whole_project_final_acceptance",brt⟩
 def pay : Fragment := ⟨4,2,14,502,"EV_MUT_OWNER_C_20PCT_PAID@MUTATION_TEST_M1:OWNER_C_PAY","owner_c_paid_20pct_brt_settlement",brt⟩
 def contract : Fragment := ⟨5,1,15,17,"EV_CONTRACT_20200416@SHGNZC1678093947:L17-L19","contract_clauses_7_2_2_and_7_2_3_and_9_4_blank_XX_months",dep⟩
-def bank : Fragment := ⟨6,1,16,21,"EV_BANK_TRANSFER_A_TO_B@SHGNZC1678093947:L21,L45","third_party_A_transferred_100000_to_rep_B_on_20200403",dep⟩
+def bank : Fragment := ⟨6,1,16,21,"EV_BANK_TRANSFER_A_TO_B@SHGNZC1678093947:L21,L45","third_party_A_transferred_100000_to_account_designated_by_rep_B_on_20200403",dep⟩
 def owner : Fragment := ⟨7,1,17,17,"EV_EMPLOYER_REASON_STOPPAGE@SPC_WIND_2026:L17","stoppage_caused_by_employer_reason",wnd⟩
 def policy : Fragment := ⟨8,1,17,17,"EV_FORCE_MAJEURE_POLICY_STOPPAGE@SPC_WIND_2026:L17","stoppage_caused_by_force_majeure_policy",wnd⟩
 
@@ -104,7 +104,7 @@ namespace State
 open JurisLean.Ingestion.EpistemicStateContract
 def baseline : EpistemicStateContract.Entry :=
   ⟨⟨11⟩,1,"DEF_RESPONDENT_NONE@SHGNZC1678093947:L51",⟨18⟩,10,
-    "respondent_rebuttal",.submitted,⟨.absent,some false,.unknown,.unknown,none⟩,[],[]⟩
+    "respondent_rebuttal",.submitted,⟨.absent,none,.unknown,.unknown,none⟩,[],[]⟩
 def period : EpistemicStateContract.Entry :=
   ⟨⟨5⟩,1,"EV_ART9_4_DEFECT_MONTHS_BLANK@SHGNZC1678093947:L19,L45",⟨15⟩,10,
     "agreed_defect_liability_period_months",.verified,⟨.unknown,none,.blankInContract,.unknown,none⟩,[],[]⟩
@@ -137,6 +137,7 @@ def readAt (expected actual : EpistemicStateContract.Entry) : Option Observation
 theorem projections :
     marks baseline.observation none false = [.absentParty] ∧
     marks period.observation none false = [.contractualBlank] ∧
+    baseline.observation.filedAnswer = none ∧
     baseline.proposition = response.proposition ∧ baseline.speaker = response.speaker ∧
     marks appearance.observation none false = [] ∧
     marks response.observation none false = [.evidence .negOnly] ∧
@@ -150,9 +151,8 @@ theorem projections :
   decide
 
 def proceduralRequest : EpistemicStateContract.Entry :=
-  { response with position := "synthetic-motion:L1", proposition := "motion",
-    layer := .claim, observation := ⟨.unknown,none,.stated,.unknown,none⟩,
-    requests := ["inspect-original"], amounts := [usd,cny] }
+  ⟨⟨13⟩,2,"synthetic-motion:L1",⟨18⟩,11,"motion",.claim,
+    ⟨.unknown,none,.stated,.unknown,none⟩,["inspect-original"],[usd,cny]⟩
 
 theorem misattribution :
     readAt proceduralRequest { proceduralRequest with requests := [] } = none ∧

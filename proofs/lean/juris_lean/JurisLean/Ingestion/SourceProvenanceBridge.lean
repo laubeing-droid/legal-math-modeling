@@ -398,7 +398,7 @@ theorem revokeVersion_exact (book : Book) (id : DocID) (v : Nat)
     (p : ProvPoly) (m : Monomial) :
     m ∈ revokeVersion book id v p ↔
     m ∈ p ∧ ¬ ∃ i ∈ m, fromVersion id v (decode book i) = true := by
-  simp [revokeVersion, List.any_eq_true]
+  simp [revokeVersion]
 
 /-! Synthetic checks. Line numbers here belong solely to these fixtures. -/
 namespace Probe

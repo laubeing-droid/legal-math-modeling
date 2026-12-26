@@ -171,7 +171,7 @@ theorem subtotal_requires_identity (l r : LedgerKey) (i j : Nat) (p q : Quantity
     (h : subtotal l r i j p q ≠ none) : l = r ∧ i ≠ j := by
   by_cases ok : l = r ∧ i ≠ j
   · exact ok
-  · exact False.elim (h (if_neg ok))
+  · exact False.elim (h (by simp [subtotal, ok]))
 
 def visibleOnly : Quantity := ⟨none, none, .claim⟩
 def usd : Quantity := ⟨some 100, some "USD", .claim⟩

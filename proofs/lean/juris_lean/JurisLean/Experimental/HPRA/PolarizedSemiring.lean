@@ -182,29 +182,34 @@ theorem poly_add_idem (p : ProvPoly) :
 theorem poly_add_zero (p : ProvPoly) :
     PolyEq (ProvPoly.add p ProvPoly.zero) p := by
   intro m
-  simp only [hasMon_add_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, or_false]
+  rw [hasMon_add_iff]
+  simp only [HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, or_false]
 
 theorem poly_zero_add (p : ProvPoly) :
     PolyEq (ProvPoly.add ProvPoly.zero p) p := by
   intro m
-  simp only [hasMon_add_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, false_or]
+  rw [hasMon_add_iff]
+  simp only [HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, false_or]
 
 /-- Strict left zero absorption: `0 ⊗ p = 0`. -/
 theorem poly_zero_mul (p : ProvPoly) :
     PolyEq (ProvPoly.mul ProvPoly.zero p) ProvPoly.zero := by
   intro m
-  simp only [hasMon_mul_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false]
+  rw [hasMon_mul_iff]
+  simp only [HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false]
 
 /-- Strict right zero absorption: `p ⊗ 0 = 0`. -/
 theorem poly_mul_zero (p : ProvPoly) :
     PolyEq (ProvPoly.mul p ProvPoly.zero) ProvPoly.zero := by
   intro m
-  simp only [hasMon_mul_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, and_false]
+  rw [hasMon_mul_iff]
+  simp only [HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false, and_false]
 
 theorem poly_one_mul (p : ProvPoly) :
     PolyEq (ProvPoly.mul ProvPoly.one p) p := by
   intro m
-  simp only [hasMon_mul_iff, HasMon, ProvPoly.one, List.mem_cons, List.not_mem_nil, or_false]
+  rw [hasMon_mul_iff]
+  simp only [HasMon, ProvPoly.one, List.mem_cons, List.not_mem_nil, or_false]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     subst hm1
@@ -215,7 +220,8 @@ theorem poly_one_mul (p : ProvPoly) :
 theorem poly_mul_one (p : ProvPoly) :
     PolyEq (ProvPoly.mul p ProvPoly.one) p := by
   intro m
-  simp only [hasMon_mul_iff, HasMon, ProvPoly.one, List.mem_cons, List.not_mem_nil, or_false]
+  rw [hasMon_mul_iff]
+  simp only [HasMon, ProvPoly.one, List.mem_cons, List.not_mem_nil, or_false]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     subst hm2
@@ -226,7 +232,7 @@ theorem poly_mul_one (p : ProvPoly) :
 theorem poly_mul_comm (p q : ProvPoly) :
     PolyEq (ProvPoly.mul p q) (ProvPoly.mul q p) := by
   intro m
-  simp only [hasMon_mul_iff]
+  rw [hasMon_mul_iff, hasMon_mul_iff]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     exact ⟨m2, hm2, m1, hm1, monEq_trans heq (monEq_append_comm m1 m2)⟩
@@ -236,7 +242,7 @@ theorem poly_mul_comm (p q : ProvPoly) :
 theorem poly_mul_assoc (p q r : ProvPoly) :
     PolyEq (ProvPoly.mul (ProvPoly.mul p q) r) (ProvPoly.mul p (ProvPoly.mul q r)) := by
   intro m
-  simp only [hasMon_mul_iff]
+  rw [hasMon_mul_iff, hasMon_mul_iff]
   constructor
   · intro ⟨u, hu, m3, hm3, heq⟩
     rcases (mem_mul_iff p q u).mp hu with ⟨m1, hm1, m2, hm2, rfl⟩
@@ -251,7 +257,8 @@ theorem poly_left_distrib (p q r : ProvPoly) :
     PolyEq (ProvPoly.mul p (ProvPoly.add q r))
            (ProvPoly.add (ProvPoly.mul p q) (ProvPoly.mul p r)) := by
   intro m
-  simp only [hasMon_add_iff, hasMon_mul_iff, ProvPoly.add, List.mem_append]
+  rw [hasMon_add_iff, hasMon_mul_iff, hasMon_mul_iff, hasMon_mul_iff]
+  simp only [ProvPoly.add, List.mem_append]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     rcases hm2 with hq | hr
@@ -266,7 +273,8 @@ theorem poly_right_distrib (p q r : ProvPoly) :
     PolyEq (ProvPoly.mul (ProvPoly.add p q) r)
            (ProvPoly.add (ProvPoly.mul p r) (ProvPoly.mul q r)) := by
   intro m
-  simp only [hasMon_add_iff, hasMon_mul_iff, ProvPoly.add, List.mem_append]
+  rw [hasMon_add_iff, hasMon_mul_iff, hasMon_mul_iff, hasMon_mul_iff]
+  simp only [ProvPoly.add, List.mem_append]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     rcases hm1 with hp | hq
@@ -281,7 +289,7 @@ theorem poly_add_congr {p1 p2 q1 q2 : ProvPoly}
     (hp : PolyEq p1 p2) (hq : PolyEq q1 q2) :
     PolyEq (ProvPoly.add p1 q1) (ProvPoly.add p2 q2) := by
   intro m
-  simp only [hasMon_add_iff]
+  rw [hasMon_add_iff, hasMon_add_iff]
   exact ⟨fun h => h.elim (fun h1 => Or.inl ((hp m).mp h1)) (fun h2 => Or.inr ((hq m).mp h2)),
          fun h => h.elim (fun h1 => Or.inl ((hp m).mpr h1)) (fun h2 => Or.inr ((hq m).mpr h2))⟩
 
@@ -289,7 +297,7 @@ theorem poly_mul_congr {p1 p2 q1 q2 : ProvPoly}
     (hp : PolyEq p1 p2) (hq : PolyEq q1 q2) :
     PolyEq (ProvPoly.mul p1 q1) (ProvPoly.mul p2 q2) := by
   intro m
-  simp only [hasMon_mul_iff]
+  rw [hasMon_mul_iff, hasMon_mul_iff]
   constructor
   · intro ⟨m1, hm1, m2, hm2, heq⟩
     rcases (hp m1).mp ⟨m1, hm1, monEq_refl m1⟩ with ⟨m1', hm1', h1⟩
@@ -309,20 +317,32 @@ theorem poly_no_cancellation (p q : ProvPoly) :
     constructor
     · intro m
       have hm := (h m).mp
-      simp only [hasMon_add_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false] at hm ⊢
-      exact ⟨fun hp => hm (Or.inl hp), False.elim⟩
+      rw [hasMon_add_iff] at hm
+      constructor
+      · intro hp
+        exact hm (Or.inl hp)
+      · intro hz
+        rcases hz with ⟨m', hm', _⟩
+        simp [ProvPoly.zero] at hm'
     · intro m
       have hm := (h m).mp
-      simp only [hasMon_add_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false] at hm ⊢
-      exact ⟨fun hq => hm (Or.inr hq), False.elim⟩
+      rw [hasMon_add_iff] at hm
+      constructor
+      · intro hq
+        exact hm (Or.inr hq)
+      · intro hz
+        rcases hz with ⟨m', hm', _⟩
+        simp [ProvPoly.zero] at hm'
   · intro ⟨hp, hq⟩ m
-    simp only [hasMon_add_iff, HasMon, ProvPoly.zero, List.not_mem_nil, false_and, exists_false]
+    rw [hasMon_add_iff]
     constructor
     · intro h
       rcases h with h1 | h2
       · exact (hp m).mp h1
       · exact (hq m).mp h2
-    · exact False.elim
+    · intro hz
+      rcases hz with ⟨m', hm', _⟩
+      simp [ProvPoly.zero] at hm'
 
 /-- Zero-divisor-free: product of two nonempty provenance polynomials is nonempty. -/
 theorem poly_mul_nonempty {p q : ProvPoly} (hp : p ≠ []) (hq : q ≠ []) :
@@ -355,7 +375,10 @@ theorem evalBool_add (val : Nat → Bool) :
     ∀ (p q : ProvPoly), evalBool val (ProvPoly.add p q) = (evalBool val p || evalBool val q)
   | [], q => by simp [ProvPoly.add, evalBool]
   | m :: ps, q => by
-      simp only [ProvPoly.add, List.cons_append, evalBool, evalBool_add val ps q, Bool.or_assoc]
+      change evalBool val (m :: ProvPoly.add ps q) = _
+      simp only [evalBool]
+      rw [evalBool_add val ps q]
+      exact (Bool.or_assoc _ _ _).symm
 
 private theorem evalBool_mulRow (val : Nat → Bool) (m : Monomial) :
     ∀ (q : ProvPoly), evalBool val (ProvPoly.mulRow m q) = (evalMon val m && evalBool val q)

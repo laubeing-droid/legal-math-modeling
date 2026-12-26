@@ -76,20 +76,28 @@ def RatLe (a b : RatQ) : Prop :=
 def RatLt (a b : RatQ) : Prop :=
   a.num * Int.ofNat b.den < b.num * Int.ofNat a.den
 
+instance (a b : RatQ) : Decidable (RatEq a b) :=
+  inferInstanceAs (Decidable (a.num * Int.ofNat b.den = b.num * Int.ofNat a.den))
+
+instance (a b : RatQ) : Decidable (RatLe a b) :=
+  inferInstanceAs (Decidable (a.num * Int.ofNat b.den ≤ b.num * Int.ofNat a.den))
+
+instance (a b : RatQ) : Decidable (RatLt a b) :=
+  inferInstanceAs (Decidable (a.num * Int.ofNat b.den < b.num * Int.ofNat a.den))
+
 theorem ratEq_refl (a : RatQ) : RatEq a a := rfl
 
 theorem ratLe_refl (a : RatQ) : RatLe a a := Int.le_refl _
-
-private theorem ofNat_den_pos (r : RatQ) : (0 : Int) < Int.ofNat r.den :=
-  Int.ofNat_lt.mpr r.denPos
 
 private theorem ofNat_den_nonneg (r : RatQ) : (0 : Int) ≤ Int.ofNat r.den :=
   Int.ofNat_nonneg r.den
 
 private theorem ratQ_nonneg_num {a : RatQ} (h : RatLe RatQ.zero a) : (0 : Int) ≤ a.num := by
   unfold RatLe RatQ.zero RatQ.ofNat at h
-  simp only [Int.zero_mul, Int.mul_one] at h
-  exact h
+  dsimp at h
+  omega
+
+private theorem intOfNatMul (a b : Nat) : Int.ofNat (a * b) = Int.ofNat a * Int.ofNat b := rfl
 
 private theorem intMulRightComm (x y z : Int) : x * y * z = x * z * y := by
   rw [Int.mul_assoc, Int.mul_comm y z, ← Int.mul_assoc]
@@ -97,7 +105,9 @@ private theorem intMulRightComm (x y z : Int) : x * y * z = x * z * y := by
 /-- Order preservation under addition on the left: `b ≤ c → a + b ≤ a + c`. -/
 theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
     RatLe (RatQ.add a b) (RatQ.add a c) := by
-  unfold RatLe RatQ.add at hbc ⊢
+  unfold RatLe at hbc ⊢
+  unfold RatQ.add
+  dsimp only
   have hdA : (0 : Int) ≤ Int.ofNat a.den := ofNat_den_nonneg a
   have h1 : b.num * Int.ofNat c.den * (Int.ofNat a.den * Int.ofNat a.den) ≤
             c.num * Int.ofNat b.den * (Int.ofNat a.den * Int.ofNat a.den) :=
@@ -105,7 +115,7 @@ theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
   have hL : (a.num * Int.ofNat b.den + b.num * Int.ofNat a.den) * Int.ofNat (a.den * c.den) =
             a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den +
             b.num * Int.ofNat c.den * (Int.ofNat a.den * Int.ofNat a.den) := by
-    simp only [Int.ofNat_mul, Int.add_mul]
+    simp only [intOfNatMul, Int.add_mul]
     have e1 : a.num * Int.ofNat b.den * (Int.ofNat a.den * Int.ofNat c.den) =
               a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den := by
       rw [← Int.mul_assoc, ← Int.mul_assoc, intMulRightComm a.num (Int.ofNat b.den) (Int.ofNat a.den)]
@@ -119,7 +129,7 @@ theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
   have hR : (a.num * Int.ofNat c.den + c.num * Int.ofNat a.den) * Int.ofNat (a.den * b.den) =
             a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den +
             c.num * Int.ofNat b.den * (Int.ofNat a.den * Int.ofNat a.den) := by
-    simp only [Int.ofNat_mul, Int.add_mul]
+    simp only [intOfNatMul, Int.add_mul]
     have e1 : a.num * Int.ofNat c.den * (Int.ofNat a.den * Int.ofNat b.den) =
               a.num * Int.ofNat a.den * Int.ofNat b.den * Int.ofNat c.den := by
       rw [Int.mul_comm (Int.ofNat a.den) (Int.ofNat b.den),
@@ -140,19 +150,21 @@ theorem ratAdd_le_add_left (a b c : RatQ) (hbc : RatLe b c) :
 /-- Order preservation under multiplication by a non-negative rational on the right. -/
 theorem ratMul_le_mul_right {a b c : RatQ} (hab : RatLe a b) (hc : RatLe RatQ.zero c) :
     RatLe (RatQ.mul a c) (RatQ.mul b c) := by
-  unfold RatLe RatQ.mul at hab ⊢
+  unfold RatLe at hab ⊢
+  unfold RatQ.mul
+  dsimp only
   have hcn : (0 : Int) ≤ c.num := ratQ_nonneg_num hc
   have hcd : (0 : Int) ≤ Int.ofNat c.den := ofNat_den_nonneg c
   have hstep := Int.mul_le_mul_of_nonneg_right hab (Int.mul_nonneg hcn hcd)
   have hL : a.num * c.num * Int.ofNat (b.den * c.den) =
             a.num * Int.ofNat b.den * (c.num * Int.ofNat c.den) := by
-    simp only [Int.ofNat_mul]
+    simp only [intOfNatMul]
     rw [← Int.mul_assoc, ← Int.mul_assoc,
         intMulRightComm a.num c.num (Int.ofNat b.den),
         Int.mul_assoc]
   have hR : b.num * c.num * Int.ofNat (a.den * c.den) =
             b.num * Int.ofNat a.den * (c.num * Int.ofNat c.den) := by
-    simp only [Int.ofNat_mul]
+    simp only [intOfNatMul]
     rw [← Int.mul_assoc, ← Int.mul_assoc,
         intMulRightComm b.num c.num (Int.ofNat a.den),
         Int.mul_assoc]
@@ -162,19 +174,21 @@ theorem ratMul_le_mul_right {a b c : RatQ} (hab : RatLe a b) (hc : RatLe RatQ.ze
 /-- Order preservation under multiplication by a non-negative rational on the left. -/
 theorem ratMul_le_mul_left {a b c : RatQ} (ha : RatLe RatQ.zero a) (hbc : RatLe b c) :
     RatLe (RatQ.mul a b) (RatQ.mul a c) := by
-  unfold RatLe RatQ.mul at hbc ⊢
+  unfold RatLe at hbc ⊢
+  unfold RatQ.mul
+  dsimp only
   have han : (0 : Int) ≤ a.num := ratQ_nonneg_num ha
   have had : (0 : Int) ≤ Int.ofNat a.den := ofNat_den_nonneg a
   have hstep := Int.mul_le_mul_of_nonneg_left hbc (Int.mul_nonneg han had)
   have hL : a.num * b.num * Int.ofNat (a.den * c.den) =
             (a.num * Int.ofNat a.den) * (b.num * Int.ofNat c.den) := by
-    simp only [Int.ofNat_mul]
+    simp only [intOfNatMul]
     rw [← Int.mul_assoc, ← Int.mul_assoc,
         intMulRightComm a.num b.num (Int.ofNat a.den),
         Int.mul_assoc]
   have hR : a.num * c.num * Int.ofNat (a.den * b.den) =
             (a.num * Int.ofNat a.den) * (c.num * Int.ofNat b.den) := by
-    simp only [Int.ofNat_mul]
+    simp only [intOfNatMul]
     rw [← Int.mul_assoc, ← Int.mul_assoc,
         intMulRightComm a.num c.num (Int.ofNat a.den),
         Int.mul_assoc]
@@ -216,30 +230,26 @@ theorem rat_linear_semigroup (q0 v dt1 dt2 : RatQ) :
     RatEq (RatQ.add (RatQ.add q0 (RatQ.mul v dt1)) (RatQ.mul v dt2))
           (RatQ.add q0 (RatQ.mul v (RatQ.add dt1 dt2))) := by
   unfold RatEq RatQ.add RatQ.mul
-  simp only [Int.ofNat_mul, Int.add_mul, Int.mul_add]
+  dsimp only
+  simp only [intOfNatMul, Int.add_mul, Int.mul_add]
   have e1 :
-      q0.num * Int.ofNat (v.den * dt1.den) * Int.ofNat (v.den * dt2.den) *
+      q0.num * (Int.ofNat v.den * Int.ofNat dt1.den) * (Int.ofNat v.den * Int.ofNat dt2.den) *
         (Int.ofNat q0.den * (Int.ofNat v.den * (Int.ofNat dt1.den * Int.ofNat dt2.den))) =
       q0.num * (Int.ofNat v.den * (Int.ofNat dt1.den * Int.ofNat dt2.den)) *
         (Int.ofNat q0.den * (Int.ofNat v.den * Int.ofNat dt1.den) * (Int.ofNat v.den * Int.ofNat dt2.den)) := by
-    simp only [Int.ofNat_mul]
-    -- Both sides equal q0.num * q0.den * v.den^2 * dt1.den^2 * dt2.den^2
     ac_rfl
   have e2 :
-      v.num * dt1.num * Int.ofNat q0.den * Int.ofNat (v.den * dt2.den) *
+      v.num * dt1.num * Int.ofNat q0.den * (Int.ofNat v.den * Int.ofNat dt2.den) *
         (Int.ofNat q0.den * (Int.ofNat v.den * (Int.ofNat dt1.den * Int.ofNat dt2.den))) =
       v.num * (dt1.num * Int.ofNat dt2.den) * Int.ofNat q0.den *
         (Int.ofNat q0.den * (Int.ofNat v.den * Int.ofNat dt1.den) * (Int.ofNat v.den * Int.ofNat dt2.den)) := by
-    simp only [Int.ofNat_mul]
     ac_rfl
   have e3 :
       v.num * dt2.num * (Int.ofNat q0.den * (Int.ofNat v.den * Int.ofNat dt1.den)) *
         (Int.ofNat q0.den * (Int.ofNat v.den * (Int.ofNat dt1.den * Int.ofNat dt2.den))) =
       v.num * (dt2.num * Int.ofNat dt1.den) * Int.ofNat q0.den *
         (Int.ofNat q0.den * (Int.ofNat v.den * Int.ofNat dt1.den) * (Int.ofNat v.den * Int.ofNat dt2.den)) := by
-    simp only [Int.ofNat_mul]
     ac_rfl
-  simp only [Int.ofNat_mul] at e1 e2 e3 ⊢
   rw [e1, e2, e3, Int.add_assoc]
 
 /-! ## 3. Concrete Legal-Hybrid Theorems (M2, M3 & Real Case `SHGNZC1678093947`) -/

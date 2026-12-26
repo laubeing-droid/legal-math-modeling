@@ -1,0 +1,186 @@
+{
+  "summary": {
+    "planned": 4787,
+    "observed": 4787,
+    "hits": 4787,
+    "missing": [],
+    "unexpected": [],
+    "excluded": [],
+    "overlap": [],
+    "planDuplicates": [],
+    "duplicates": [],
+    "conflicts": [],
+    "abnormal": [],
+    "ok": true,
+    "run": 50978984785,
+    "attempt": 1,
+    "head": "bcee3977508b1dee1406c60a9d10ec7a330d807a",
+    "raw": "93811d11d0177a3977de82d300f1aec47ce673ae44d7c59c2152272d0188befd",
+    "planBlob": "91b5c6666dfe946c2e7fd82da4647faf028a5b7d",
+    "public": 162,
+    "privateSourceOnly": 24
+  },
+  "negative_and_positive": {
+    "both": {
+      "planned": 2,
+      "observed": 2,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": true
+    },
+    "permutation": {
+      "planned": 2,
+      "observed": 2,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": true
+    },
+    "foreignExtra": {
+      "planned": 2,
+      "observed": 3,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": true
+    },
+    "swap": {
+      "planned": 2,
+      "observed": 2,
+      "hits": 1,
+      "missing": [
+        "K.b"
+      ],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": false
+    },
+    "empty": {
+      "planned": 2,
+      "observed": 0,
+      "hits": 0,
+      "missing": [
+        "K.a",
+        "K.b"
+      ],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": false
+    },
+    "duplicate": {
+      "planned": 2,
+      "observed": 2,
+      "hits": 1,
+      "missing": [
+        "K.b"
+      ],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [
+        "K.a"
+      ],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": false
+    },
+    "conflict": {
+      "planned": 2,
+      "observed": 3,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [
+        "K.a"
+      ],
+      "conflicts": [
+        "K.a"
+      ],
+      "abnormal": [],
+      "ok": false
+    },
+    "unknownAxiom": {
+      "planned": 2,
+      "observed": 2,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [
+        "K.a"
+      ],
+      "ok": false
+    },
+    "unplanned": {
+      "planned": 2,
+      "observed": 3,
+      "hits": 2,
+      "missing": [],
+      "unexpected": [
+        "K.c"
+      ],
+      "excluded": [
+        "Other.c"
+      ],
+      "overlap": [],
+      "planDuplicates": [],
+      "duplicates": [],
+      "conflicts": [],
+      "abnormal": [],
+      "ok": false
+    }
+  }
+}

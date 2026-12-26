@@ -50,7 +50,7 @@ abbrev Item := Entry input FactKey
 def item (f : Fragment) (h : f ∈ catalog) (hl : f.line > 0)
     (ht : f.label ≠ "") (hp : f.fact ≠ "") : Item :=
   ⟨(f.group,f.fact), [token f], .original (d := doc f) (m := mark f)
-    ⟨List.mem_map.mpr ⟨f, h, rfl⟩, rfl, hl, ht, hp, rfl, rfl, ⟨2,rfl,by decide⟩⟩ rfl⟩
+    ⟨List.mem_map.mpr ⟨f, h, rfl⟩, rfl, hl, ht, hp, rfl, rfl, ⟨2,rfl,(by decide : 2 ≤ 10)⟩⟩ rfl⟩
 def i1 := item epc (by decide) (by decide) (by decide) (by decide)
 def i2 := item sub (by decide) (by decide) (by decide) (by decide)
 def i3 := item accept (by decide) (by decide) (by decide) (by decide)
@@ -103,27 +103,71 @@ theorem two_reasons :
 namespace State
 open JurisLean.Ingestion.EpistemicStateContract
 def baseline : EpistemicStateContract.Entry :=
-  ⟨⟨5⟩,1,"SHGNZC1678093947:L19,L45",⟨15⟩,10,"agreed_defect_liability_period_months",
-    .verified,case2,[],[]⟩
+  ⟨⟨11⟩,1,"DEF_RESPONDENT_NONE@SHGNZC1678093947:L51",⟨18⟩,10,
+    "respondent_rebuttal",.submitted,⟨.absent,some false,.unknown,.unknown,none⟩,[],[]⟩
+def period : EpistemicStateContract.Entry :=
+  ⟨⟨5⟩,1,"EV_ART9_4_DEFECT_MONTHS_BLANK@SHGNZC1678093947:L19,L45",⟨15⟩,10,
+    "agreed_defect_liability_period_months",.verified,⟨.unknown,none,.blankInContract,.unknown,none⟩,[],[]⟩
+def appearance : EpistemicStateContract.Entry :=
+  ⟨⟨12⟩,2,"MUTATION_TEST_M4:APPEAR:L566",⟨18⟩,11,
+    "respondent_rebuttal",.submitted,⟨.appeared,none,.unknown,.unknown,none⟩,[],[]⟩
 def response : EpistemicStateContract.Entry :=
   ⟨⟨9⟩,2,"EV_MUT_RESP_REBUTTAL@MUTATION_TEST_M4:RESP_DEFENSE:L569-575",⟨18⟩,11,
-    "respondent_rebuttal",.verified,⟨.appeared,none,.stated,.unknown,some .negOnly⟩,[],[]⟩
-def summaryOnly : EpistemicStateContract.Entry :=
-  ⟨⟨10⟩,1,"SPC_WIND_2026:L17",⟨17⟩,10,"express_contract_risk_allocation_and_termination_clause",
-    .submitted,wind,[],[visibleOnly]⟩
+    "respondent_rebuttal",.verified,⟨.unknown,none,.stated,.unknown,some .negOnly⟩,[],[]⟩
+def clauseOnly : EpistemicStateContract.Entry :=
+  ⟨⟨10⟩,1,"EV_CONTRACT_RISK_CLAUSE_TEXT@SPC_WIND_2026:L17",⟨17⟩,10,
+    "express_contract_risk_allocation_and_termination_clause",
+    .submitted,⟨.unknown,none,.unmentioned,.unknown,none⟩,[],[]⟩
+def location : EpistemicStateContract.Entry :=
+  ⟨⟨10⟩,1,"SPC_WIND_2026:jurisdiction_plugin.performance_location",⟨17⟩,10,
+    "VIETNAM_DAKNONG_AND_GIALAI",.submitted,⟨.unknown,none,.unknown,.outsideTerritory,none⟩,[],[]⟩
+def quantum : EpistemicStateContract.Entry :=
+  ⟨⟨10⟩,1,"EV_UNIT_PRICE_AND_LOSS_QUANTUM@SPC_WIND_2026:L17",⟨17⟩,10,
+    "amount_in_visible_excerpt",.submitted,⟨.unknown,none,.unmentioned,.unknown,none⟩,[],[visibleOnly]⟩
+
+-- Read only annotations independently supplied for one source and topic.
+def readAt (expected actual : EpistemicStateContract.Entry) : Option Observation :=
+  if actual.document = expected.document ∧ actual.version = expected.version ∧
+    actual.speaker = expected.speaker ∧ actual.observedAt = expected.observedAt ∧
+    actual.position = expected.position ∧ actual.proposition = expected.proposition ∧
+    actual.layer = expected.layer ∧ actual.observation = expected.observation ∧
+    actual.amounts = expected.amounts ∧ actual.requests = expected.requests
+  then some actual.observation else none
+
 theorem projections :
-    marks baseline.observation none false = [.absentParty,.contractualBlank] ∧
-    marks { baseline.observation with attendance := .appeared } none false = [.contractualBlank] ∧
+    marks baseline.observation none false = [.absentParty] ∧
+    marks period.observation none false = [.contractualBlank] ∧
+    baseline.proposition = response.proposition ∧ baseline.speaker = response.speaker ∧
+    marks appearance.observation none false = [] ∧
     marks response.observation none false = [.evidence .negOnly] ∧
-    fillCandidate { baseline.observation with textState := .stated } true = false ∧
-    marks summaryOnly.observation none false = [.unmentionedInText,.foreignLocation] ∧
-    summaryOnly.amounts.map Quantity.minor = [none] ∧
+    fillCandidate { period.observation with textState := .stated } true = false ∧
+    marks clauseOnly.observation none false = [.unmentionedInText] ∧
+    marks location.observation none false = [.foreignLocation] ∧
+    quantum.amounts.map Quantity.minor = [none] ∧
+    quantum.amounts.map Quantity.currency = [none] ∧
     [usd,cny].map Quantity.currency = [some "USD",some "CNY"] ∧
     marks (embed .posOnly) (some .posOnly) true = [.evidence .posOnly,.defeatedByException] := by
   decide
+
+def proceduralRequest : EpistemicStateContract.Entry :=
+  { response with position := "synthetic-motion:L1", proposition := "motion",
+    layer := .claim, observation := ⟨.unknown,none,.stated,.unknown,none⟩,
+    requests := ["inspect-original"], amounts := [usd,cny] }
+
+theorem misattribution :
+    readAt proceduralRequest { proceduralRequest with requests := [] } = none ∧
+    readAt proceduralRequest { proceduralRequest with amounts := [cny] } = none ∧
+    readAt baseline baseline = some baseline.observation ∧
+    readAt baseline { baseline with position := period.position } = none ∧
+    readAt period { period with position := baseline.position } = none ∧
+    readAt appearance { appearance with observation := response.observation } = none ∧
+    readAt response { response with speaker := ⟨1⟩ } = none ∧
+    readAt location { location with position := clauseOnly.position } = none ∧
+    readAt quantum { quantum with amounts := [usd,cny] } = none := by decide
 end State
 #print axioms injection
 #print axioms withdrawal
 #print axioms two_reasons
 #print axioms State.projections
+#print axioms State.misattribution
 end JurisLean.Ingestion.AnchorTests

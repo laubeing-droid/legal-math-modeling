@@ -8,7 +8,9 @@
 M = \{\text{obligation},\text{ prohibition},\text{ permission},\text{ constitutive}\}.
 \]
 
-A direct violation is recognized only when an obligation or prohibition is active, its condition and deadline are satisfied in the same slice, the relevant fact is verified, and the required or forbidden state is breached. Permission and constitutive norms do not create a direct violation under this definition.
+The historical name `directViolation` denotes a screening predicate only. It checks activity, a verified fact in the same slice, and obligation or prohibition modality. It ignores the predicate, actor, action and deadline. A positive screen cannot establish a breach. Permission and constitutive norms fail this screen.
+
+A separate determination requires a binding to the applicable duty, actor, behavior, time and verified performance finding. `JurisLean.Experimental.ObligationScreen.atCut` exercises only the case of a single already applicable unconditional payment obligation. Its labels represent reviewed facts. Unknown performance remains unknown. It does not decide excuses or liability.
 
 Defenses and exceptions require verified evidence. Remediation remains attached to the violated norm. Priority defeat requires verified priority evidence and preserves the declared winner-to-loser direction.
 

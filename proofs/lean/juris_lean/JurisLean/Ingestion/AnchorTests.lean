@@ -165,6 +165,23 @@ theorem misattribution :
     readAt location { location with position := clauseOnly.position } = none ∧
     readAt quantum { quantum with amounts := [usd,cny] } = none := by decide
 end State
+
+-- Machine-readable document observations for the exact successful witnesses.
+def tokenLine : SourceAnchor → String
+  | .document id v _ fact _ m _ _ =>
+    "TRACE|" ++ toString id.id ++ "|" ++ toString v ++ "|" ++ toString m.line ++
+    "|" ++ m.quoteText ++ "|" ++ fact
+  | _ => "NON_DOCUMENT"
+
+def exportTrace (w : Option ProvPoly) : IO Unit := do
+  match readBack w with
+  | some [path] => for t in path do IO.println (tokenLine t)
+  | _ => IO.println "TRACE|no_unique_path"
+
+#eval exportTrace (gate [i3] [i4])
+#eval exportTrace (pair [i5] [i6] dep contract.fact bank.fact)
+#eval exportTrace (pair [i7] [i8] wnd owner.fact policy.fact)
+
 #print axioms injection
 #print axioms withdrawal
 #print axioms two_reasons
